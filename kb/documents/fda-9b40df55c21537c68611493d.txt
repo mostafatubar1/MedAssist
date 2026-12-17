@@ -1,0 +1,88 @@
+CALCITRIOL (ORAL) — FDA label 20261208
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45f78bbe-4bbc-404d-a061-ead3db50908e
+
+Indications and usage
+INDICATIONS AND USAGE Predialysis Patients Calcitriol capsules are indicated in the management of secondary hyperparathyroidism and resultant metabolic bone disease in patients with moderate to severe chronic renal failure (Ccr 15 to 55 mL/min) not yet on dialysis.
+In children, the creatinine clearance value must be corrected for a surface area of 1.73 square meters.
+A serum iPTH level of ≥ 100 pg/mL is strongly suggestive of secondary hyperparathyroidism.
+
+Indications and usage
+Dialysis Patients Calcitriol capsules are indicated in the management of hypocalcemia and the resultant metabolic bone disease in patients undergoing chronic renal dialysis.
+In these patients, calcitriol capsules administration enhances calcium absorption, reduces serum alkaline phosphatase levels, and may reduce elevated parathyroid hormone levels and the histological manifestations of osteitis fibrosa cystica and defective mineralization.
+
+Indications and usage
+Hypoparathyroidism Patients Calcitriol capsules are also indicated in the management of hypocalcemia and its clinical manifestations in patients with postsurgical hypoparathyroidism, idiopathic hypoparathyroidism, and pseudohypoparathyroidism.
+
+Contraindications
+CONTRAINDICATIONS Calcitriol should not be given to patients with hypercalcemia or evidence of vitamin D toxicity.
+Use of calcitriol in patients with known hypersensitivity to calcitriol (or drugs of the same class) or any of the inactive ingredients is contraindicated.
+
+Warnings
+WARNINGS Overdosage of any form of vitamin D is dangerous (see OVERDOSAGE ).
+Progressive hypercalcemia due to overdosage of vitamin D and its metabolites may be so severe as to require emergency attention.
+Chronic hypercalcemia can lead to generalized vascular calcification, nephrocalcinosis and other soft-tissue calcification.
+The serum calcium times phosphate (Ca × P) product should not be allowed to exceed 70 mg 2 /dL 2 .
+Radiographic evaluation of suspect anatomical regions may be useful in the early detection of this condition.
+
+Warnings
+Calcitriol is the most potent metabolite of vitamin D available.
+The administration of calcitriol to patients in excess of their daily requirements can cause hypercalcemia, hypercalciuria, and hyperphosphatemia.
+Therefore, pharmacologic doses of vitamin D and its derivatives should be withheld during calcitriol treatment to avoid possible additive effects and hypercalcemia.
+If treatment is switched from ergocalciferol (vitamin D 2 ) to calcitriol, it may take several months for the ergocalciferol level in the blood to return to the baseline value (see OVERDOSAGE ).
+
+Warnings
+Calcitriol increases inorganic phosphate levels in serum.
+While this is desirable in patients with hypophosphatemia, caution is called for in patients with renal failure because of the danger of ectopic calcification.
+A non-aluminum phosphate-binding compound and a low-phosphate diet should be used to control serum phosphorus levels in patients undergoing dialysis.
+Magnesium-containing preparations (eg, antacids) and calcitriol should not be used concomitantly in patients on chronic renal dialysis because such use may lead to the development of hypermagnesemia.
+
+Warnings
+Studies in dogs and rats given calcitriol for up to 26 weeks have shown that small increases of calcitriol above endogenous levels can lead to abnormalities of calcium metabolism with the potential for calcification of many tissues in the body.
+
+Drug interactions
+Drug Interactions Cholestyramine Cholestyramine has been reported to reduce intestinal absorption of fat-soluble vitamins; as such it may impair intestinal absorption of calcitriol (see WARNINGS and PRECAUTIONS: General ).
+Phenytoin/Phenobarbital The coadministration of phenytoin or phenobarbital will not affect plasma concentrations of calcitriol, but may reduce endogenous plasma levels of 25(OH)D 3 by accelerating metabolism.
+Since blood level of calcitriol will be reduced, higher doses of calcitriol may be necessary if these drugs are administered simultaneously.
+
+Drug interactions
+Thiazides Thiazides are known to induce hypercalcemia by the reduction of calcium excretion in urine.
+Some reports have shown that the concomitant administration of thiazides with Calcitriol causes hypercalcemia.
+Therefore, precaution should be taken when coadministration is necessary.
+Digitalis Calcitriol dosage must be determined with care in patients undergoing treatment with digitalis, as hypercalcemia in such patients may precipitate cardiac arrhythmias (see PRECAUTIONS: General ).
+
+Drug interactions
+Ketoconazole Ketoconazole may inhibit both synthetic and catabolic enzymes of calcitriol.
+Reductions in serum endogenous calcitriol concentrations have been observed following the administration of 300 mg/day to 1200 mg/day ketoconazole for a week to healthy men.
+However, in vivo drug interaction studies of ketoconazole with calcitriol have not been investigated.
+Corticosteroids A relationship of functional antagonism exists between vitamin D analogues, which promote calcium absorption, and corticosteroids, which inhibit calcium absorption.
+
+Drug interactions
+Phosphate-Binding Agents Since calcitriol also has an effect on phosphate transport in the intestine, kidneys and bones, the dosage of phosphate-binding agents must be adjusted in accordance with the serum phosphate concentration.
+Vitamin D Since calcitriol is the most potent active metabolite of vitamin D 3 , pharmacological doses of vitamin D and its derivatives should be withheld during treatment with calcitriol to avoid possible additive effects and hypercalcemia (see WARNINGS ).
+
+Drug interactions
+Calcium Supplements Uncontrolled intake of additional calcium-containing preparations should be avoided (see PRECAUTIONS: General ).
+Magnesium Magnesium-containing preparations (eg, antacids) may cause hypermagnesemia and should therefore not be taken during therapy with calcitriol by patients on chronic renal dialysis.
+
+Adverse reactions
+ADVERSE REACTIONS Since calcitriol is believed to be the active hormone which exerts vitamin D activity in the body, adverse effects are, in general, similar to those encountered with excessive vitamin D intake, ie, hypercalcemia syndrome or calcium intoxication (depending on the severity and duration of hypercalcemia) (see WARNINGS ).
+
+Adverse reactions
+Because of the short biological half-life of calcitriol, pharmacokinetic investigations have shown normalization of elevated serum calcium within a few days of treatment withdrawal, ie, much faster than in treatment with vitamin D 3 preparations.
+The early and late signs and symptoms of vitamin D intoxication associated with hypercalcemia include: Early: weakness, headache, somnolence, nausea, vomiting, dry mouth, constipation, muscle pain, bone pain, metallic taste, and anorexia, abdominal pain or stomach ache.
+
+Adverse reactions
+Late: polyuria, polydipsia, anorexia, weight loss, nocturia, conjunctivitis (calcific), pancreatitis, photophobia, rhinorrhea, pruritus, hyperthermia, decreased libido, elevated BUN, albuminuria, hypercholesterolemia, elevated SGOT (AST) and SGPT (ALT), ectopic calcification, nephrocalcinosis, hypertension, cardiac arrhythmias, dystrophy, sensory disturbances, dehydration, apathy, arrested growth, urinary tract infections, and, rarely, overt psychosis.
+
+Adverse reactions
+In clinical studies on hypoparathyroidism and pseudohypoparathyroidism, hypercalcemia was noted on at least one occasion in about 1 in 3 patients and hypercalciuria in about 1 in 7 patients.
+Elevated serum creatinine levels were observed in about 1 in 6 patients (approximately one half of whom had normal levels at baseline).
+In concurrent hypercalcemia and hyperphosphatemia, soft-tissue calcification may occur; this can be seen radiographically (see WARNINGS ).
+
+Adverse reactions
+In patients with normal renal function, chronic hypercalcemia may be associated with an increase in serum creatinine (see PRECAUTIONS: General ).
+Hypersensitivity reactions (pruritus, rash, urticaria, and very rarely severe erythematous skin disorders) may occur in susceptible individuals.
+One case of erythema multiforme and one case of allergic reaction (swelling of lips and hives all over the body) were confirmed by rechallenge.
+
+Adverse reactions
+To report SUSPECTED ADVERSE REACTIONS, contact Bionpharma Inc. at 1-888-235BION or 1-888-235-2466 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.

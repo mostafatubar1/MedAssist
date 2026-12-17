@@ -1,0 +1,94 @@
+CLINDAMYCIN HYDROCHLORIDE (ORAL) — FDA label 20261208
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b9f898f-6a91-44f8-9508-f9ddfaad27bc
+
+Indications and usage
+INDICATIONS AND USAGE Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria.
+Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci.
+Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate.
+
+Indications and usage
+Because of the risk of colitis, as described in the BOXED WARNING , before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin).
+
+Indications and usage
+Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection.
+
+Indications and usage
+Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections.
+Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections.
+Pneumococci: Serious respiratory tract infections.
+Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin.
+
+Indications and usage
+To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride capsules and other antibacterial drugs, clindamycin hydrochloride capsules should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.
+When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy.
+
+Indications and usage
+In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy.
+
+Contraindications
+CONTRAINDICATIONS Clindamycin hydrochloride is contraindicated in individuals with a history of hypersensitivity to preparations containing clindamycin or lincomycin.
+
+Warnings
+WARNINGS See BOXED WARNING Clostridioides difficile Infection Clostridioides difficile infection (CDI) has been reported with use of nearly all antibacterial agents, including clindamycin hydrochloride, and may range in severity from mild diarrhea to fatal colitis.
+Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile .
+C. difficile produces toxins A and B, which contribute to the development of CDI.
+
+Warnings
+Hypertoxin producing strains of C. difficile cause increased morbidity and mortality, as these infections can be refractory to antimicrobial therapy and may require colectomy.
+CDI must be considered in all patients who present with diarrhea following antibacterial drug use.
+Careful medical history is necessary since CDI has been reported to occur over two months after the administration of antibacterial agents.
+If CDI is suspected or confirmed, ongoing antibacterial drug use not directed against C. difficile may need to be discontinued.
+
+Warnings
+Appropriate fluid and electrolyte management, protein supplementation, antibacterial drug treatment of C. difficile , and surgical evaluation should be instituted as clinically indicated.
+Anaphylactic and Severe Hypersensitivity Reactions Anaphylactic shock and anaphylactic reactions have been reported (See ADVERSE REACTIONS ).
+
+Warnings
+Severe hypersensitivity reactions, including acute myocardial ischemia with or without myocardial infarction, and severe skin reactions such as toxic epidermal necrolysis (TEN), drug reaction with eosinophilia and systemic symptoms (DRESS), Stevens-Johnson syndrome (SJS), some with fatal outcome, have been reported (See ADVERSE REACTIONS ).
+In case of such an anaphylactic or severe hypersensitivity reaction, discontinue treatment permanently and institute appropriate therapy.
+A careful inquiry should be made concerning previous sensitivities to drugs and other allergens.
+
+Warnings
+Nephrotoxicity Clindamycin is potentially nephrotoxic and cases with acute kidney injury have been reported.
+Consider monitoring of renal function particularly in patients with pre-existing renal dysfunction or those taking concomitant nephrotoxic drugs.
+In case of acute kidney injury, discontinue clindamycin hydrochloride when no other etiology is identified.
+Usage in Meningitis - Since clindamycin does not diffuse adequately into the cerebrospinal fluid, the drug should not be used in the treatment of meningitis.
+
+Drug interactions
+Drug Interactions Clindamycin has been shown to have neuromuscular blocking properties that may enhance the action of other neuromuscular blocking agents.
+Therefore, it should be used with caution in patients receiving such agents.
+Clindamycin is metabolized predominantly by CYP3A4, and to a lesser extent by CYP3A5, to the major metabolite clindamycin sulfoxide and minor metabolite N-desmethylclindamycin.
+
+Drug interactions
+Therefore, inhibitors of CYP3A4 and CYP3A5 may increase plasma concentrations of clindamycin and inducers of these isoenzymes may reduce plasma concentrations of clindamycin.
+In the presence of strong CYP3A4 inhibitors, monitor for adverse reactions.
+In the presence of strong CYP3A4 inducers such as rifampicin, monitor for loss of effectiveness.
+In vitro studies indicate that clindamycin does not inhibit CYP1A2, CYP2C9, CYP2C19, CYP2E1 or CYP2D6 and only moderately inhibits CYP3A4.
+
+Adverse reactions
+ADVERSE REACTIONS The following reactions have been reported with the use of clindamycin.
+Infections and Infestations: Clostridioides difficile colitis Gastrointestinal: Abdominal pain, pseudomembranous colitis, nausea, vomiting, and diarrhea (See BOXED WARNING ).
+The onset of pseudomembranous colitis symptoms may occur during or after antibacterial treatment (See WARNINGS ).
+Esophagitis (including necrotizing esophagitis) and esophageal ulcer have been reported, particularly when taken in a lying position or with a small amount of water.
+
+Adverse reactions
+An unpleasant or metallic taste has been reported after oral administration.
+Hypersensitivity Reactions: Generalized mild to moderate morbilliform-like (maculopapular) skin rashes are the most frequently reported adverse reactions.
+Vesiculobullous rashes, as well as urticaria, have been observed during drug therapy.
+Severe skin reactions such as toxic epidermal necrolysis, some with fatal outcome, have been reported (See WARNINGS ).
+
+Adverse reactions
+Cases of acute generalized exanthematous pustulosis (AGEP), erythema multiforme, some resembling Stevens-Johnson syndrome, anaphylactic shock, anaphylactic reaction, acute myocardial ischemia with or without myocardial infarction occurring as part of an allergic reaction, cutaneous vasculitis, symmetrical drug-related intertriginous and flexural exanthema, and hypersensitivity have also been reported.
+Skin and Mucous Membranes: Pruritus, vaginitis, angioedema and rare instances of exfoliative dermatitis have been reported (See Hypersensitivity Reactions ).
+
+Adverse reactions
+Liver: Jaundice and abnormalities in liver function tests have been observed during clindamycin therapy.
+Renal: Acute kidney injury (See WARNINGS ).
+Hematopoietic: Transient neutropenia (leukopenia) and eosinophilia have been reported.
+Reports of agranulocytosis and thrombocytopenia have been made.
+No direct etiologic relationship to concurrent clindamycin therapy could be made in any of the foregoing.
+Immune System: Drug reaction with eosinophilia and systemic symptoms (DRESS) cases have been reported.
+Musculoskeletal: Cases of polyarthritis have been reported.
+
+Adverse reactions
+To report SUSPECTED ADVERSE REACTIONS, contact Micro Labs USA Inc. at 1-855-839-8195 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.

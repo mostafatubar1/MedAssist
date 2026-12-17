@@ -1,0 +1,113 @@
+MEXILETINE HYDROCHLORIDE (ORAL) — FDA label 20261208
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6dbf86f7-2b2d-40fb-868b-ee7d7a95556e
+
+Indications and usage
+INDICATIONS AND USAGE Mexiletine hydrochloride capsules, USP are indicated for the treatment of documented ventricular arrhythmias, such as sustained ventricular tachycardia, that, in the judgment of the physician, are life-threatening.
+Because of the proarrhythmic effects of mexiletine, its use with lesser arrhythmias is generally not recommended.
+Treatment of patients with asymptomatic ventricular premature contractions should be avoided.
+
+Indications and usage
+Initiation of mexiletine treatment, as with other antiarrhythmic agents used to treat life-threatening arrhythmias, should be carried out in the hospital.
+Antiarrhythmic drugs have not been shown to enhance survival in patients with ventricular arrhythmias.
+
+Contraindications
+CONTRAINDICATIONS Mexiletine hydrochloride capsules are contraindicated in the presence of cardiogenic shock or pre-existing second- or third-degree AV block (if no pacemaker is present).
+
+Warnings
+WARNINGS BOXED WARNING WARNINGS Mortality In the National Heart, Lung and Blood Institute's Cardiac Arrhythmia Suppression Trial (CAST), a long-term, multicentered, randomized, double-blind study in patients with asymptomatic non-life-threatening ventricular arrhythmias who had a myocardial infarction more than six days but less than two years previously, an excessive mortality or non-fatal cardiac arrest rate (7.7%) was seen in patients treated with encainide or flecainide compared with that seen in patients assigned to carefully matched placebo-treated groups (3.0%).
+
+Warnings
+The average duration of treatment with encainide or flecainide in this study was ten months.
+The applicability of the CAST results to other populations (e.g., those without recent myocardial infarction) is uncertain.
+Considering the known proarrhythmic properties of mexiletine and the lack of evidence of improved survival for any antiarrhythmic drug in patients without life-threatening arrhythmias, the use of mexiletine as well as other antiarrhythmic agents should be reserved for patients with life-threatening ventricular arrhythmia.
+
+Warnings
+Acute Liver Injury In postmarketing experience abnormal liver function tests have been reported, some in the first few weeks of therapy with mexiletine hydrochloride.
+Most of these have been observed in the setting of congestive heart failure or ischemia and their relationship to mexiletine hydrochloride has not been established.
+Drug Reactions with Eosinophilia and Systemic Symptoms (DRESS) Drug reactions with eosinophilia and systemic symptoms (DRESS) have been reported in patients taking mexiletine.
+
+Warnings
+DRESS typically presents with eosinophilia, fever, rash, and/or lymphadenopathy in association with other organ involvement, such as hepatitis, nephritis, hematologic abnormalities, myocarditis, or myositis, sometimes resembling an acute viral infection.
+Discontinue mexiletine if DRESS is suspected.
+
+Drug interactions
+Drug Interactions Since mexiletine hydrochloride is a substrate for the metabolic pathways involving CYP2D6 and CYP1A2 enzymes, inhibition or induction of either of these enzymes would be expected to alter mexiletine plasma concentrations.
+In a formal, single-dose interaction study (n = 6 males) the clearance of mexiletine was decreased by 38% following the coadministration of fluvoxamine, an inhibitor of CYP1A2.
+
+Drug interactions
+In another formal study (n = 8 extensive and n = 7 poor metabolizers of CYP2D6), coadministration of propafenone did not alter the kinetics of mexiletine in the poor CYP2D6 metabolizer group.
+However, the metabolic clearance of mexiletine in the extensive metabolizer phenotype decreased by about 70% making the poor and extensive metabolizer groups indistinguishable.
+In this crossover steady state study, the pharmacokinetics of propafenone were unaffected in either phenotype by the coadministration of mexiletine.
+
+Drug interactions
+Addition of mexiletine to propafenone did not lead to further electrocardiographic parameters changes of QRS, QT C , RR, and PR intervals than propafenone alone.
+When concomitant administration of either of these two drugs is initiated, the dose of mexiletine should be slowly titrated to desired effect.
+In a large compassionate use program mexiletine has been used concurrently with commonly employed antianginal, antihypertensive, and anticoagulant drugs without observed interactions.
+
+Drug interactions
+A variety of antiarrhythmics such as quinidine or propranolol were also added, sometimes with improved control of ventricular ectopy.
+When phenytoin or other hepatic enzyme inducers such as rifampin and phenobarbital have been taken concurrently with mexiletine, lowered mexiletine plasma levels have been reported.
+Monitoring of mexiletine plasma levels is recommended during such concurrent use to avoid ineffective therapy.
+In a formal study, benzodiazepines were shown not to affect mexiletine plasma concentrations.
+
+Drug interactions
+ECG intervals (PR, QRS, and QT) were not affected by concurrent mexiletine and digoxin, diuretics, or propranolol.
+Concurrent administration of cimetidine and mexiletine has been reported to increase, decrease, or leave unchanged mexiletine plasma levels; therefore patients should be followed carefully during concurrent therapy.
+Mexiletine does not alter serum digoxin levels but magnesium-aluminum hydroxide, when used to treat gastrointestinal symptoms due to mexiletine, has been reported to lower serum digoxin levels.
+
+Drug interactions
+Concurrent use of mexiletine and theophylline may lead to increased plasma theophylline levels.
+One controlled study in eight normal subjects showed a 72% mean increase (range 35 to 136%) in plasma theophylline levels.
+This increase was observed at the first test point which was the second day after starting mexiletine.
+Theophylline plasma levels returned to pre- mexiletine values within 48 hours after discontinuing mexiletine.
+
+Drug interactions
+If mexiletine and theophylline are to be used concurrently, theophylline blood levels should be monitored, particularly when the mexiletine dose is changed.
+An appropriate adjustment in theophylline dose should be considered.
+Additionally, in one controlled study in five normal subjects and seven patients, the clearance of caffeine was decreased 50% following the administration of mexiletine.
+
+Adverse reactions
+ADVERSE REACTIONS Mexiletine hydrochloride commonly produces reversible gastrointestinal and nervous system adverse reactions but is otherwise well tolerated.
+Mexiletine has been evaluated in 483 patients in one month and three month controlled studies and in over 10,000 patients in a large compassionate use program.
+Dosages in the controlled studies ranged from 600 to1200 mg/day; some patients (8%) in the compassionate use program were treated with higher daily doses (1600 to 3200 mg/day).
+
+Adverse reactions
+In the three-month controlled trials comparing mexiletine to quinidine, procainamide and disopyramide, the most frequent adverse reactions were upper gastrointestinal distress (41%), lightheadedness (10.5%), tremor (12.6%) and coordination difficulties (10.2%).
+Similar frequency and incidence were observed in the one month placebo-controlled trial.
+
+Adverse reactions
+Although these reactions were generally not serious, and were dose-related and reversible with a reduction in dosage, by taking the drug with food or antacid or by therapy discontinuation, they led to therapy discontinuation in 40% of patients in the controlled trials.
+Table 1 presents the adverse events reported in the one-month placebo-controlled trial.
+
+Adverse reactions
+An additional group of over 10,000 patients has been treated in a program allowing administration of mexiletine hydrochloride under compassionate use circumstances.
+These patients were seriously ill with the large majority on multiple drug therapy.
+Twenty-four percent of the patients continued in the program for one year or longer.
+Adverse reactions leading to therapy discontinuation occurred in 15 percent of patients (usually upper gastrointestinal system or nervous system effects).
+
+Adverse reactions
+In general, the more common adverse reactions were similar to those in the controlled trials.
+Less common adverse events possibly related to mexiletine use include: Cardiovascular System Syncope and hypotension, each about 6 in 1000; bradycardia, about 4 in 1000; angina/angina-like pain, about 3 in 1000; edema, atrioventricular block/conduction disturbances and hot flashes, each about 2 in 1000; atrial arrhythmias, hypertension and cardiogenic shock, each about 1 in 1000.
+
+Adverse reactions
+Central Nervous System Short-term memory loss, about 9 in 1000 patients; hallucinations and other psychological changes, each about 3 in 1000; psychosis and convulsions/seizures, each about 2 in 1000; loss of consciousness, about 6 in 10,000.
+Digestive Dysphagia, about 2 in 1000; peptic ulcer, about 8 in 10,000; upper gastrointestinal bleeding, about 7 in 10,000; esophageal ulceration, about 1 in 10,000.
+Rare cases of severe hepatitis/acute hepatic necrosis.
+
+Adverse reactions
+Skin Rare cases of exfoliative dermatitis and Stevens-Johnson Syndrome with mexiletine treatment have been reported.
+Laboratory Abnormal liver function tests, about 5 in 1000; positive ANA and thrombocytopenia, each about 2 in 1000; leukopenia (including neutropenia and agranulocytosis), about 1 in 1000; myelofibrosis, about 2 in 10,000 patients.
+
+Adverse reactions
+Other Diaphoresis, about 6 in 1000; altered taste, about 5 in 1000; salivary changes, hair loss and impotence/decreased libido, each about 4 in 1000; malaise, about 3 in 1000; urinary hesitancy/retention, each about 2 in 1000; hiccups, dry skin, laryngeal and pharyngeal changes and changes in oral mucous membranes, each about 1 in 1000; SLE syndrome, about 4 in 10,000.
+Hematology Blood dyscrasias were not seen in the controlled trials but did occur among 10,867 patients treated with mexiletine in the compassionate use program (see PRECAUTIONS ).
+
+Adverse reactions
+Myelofibrosis was reported in two patients in the compassionate use program; one was receiving long term thiotepa therapy and the other had pretreatment myeloid abnormalities.
+In postmarketing experience, there have been isolated, spontaneous reports of pulmonary changes including pulmonary infiltration and pulmonary fibrosis during mexiletine therapy with or without other drugs or diseases that are known to produce pulmonary toxicity.
+A causal relationship to mexiletine therapy has not been established.
+
+Adverse reactions
+In addition, there have been isolated reports of drowsiness, nystagmus, ataxia, dyspepsia, hypersensitivity reaction, and exacerbation of congestive heart failure in patients with preexisting compromised ventricular function.
+There have been rare reports of pancreatitis associated with mexiletine treatment.
+To report SUSPECTED ADVERSE REACTIONS, contact Ingenus Pharmaceuticals, LLC at 1-877-748-1970 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.

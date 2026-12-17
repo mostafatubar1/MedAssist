@@ -43,11 +43,9 @@ def _load_index() -> KnowledgeIndex:
     return KnowledgeIndex.load(index_path=RAG_INDEX_PATH, model_cache=RAG_MODEL_CACHE, min_score=RAG_MIN_SCORE)
 
 
-def get_index() -> KnowledgeIndex:
-    try:
-        return _load_index()
-    except IndexUnavailableError as exc:
-        raise HTTPException(status_code=503, detail="The local knowledge base is unavailable.") from exc
+def get_index_loader() -> Callable[[], KnowledgeIndex]:
+    # Resolve the loader without opening the index before the question is authorized and stored.
+    return _load_index
 
 
 def get_generator():
@@ -75,7 +73,7 @@ def ask_question(
     body: QuestionCreate,
     db: Annotated[Session, Depends(get_db)],
     user: QuestionAuthor,
-    index: Annotated[KnowledgeIndex, Depends(get_index)],
+    load_index: Annotated[Callable[[], KnowledgeIndex], Depends(get_index_loader)],
     generator: Generator,
 ):
     patient = get_patient(db, user) if user.role == UserRole.patient else None
@@ -109,7 +107,7 @@ def ask_question(
 
     labels = tuple(area.region for area in body.body_map.areas) if body.body_map else ()
     try:
-        hits = index.search(body.text, region_labels=labels)
+        hits = load_index().search(body.text, region_labels=labels)
         if not hits:
             question.status = "abstained"
             question.reason = "The local knowledge base did not contain enough relevant evidence."
@@ -143,11 +141,16 @@ def ask_question(
         db.commit()
         headers = {"Retry-After": exc.retry_after} if exc.retry_after else None
         raise HTTPException(status_code=429, detail=question.reason, headers=headers) from exc
-    except (IndexUnavailableError, AnswerUnavailable) as exc:
+    except IndexUnavailableError as exc:
+        question.status = "failed"
+        question.reason = "The local knowledge base is unavailable."
+        db.commit()
+        raise HTTPException(status_code=503, detail=question.reason) from exc
+    except AnswerUnavailable as exc:
         question.status = "failed"
         question.reason = str(exc)[:255]
         db.commit()
-        code = 503 if isinstance(exc, IndexUnavailableError) or "not configured" in str(exc) else 502
+        code = 503 if "not configured" in str(exc) else 502
         if "rate limited" in str(exc).lower():
             code = 429
         raise HTTPException(status_code=code, detail=question.reason) from exc

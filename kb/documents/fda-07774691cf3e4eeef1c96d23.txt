@@ -1,0 +1,162 @@
+LEVOTHYROXINE SODIUM (ORAL) — FDA label 20261207
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7ade79-0165-4e31-b84e-667416c00c7e
+
+Indications and usage
+Pituitary Thyrotropin (Thyroid-Stimulating Hormone, TSH) Suppression TIROSINT is indicated as an adjunct to surgery and radioiodine therapy in the management of adults and pediatric patients 6 years and older with thyrotropin-dependent well-differentiated thyroid cancer.
+Limitations of Use: TIROSINT is not indicated for suppression of benign thyroid nodules and nontoxic diffuse goiter in iodine-sufficient patients as there are no clinical benefits and overtreatment with TIROSINT may induce hyperthyroidism [see Warnings and Precautions (5.4) ].
+
+Indications and usage
+TIROSINT is not indicated for treatment of transient hypothyroidism during the recovery phase of subacute thyroiditis.
+
+Contraindications
+4 CONTRAINDICATIONS TIROSINT is contraindicated in patients with uncorrected adrenal insufficiency [see Warnings and Precautions (5.3) ].
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Cardiac adverse reactions in the elderly and in patients with underlying cardiovascular disease: Initiate TIROSINT at less than the full replacement dose because of the increased risk of cardiac adverse reactions, including atrial fibrillation.
+( 2.3 , 5.1 , 8.5 ) Myxedema coma: Do not use oral thyroid hormone drug products to treat myxedema coma.
+( 5.2 ) Acute adrenal crisis in patients with concomitant adrenal insufficiency: Treat with replacement glucocorticoids prior to initiation of TIROSINT treatment.
+
+Warnings and cautions
+( 5.3 ) Prevention of hyperthyroidism or incomplete treatment of hypothyroidism: Proper dose titration and careful monitoring is critical to prevent the persistence of hypothyroidism or the development of hyperthyroidism.
+( 5.4 ) Worsening of diabetic control: Therapy in patients with diabetes mellitus may worsen glycemic control and result in increased antidiabetic agent or insulin requirements.
+Carefully monitor glycemic control after starting, changing, or discontinuing thyroid hormone therapy.
+
+Warnings and cautions
+( 5.5 ) Decreased bone mineral density associated with thyroid hormone over-replacement: Over-replacement can increase bone resorption and decrease bone mineral density.
+Give the lowest effective dose.
+( 5.6 ) 5.1 Cardiac Adverse Reactions in the Elderly and in Patients with Underlying Cardiovascular Disease Overtreatment with levothyroxine may cause an increase in heart rate, cardiac wall thickness, and cardiac contractility and may precipitate angina or arrhythmias, particularly in patients with cardiovascular disease and in elderly patients.
+
+Warnings and cautions
+Initiate TIROSINT therapy in this population at lower doses than those recommended in younger individuals or in patients without cardiac disease [see Dosage and Administration (2.3) and Use in Specific Populations (8.5) ].
+Monitor for cardiac arrhythmias during surgical procedures in patients with coronary artery disease receiving suppressive TIROSINT therapy.
+Monitor patients receiving concomitant TIROSINT and sympathomimetic agents for signs and symptoms of coronary insufficiency .
+
+Warnings and cautions
+If cardiac symptoms develop or worsen, reduce the TIROSINT dose or withhold it for one week and restart at a lower dose.
+5.2 Myxedema Coma Myxedema coma is a life-threatening emergency characterized by poor circulation and hypometabolism, and may result in unpredictable absorption of levothyroxine sodium from the gastrointestinal tract.
+Use of oral thyroid hormone drug products is not recommended to treat myxedema coma.
+Administer thyroid hormone products formulated for intravenous administration to treat myxedema coma.
+
+Warnings and cautions
+5.3 Acute Adrenal Crisis in Patients with Concomitant Adrenal Insufficiency Thyroid hormone increases metabolic clearance of glucocorticoids.
+Initiation of thyroid hormone therapy prior to initiating glucocorticoid therapy precipitate an acute adrenal crisis in patient with adrenal insufficiency.
+Treat patients with adrenal insufficiency with replacement glucocorticoids prior to initiating treatment with TIROSINT [see Contraindications (4) ].
+5.4 Prevention of Hyperthyroidism or Incomplete Treatment of Hypothyroidism TIROSINT has a narrow therapeutic index.
+
+Warnings and cautions
+Over- or under-treatment with TIROSINT may have negative effects on growth and development, cardiovascular function, bone metabolism, reproductive function, cognitive function, emotional state, gastrointestinal function, and on glucose and lipid metabolism.
+Titrate the dose of TIROSINT carefully and monitor response to titration to avoid these effects [see Dosage and Administration (2.4) ] .
+Monitor for the presence of drug or food interactions when using TIROSINT and adjust the dose as necessary [see Drug Interactions (7) and Clinical Pharmacology (12.3) ].
+
+Warnings and cautions
+5.5 Worsening of Diabetic Control Addition of levothyroxine therapy in patients with diabetes mellitus may worsen glycemic control and result in increased antidiabetic agent or insulin requirements.
+Carefully monitor glycemic control after starting, changing, or discontinuing thyroid hormone therapy [see Drug Interactions (7.2) ] .
+
+Warnings and cautions
+5.6 Decreased Bone Mineral Density Associated with Thyroid Hormone Over-Replacement Increased bone resorption and decreased bone mineral density may occur as a result of levothyroxine over-replacement, particularly in post-menopausal women.
+The increased bone resorption may be associated with increased serum levels and urinary excretion of calcium and phosphorous, elevations in bone alkaline phosphatase, and suppressed serum parathyroid hormone levels.
+
+Warnings and cautions
+Administer the minimum dose of TIROSINT that achieves the desired clinical and biochemical response to mitigate against this risk.
+
+Drug interactions
+Table 2: Drugs That May Decrease T4 Absorption (Hypothyroidism) Potential impact: Concurrent use may reduce the efficacy of TIROSINT by binding and delaying or preventing absorption, potentially resulting in hypothyroidism Drug or Drug Class Effect Calcium Carbonate Ferrous Sulfate Calcium carbonate may form an insoluble chelate with levothyroxine, and ferrous sulfate likely forms a ferric-thyroxine complex.
+Administer TIROSINT at least 4 hours apart from these agents.
+
+Drug interactions
+Orlistat Monitor patients treated concomitantly with orlistat and TIROSINT for changes in thyroid function.
+Bile Acid Sequestrants -Colesevelam -Cholestyramine -Colestipol Ion Exchange Resins -Kayexalate -Sevelamer Bile acid sequestrants and ion exchange resins are known to decrease levothyroxine absorption.
+Administer TIROSINT at least 4 hours prior to these drugs or monitor thyrotropin (TSH) levels.
+
+Drug interactions
+Other drugs: Proton Pump Inhibitors Sucralfate Antacids - Aluminum & Magnesium Hydroxides - Simethicone Gastric acidity is an essential requirement for adequate absorption of levothyroxine.
+Sucralfate, antacids and proton pump inhibitors may cause hypochlorhydria, affect intragastric pH, and reduce levothyroxine absorption.
+
+Drug interactions
+Monitor patients appropriately Table 3: Drugs That May Alter T4 and Triiodothyronine (T3) Serum Transport Without Affecting Free Thyroxine (FT4) Concentration (Euthyroidism) Drug or Drug Class Effect Clofibrate Estrogen-containing oral contraceptives Estrogens (oral) Heroin / Methadone 5-Fluorouracil Mitotane Tamoxifen These drugs may increase serum thyroxine-binding globulin (TBG) concentration.
+Androgens / Anabolic Steroids Asparaginase Glucocorticoids Slow-Release Nicotinic Acid These drugs may decrease serum TBG concentration.
+
+Drug interactions
+Potential impact (below) : Administration of these agents with TIROSINT results in an initial transient increase in FT4.
+Continued administration results in a decrease in serum T4 and normal FT4 and TSH concentrations.
+Salicylates (> 2 g/day) Salicylates inhibit binding of T4 and T3 to TBG and transthyretin.
+An initial increase in serum FT4 is followed by return of FT4 to normal levels with sustained therapeutic serum salicylate concentrations, although total T4 levels may decrease by as much as 30%.
+
+Drug interactions
+Other drugs: Carbamazepine Furosemide (> 80 mg IV) Heparin Hydantoins Non-Steroidal Anti-inflammatory Drugs - Fenamates These drugs may cause protein-binding site displacement .
+Furosemide has been shown to inhibit the protein binding of T4 to TBG and albumin, causing an increased free-T4 fraction in serum.
+Furosemide competes for T4-binding sites on TBG, prealbumin, and albumin, so that a single high dose can acutely lower the total T4 level.
+
+Drug interactions
+Phenytoin and carbamazepine reduce serum protein binding of levothyroxine, and total and free-T4 may be reduced by 20% to 40%, but most patients have normal serum TSH levels and are clinically euthyroid.
+Closely monitor thyroid hormone parameters.
+Table 4: Drugs That May Alter Hepatic Metabolism of T4 (Hypothyroidism) Potential impact: Stimulation of hepatic microsomal drug-metabolizing enzyme activity may cause increased hepatic degradation of levothyroxine, resulting in increased TIROSINT requirements.
+
+Drug interactions
+Drug or Drug Class Effect Phenobarbital Rifampin Phenobarbital has been shown to reduce the response to thyroxine.
+Phenobarbital increases L-thyroxine metabolism by inducing uridine 5'-diphospho-glucuronosyltransferase (UGT) and leads to a lower T4 serum levels.
+Changes in thyroid status may occur if barbiturates are added or withdrawn from patients being treated for hypothyroidism.
+Rifampin has been shown to accelerate the metabolism of levothyroxine.
+
+Drug interactions
+Table 5: Drugs That May Decrease Conversion of T4 to T3 Potential impact: Administration of these enzyme inhibitors decreases the peripheral conversion of T4 to T3, leading to decreased T3 levels.
+However, serum T4 levels are usually normal but may occasionally be slightly increased.
+Drug or Drug Class Effect Beta-adrenergic antagonists (e.g., Propranolol > 160 mg/day) In patients treated with large doses of propranolol (> 160 mg/day), T3 and T4 levels change, TSH levels remain normal, and patients are clinically euthyroid.
+
+Drug interactions
+Actions of particular beta-adrenergic antagonists may be impaired when the hypothyroid patient is converted to the euthyroid state.
+Glucocorticoids (e.g., Dexamethasone ≥ 4 mg/day) Short-term administration of large doses of glucocorticoids may decrease serum T3 concentrations by 30% with minimal change in serum T4 levels.
+However, long-term glucocorticoid therapy may result in slightly decreased T3 and T4 levels due to decreased TBG production (see Table 3 above).
+
+Drug interactions
+Other: Amiodarone Amiodarone inhibits peripheral conversion of levothyroxine (T4) to triiodothyronine (T3) and may cause isolated biochemical changes (increase in serum free-T4, and decrease or normal free-T3) in clinically euthyroid patients.
+7.2 Antidiabetic Therapy Addition of TIROSINT therapy in patients with diabetes mellitus may worsen glycemic control and result in increased antidiabetic agent or insulin requirements.
+Careful monitor glycemic control, especially when thyroid therapy is started, changed, or discontinued [see Warnings and Precautions (5.5) ] .
+
+Drug interactions
+7.3 Oral Anticoagulants TIROSINT increases the response to oral anticoagulant therapy.
+Therefore, a decrease in the dose of anticoagulant may be warranted with correction of the hypothyroid state or when the TIROSINT dose is increased.
+Closely monitor coagulation tests to permit appropriate and timely dosage adjustments.
+7.4 Digitalis Glycosides TIROSINT may reduce the therapeutic effects of digitalis glycosides.
+Serum digitalis glycoside levels may decrease when a hypothyroid patient becomes euthyroid, necessitating an increase in the dose of digitalis glycosides.
+
+Drug interactions
+7.5 Antidepressant Therapy Concurrent use of tricyclic (e.g., Amitriptyline) or tetracyclic (e.g., Maprotiline) antidepressants and TIROSINT may increase the therapeutic and toxic effects of both drugs, possibly due to increased receptor sensitivity to catecholamines.
+Toxic effects may include increased risk of cardiac arrhythmias and central nervous system stimulation.
+TIROSINT may accelerate the onset of action of tricyclics.
+Administration of sertraline in patients stabilized on TIROSINT may result in increased TIROSINT requirements.
+
+Drug interactions
+7.6 Ketamine Concurrent use of ketamine and TIROSINT may produce marked hypertension and tachycardia.
+Closely monitor blood pressure and heart rate in these patients.
+7.7 Sympathomimetics Concurrent use of sympathomimetics and TIROSINT may increase the effects of sympathomimetics or thyroid hormone.
+Thyroid hormones may increase the risk of coronary insufficiency when sympathomimetic agents are administered to patients with coronary artery disease.
+7.8 Tyrosine-Kinase Inhibitors Concurrent use of tyrosine-kinase inhibitors such as imatinib may cause hypothyroidism.
+
+Drug interactions
+Closely monitor TSH levels in such patients.
+7.9 Drug-Food Interactions Consumption of certain foods may affect TIROSINT absorption thereby necessitating adjustments in dosing [see Dosage and Administration (2.1) ] .
+Soybean flour (infant formula), cottonseed meal, walnuts, and dietary fiber may bind and decrease the absorption of TIROSINT from the GI tract.
+Grapefruit juice may delay the absorption of levothyroxine and reduce its bioavailability.
+7.10 Drug-Laboratory Test Interactions Consider changes in TBG concentration when interpreting T4 and T3 values.
+
+Drug interactions
+Measure and evaluate unbound (free) hormone and/or determine the free T4 index (FT4I) in this circumstance.
+Pregnancy, infectious hepatitis, estrogens, estrogen-containing oral contraceptives, and acute intermittent porphyria increase TBG concentrations.
+Nephrosis, severe hypoproteinemia, severe liver disease, acromegaly, androgens and corticosteroids decrease TBG concentration.
+Familial hyper- or hypo-thyroxine binding globulinemias have been described, with the incidence of TBG deficiency approximating 1 in 9000.
+
+Adverse reactions
+6 ADVERSE REACTIONS Adverse reactions associated with TIROSINT therapy are primarily those of hyperthyroidism due to therapeutic overdosage [see Warnings and Precautions (5) and Overdosage (10) ].
+
+Adverse reactions
+Adverse reactions associated with TIROSINT are primarily those of hyperthyroidism due to therapeutic overdosage including: arrhythmias, myocardial infarction, dyspnea, muscle spasm, headache, nervousness, irritability, insomnia, tremors, muscle weakness, increased appetite, weight loss, diarrhea, heat intolerance, menstrual irregularities, and skin rash ( 6 ) To report SUSPECTED ADVERSE REACTIONS, contact IBSA Pharma Inc. at 1-800-587-3513, or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch .
+
+Adverse reactions
+Adverse Reactions in Children Pseudotumor cerebri and slipped capital femoral epiphysis have been reported in children receiving levothyroxine therapy.
+Overtreatment may result in craniosynostosis in infants and premature closure of the epiphyses in children with resultant compromised adult height.
+Hypersensitivity Reactions Hypersensitivity reactions to inactive ingredients have occurred in patients treated with thyroid hormone products.
+
+Adverse reactions
+These include urticaria, pruritus, skin rash, flushing, angioedema, various GI symptoms (abdominal pain, nausea, vomiting and diarrhea), fever, arthralgia, serum sickness and wheezing.
+Hypersensitivity to levothyroxine itself is not known to occur.

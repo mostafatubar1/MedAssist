@@ -1,0 +1,63 @@
+BRIMONIDINE TARTRATE (OPHTHALMIC) — FDA label 20261204
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a634ed6-f00a-472e-93c9-8dcd496997a2
+
+Indications and usage
+1 INDICATIONS AND USAGE Brimonidine tartrate ophthalmic solution is indicated for the reduction of elevated intraocular pressure (IOP) in patients with open-angle glaucoma or ocular hypertension.
+(1) Brimonidine tartrate ophthalmic solution 0.1% is an alpha-adrenergic agonist indicated for the reduction of elevated intraocular pressure (IOP) in patients with open-angle glaucoma or ocular hypertension.
+
+Contraindications
+4 CONTRAINDICATIONS Neonates and infants (pediatric patients younger than 2 years old).
+( 4.1 ) Hypersensitivity Reactions ( 4.2 ) 4.1 Neonates and Infants (Pediatric Patients Younger than 2 Years Old) Brimonidine tartrate ophthalmic solution is contraindicated in neonates and infants (pediatric patients younger than 2 years old). [see Use in Specific Populations (8.4) ].
+
+Contraindications
+4.2 Hypersensitivity Reactions Brimonidine tartrate ophthalmic solution is contraindicated in patients who have exhibited a hypersensitivity reaction to any component of this medication in the past.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Potentiation of vascular insufficiency.
+(5.1) 5.1 Potentiation of Vascular Insufficiency Brimonidine tartrate ophthalmic solution may potentiate syndromes associated with vascular insufficiency.
+Brimonidine tartrate ophthalmic solution should be used with caution in patients with depression, cerebral or coronary insufficiency, Raynaud's phenomenon, orthostatic hypotension, or thromboangiitis obliterans.
+
+Warnings and cautions
+5.2 Severe Cardiovascular Disease Although brimonidine tartrate ophthalmic solution had minimal effect on the blood pressure of patients in clinical studies, caution should be exercised in treating patients with severe cardiovascular disease.
+5.3 Contamination of Topical Ophthalmic Products After Use There have been reports of bacterial keratitis associated with the use of multiple-dose containers of topical ophthalmic products.
+
+Warnings and cautions
+These containers had been inadvertently contaminated by patients who, in most cases, had a concurrent corneal disease or a disruption of the ocular epithelial surface.
+Do not touch the tip of the dispensing container to the eye or surrounding structures.
+Serious damage to the eye and subsequent loss of vision may result from using contaminated solutions [see Patient Counseling Information (17) ].
+
+Drug interactions
+7 DRUG INTERACTIONS Antihypertensives/cardiac glycosides may lower blood pressure.
+( 7.1 ) Use with CNS depressants may result in an additive or potentiating effect.
+( 7.2 ) Tricyclic antidepressants may potentially blunt the hypotensive effect of systemic clonidine.
+( 7.3 ) Monoamine oxidase inhibitors may result in increased hypotension.
+
+Drug interactions
+( 7.4 ) 7.1 Antihypertensives/Cardiac Glycosides Because brimonidine tartrate ophthalmic solution may reduce blood pressure, caution in using drugs such as antihypertensives and/or cardiac glycosides with brimonidine tartrate ophthalmic solution is advised.
+7.2 CNS Depressants Although specific drug interaction studies have not been conducted with brimonidine tartrate ophthalmic solution, the possibility of an additive or potentiating effect with CNS depressants (alcohol, barbiturates, opiates, sedatives, or anesthetics) should be considered.
+
+Drug interactions
+7.3 Tricyclic Antidepressants Tricyclic antidepressants have been reported to blunt the hypotensive effect of systemic clonidine.
+It is not known whether the concurrent use of these agents with brimonidine tartrate ophthalmic solution in humans can lead to resulting interference with the IOP-lowering effect.
+Caution is advised in patients taking tricyclic antidepressants which can affect the metabolism and uptake of circulating amines.
+
+Drug interactions
+7.4 Monoamine Oxidase Inhibitors Monoamine oxidase (MAO) inhibitors may theoretically interfere with the metabolism of brimonidine and potentially result in an increased systemic side-effect such as hypotension.
+Caution is advised in patients taking MAO inhibitors which can affect the metabolism and uptake of circulating amines.
+
+Adverse reactions
+6 ADVERSE REACTIONS Most common adverse reactions occurring in approximately 5% to 20% of patients receiving brimonidine ophthalmic solution (0.1% to 0.2%) included allergic conjunctivitis, burning sensation, conjunctival folliculosis, conjunctival hyperemia, eye pruritus, hypertension, ocular allergic reaction, oral dryness and visual disturbance.
+( 6.1 ) To report SUSPECTED ADVERSE REACTIONS, contact Upsher-Smith Laboratories, LLC at 1-855-899-9180 or the FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.
+
+Adverse reactions
+Adverse reactions occurring in approximately 10% to 20% of the subjects receiving brimonidine ophthalmic solution (0.1% to 0.2%) included: allergic conjunctivitis, conjunctival hyperemia, and eye pruritus.
+Adverse reactions occurring in approximately 5% to 9% included: burning sensation, conjunctival folliculosis, hypertension, ocular allergic reaction, oral dryness, and visual disturbance.
+
+Adverse reactions
+The following reactions were reported in less than 1% of subjects: corneal erosion, hordeolum, nasal dryness, and taste perversion.
+6.2 Postmarketing Experience The following reactions have been identified during postapproval use of brimonidine tartrate ophthalmic solutions.
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.
+
+Adverse reactions
+Bradycardia, depression, hypersensitivity, iritis, keratoconjunctivitis sicca, miosis, nausea, skin reactions (including erythema, eyelid pruritus, rash, and vasodilation), syncope, and tachycardia.
+Apnea, coma, hypotension, hypothermia, hypotonia, lethargy, pallor, respiratory depression, and somnolence have been reported in infants receiving brimonidine tartrate ophthalmic solutions.

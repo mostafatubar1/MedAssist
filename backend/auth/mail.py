@@ -52,11 +52,10 @@ def _write_local(message: EmailMessage) -> None:
     mailbox = Path(os.getenv("AUTH_MAILBOX_DIR", "var/auth-mailbox")).expanduser()
     mailbox.mkdir(mode=0o700, parents=True, exist_ok=True)
     name = f"{uuid4().hex}.eml"
-    # A private temporary file and atomic rename avoid partial messages and
-    # ensure that one-time credentials are not world-readable.
+    # mkstemp creates a private file on POSIX. Windows uses the mailbox ACL.
+    # Rename the completed message so the reader never sees a partial file.
     fd, temporary = tempfile.mkstemp(prefix=".pending-", dir=mailbox)
     try:
-        os.fchmod(fd, 0o600)
         with os.fdopen(fd, "wb") as stream:
             stream.write(message.as_bytes())
             stream.flush()

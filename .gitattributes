@@ -1,0 +1,4 @@
+# Preserve the exact bytes used to fingerprint and validate the supplied RAG index.
+/.model-cache/** -text
+/kb/** -text
+/rag_review/** -text

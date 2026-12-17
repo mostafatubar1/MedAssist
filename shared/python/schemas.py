@@ -274,6 +274,8 @@ class PatientThread(BaseModel):
 
 
 class EvaluationRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     date: date
     index_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
     n: int = Field(gt=0)

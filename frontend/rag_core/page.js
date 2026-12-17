@@ -8,6 +8,11 @@ import { readBodyMapContext, clearBodyMapContext } from "../body_map/storage.js"
 import { api, describeApiError } from "../api/client.js";
 
 const CATEGORIES = ["Symptoms", "Treatments", "Drug interactions", "Preventive care"];
+const FEEDBACK_OPTIONS = [
+  ["helpful", "Helpful", "thumb"],
+  ["not-helpful", "Not helpful", "thumb"],
+  ["accuracy-concern", "Accuracy concern", "flag"],
+];
 const STARTERS = {
   Symptoms: "Why do different conditions sometimes cause the same symptoms?",
   Treatments: "How are the benefits and risks of a treatment compared?",
@@ -36,12 +41,77 @@ function confidenceDetails(value) {
   return [safe, "Limited grounding", "red"];
 }
 
-function answerMarkup(answer, responseFeedback) {
-  const scored = answer.grounding_confidence !== null && Number.isFinite(Number(answer.grounding_confidence));
-  const [value, label, tone] = scored ? confidenceDetails(answer.grounding_confidence) : [0, "Unscored", "neutral"];
+function citationsMarkup(sources) {
+  const entries = sources.map((source, index) => {
+    const url = safeUrl(source.url);
+    const title = escapeHtml(source.title);
+    const site = url === "#" ? "" : escapeHtml(new URL(source.url).hostname);
+    return `<li>
+      <span class="citation-index">${index + 1}</span>
+      <div class="citation-content">
+        ${url === "#" ? `<strong>${title}</strong>` : `<a href="${url}" target="_blank" rel="noreferrer"><span>${title}</span>${icon("external", 14)}</a>`}
+        ${site ? `<span class="citation-site">${site}</span>` : ""}
+        ${source.snippet ? `<p>${escapeHtml(source.snippet)}</p>` : ""}
+      </div>
+    </li>`;
+  }).join("");
+  return `<section class="citations" aria-label="Sources">
+    <div class="citations__heading"><strong>Sources</strong><span>${sources.length} reference${sources.length === 1 ? "" : "s"}</span></div>
+    ${entries ? `<ol>${entries}</ol>` : '<p class="muted">No sources were included.</p>'}
+  </section>`;
+}
+
+function answerDetailsMarkup(answer) {
+  const scored = Number.isFinite(answer.grounding_confidence);
+  const [value, label, tone] = scored ? confidenceDetails(answer.grounding_confidence) : [0, "Grounding unscored", "neutral"];
   const sources = Array.isArray(answer.sources) ? answer.sources : [];
-  const feedbackLabel = responseFeedback === "helpful" ? "helpful" : responseFeedback === "not-helpful" ? "not helpful" : "accuracy concern";
-  return `<article class="chat-message chat-message--assistant" data-answer-id="${escapeHtml(answer.id || "")}"><div class="chat-message__avatar" aria-hidden="true">${icon("spark", 18)}</div><div class="chat-message__content"><div class="message-meta"><strong>MedAssist</strong><span>${escapeHtml(formatDateTime(answer.created_at))}</span></div><p>${escapeHtml(answer.text)}</p><div class="confidence" aria-label="${label}${scored ? `: ${Math.round(value * 100)} percent` : ""}"><div class="confidence__label"><span>Source grounding</span>${badge(label, tone)}</div>${scored ? `<div class="confidence__track"><span style="width:${value * 100}%"></span></div><small>${Math.round(value * 100)}% grounding score · not medical certainty</small>` : "<small>Source grounding is not medical certainty.</small>"}</div><div class="citations"><div class="citations__heading"><strong>Sources</strong><span>${sources.length} reference${sources.length === 1 ? "" : "s"}</span></div>${sources.length ? `<ol>${sources.map((source, index) => `<li><span class="citation-index">${index + 1}</span><div>${safeUrl(source.url) === "#" ? `<strong>${escapeHtml(source.title)}</strong>` : `<a href="${safeUrl(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)}</a>`}${source.snippet ? `<p>${escapeHtml(source.snippet)}</p>` : ""}</div></li>`).join("")}</ol>` : '<p class="muted">No sources were included.</p>'}</div><div class="answer-actions"><button class="text-button" type="button" data-action="retry-answer"><span aria-hidden="true">↻</span>Retry response</button><fieldset class="feedback-control"><legend>Rate this answer</legend><button type="button" data-answer-feedback="helpful" aria-pressed="${answer.rating === "helpful" || responseFeedback === "helpful"}">Helpful</button><button type="button" data-answer-feedback="not-helpful" aria-pressed="${answer.rating === "not-helpful" || responseFeedback === "not-helpful"}">Not helpful</button><button type="button" data-answer-feedback="accuracy-concern" aria-pressed="${Boolean(answer.accuracy_concern || answer.rating === "accuracy-concern" || responseFeedback === "accuracy-concern")}">Accuracy concern</button></fieldset></div>${responseFeedback ? `<p class="feedback-confirmation" role="status">Feedback saved for this session: ${feedbackLabel}.</p>` : ""}</div></article>`;
+  const paragraphs = answer.text.split(/\n[ \t]*\n/).map((text) => `<p>${escapeHtml(text)}</p>`).join("");
+  return `<div class="answer-details">
+    <div class="answer-text">${paragraphs}</div>
+    ${citationsMarkup(sources)}
+    <div class="confidence">
+      ${badge(scored ? `${label} · ${Math.round(value * 100)}%` : label, tone)}
+      <small>Source grounding is not medical certainty.</small>
+    </div>
+  </div>`;
+}
+
+function feedbackMarkup(answer, { history = false, demoRating = "", notice } = {}) {
+  const attribute = history ? "data-history-feedback" : "data-answer-feedback";
+  return `<fieldset class="feedback-control" ${history ? `data-history-answer="${escapeHtml(answer.id)}"` : ""}>
+    <legend>Rate this answer</legend>
+    <div class="feedback-control__choices">
+      ${FEEDBACK_OPTIONS.map(([rating, label, symbol]) => {
+        const pressed = rating === answer.rating || rating === demoRating
+          || (rating === "accuracy-concern" && Boolean(answer.accuracy_concern));
+        return `<button type="button" class="feedback-choice feedback-choice--${rating}" ${attribute}="${rating}" aria-pressed="${pressed}">
+          ${icon(symbol, 16)}<span>${label}</span>
+        </button>`;
+      }).join("")}
+    </div>
+    ${notice?.answerId && notice.answerId === answer.id ? `<p class="feedback-message feedback-message--${notice.tone}" role="${notice.tone === "error" ? "alert" : "status"}">
+      <strong>${escapeHtml(notice.title)}</strong>${notice.body ? ` <span>${escapeHtml(notice.body)}</span>` : ""}
+    </p>` : ""}
+  </fieldset>`;
+}
+
+function answerMarkup(answer, responseFeedback, notice) {
+  const feedbackLabel = FEEDBACK_OPTIONS.find(([rating]) => rating === responseFeedback)?.[1];
+  return `<article class="chat-message chat-message--assistant" data-answer-id="${escapeHtml(answer.id || "")}">
+    <header class="answer-header">
+      <span class="chat-message__avatar">${icon("spark", 18)}</span>
+      <strong>MedAssist</strong>
+      <time datetime="${escapeHtml(answer.created_at)}">${escapeHtml(formatDateTime(answer.created_at))}</time>
+    </header>
+    ${answerDetailsMarkup(answer)}
+    <footer class="answer-actions">
+      ${feedbackMarkup(answer, { demoRating: responseFeedback, notice })}
+      <button class="answer-retry" type="button" data-action="retry-answer">
+        ${icon("refresh", 15)}<span>Retry response</span>
+      </button>
+      ${feedbackLabel ? `<p class="feedback-confirmation" role="status">Feedback saved for this session · ${feedbackLabel}</p>` : ""}
+    </footer>
+  </article>`;
 }
 
 export function mountPatientChat(container, context) {
@@ -59,16 +129,24 @@ export function mountPatientChat(container, context) {
   let historyCategory = "all";
   let feedback = null;
   let busy = false;
+  const routeRequests = new AbortController();
 
   function tabsMarkup() {
     return `<div class="view-tabs" role="tablist" aria-label="Question workspace"><button type="button" role="tab" data-tab="ask" aria-selected="${tab === "ask"}" tabindex="${tab === "ask" ? "0" : "-1"}" class="${tab === "ask" ? "is-active" : ""}">Ask a question</button><button type="button" role="tab" data-tab="history" aria-selected="${tab === "history"}" tabindex="${tab === "history" ? "0" : "-1"}" class="${tab === "history" ? "is-active" : ""}">My submissions <span>${history?.length || 0}</span></button></div>`;
   }
 
   function relatedMarkup() {
-    const questions = isDemo ? demoRelatedQuestions[category] || [] : relatedQuestions(history, category, draftText);
+    const questions = isDemo
+      ? (demoRelatedQuestions[category] || []).filter((question) => question.toLowerCase() !== draftText.trim().toLowerCase())
+      : relatedQuestions(history, category, draftText);
     return questions.length ? `<section class="related-questions" aria-labelledby="related-title">
       <h2 id="related-title">Related questions</h2><div>${questions.map((question) => `<button type="button" data-related-question="${escapeHtml(question)}">${escapeHtml(question)}<span aria-hidden="true">→</span></button>`).join("")}</div>
     </section>` : "";
+  }
+
+  function refreshRelatedQuestions() {
+    const related = container.querySelector("#related-questions");
+    if (related) related.innerHTML = relatedMarkup();
   }
 
   function bodyMapContextMarkup() {
@@ -81,7 +159,50 @@ export function mountPatientChat(container, context) {
   }
 
   function askMarkup() {
-    return `${statusBanner({ tone: "warning", title: "Need urgent help?", body: "If symptoms are severe, life-threatening, or rapidly worsening, contact local emergency services now." })}${statusBanner({ title: "Educational information only", body: "Answers do not provide diagnosis or personal treatment advice. Ask about general health information." })}${feedback ? statusBanner({ ...feedback, transient: feedback.tone === "info" || feedback.tone === "success" }) : ""}${bodyMapContextMarkup()}<section class="conversation" aria-label="Question and answer conversation" aria-live="polite">${messages.length ? messages.map((message) => message.kind === "answer" ? answerMarkup(message.answer, isDemo ? responseFeedback : "") : message.kind === "notice" ? `<div class="chat-system-note">${icon("activity", 18)}<span>${escapeHtml(message.text)}</span></div>` : patientQuestionMarkup(message)).join("") : emptyState("Ask a health question", "Describe what you want to understand without including unnecessary personal information.", '<button class="button button--secondary" type="button" data-action="focus-composer">Write a question</button>')}${busy ? '<div class="chat-typing" role="status"><span class="spinner"></span><span>Checking local evidence…</span></div>' : ""}</section><form class="composer composer--structured" id="question-form"><label class="composer-category" for="question-category"><span>Category</span><select id="question-category">${CATEGORIES.map((item) => `<option${category === item ? " selected" : ""}>${item}</option>`).join("")}</select></label><label for="patient-question">Your question${bodyMapContext ? " about the attached body map" : ""}</label><textarea id="patient-question" rows="3" placeholder="${bodyMapContext ? "What would you like to understand about these details?" : "What would you like to understand?"}" maxlength="1200"${busy ? " disabled" : ""}>${escapeHtml(draftText)}</textarea>${isDemo ? "" : '<label class="permission-check"><input id="external-approval" type="checkbox"><span>I give permission to send this general, non-identifying question and limited local evidence to Groq for one answer. My identity, map details, history, and notes are not sent.</span></label>'}<div class="composer__footer"><span id="question-count">${draftText.length}/1200 · Shift + Enter for a new line</span><button class="button button--primary" type="submit"${!draftText.trim() || busy ? " disabled" : ""}><span>${busy ? "Checking…" : "Ask MedAssist"}</span><span aria-hidden="true">↑</span></button></div></form>${relatedMarkup()}`;
+    const conversation = messages.map((message) => {
+      if (message.kind === "answer") return answerMarkup(message.answer, isDemo ? responseFeedback : "", feedback);
+      if (message.kind === "notice") return `<div class="chat-system-note">${icon("activity", 18)}<span>${escapeHtml(message.text)}</span></div>`;
+      return patientQuestionMarkup(message);
+    }).join("");
+    return `
+      <aside class="chat-safety" aria-label="Medical safety">
+        ${icon("shield", 19)}
+        <p><strong>Educational information only.</strong> Answers do not provide diagnosis or personal treatment advice.
+          For severe, life-threatening, or rapidly worsening symptoms, contact local emergency services.</p>
+      </aside>
+      ${feedback && !feedback.answerId ? statusBanner({ ...feedback, transient: feedback.tone === "info" || feedback.tone === "success" }) : ""}
+      ${bodyMapContextMarkup()}
+      ${conversation || busy ? `<section class="conversation" aria-label="Question and answer conversation" aria-live="polite">
+        ${conversation}
+        ${busy ? '<div class="chat-typing" role="status"><span class="spinner"></span><span>Checking local evidence…</span></div>' : ""}
+      </section>` : ""}
+      <form class="composer" id="question-form">
+        <div class="composer__header">
+          <label for="patient-question">Your question${bodyMapContext ? " about the attached body map" : ""}</label>
+          <label class="composer-category" for="question-category">
+            <span>Category</span>
+            <select id="question-category">${CATEGORIES.map((item) => `<option${category === item ? " selected" : ""}>${item}</option>`).join("")}</select>
+          </label>
+        </div>
+        <textarea id="patient-question" rows="3" placeholder="${bodyMapContext ? "What would you like to understand about these details?" : "Ask a general health question"}" maxlength="1200"${busy ? " disabled" : ""}>${escapeHtml(draftText)}</textarea>
+        ${isDemo ? "" : `<label class="permission-check">
+          <input id="external-approval" type="checkbox" aria-labelledby="approval-label" aria-describedby="approval-detail">
+          <span>
+            <strong id="approval-label">Allow one request to Groq</strong>
+            <span id="approval-detail">Send this general, non-identifying question and limited local evidence for one answer. Your identity, body map, history, and notes stay in MedAssist.</span>
+          </span>
+        </label>`}
+        <div class="composer__footer">
+          <div class="composer__meta">
+            <span id="question-count">${draftText.length}/1200</span>
+            <span class="composer__shortcut">Shift + Enter for a new line</span>
+          </div>
+          <button class="button button--primary" type="submit"${!draftText.trim() || busy ? " disabled" : ""}>
+            <span>${busy ? "Checking…" : "Ask MedAssist"}</span><span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </form>
+      <div id="related-questions">${relatedMarkup()}</div>`;
   }
 
   function historyMarkup() {
@@ -89,8 +210,26 @@ export function mountPatientChat(container, context) {
     if (!isDemo && Array.isArray(history) && history.length === 0) return emptyState("No submission history", "Your submitted questions will appear here.");
     const query = historySearch.trim().toLowerCase();
     const filtered = history.filter((item) => (historyStatus === "all" || item.status === historyStatus) && (historyCategory === "all" || item.category === historyCategory) && (!query || item.text.toLowerCase().includes(query)));
-    const list = filtered.length ? `<div class="submission-list">${filtered.map((item) => `<article><div><span class="status-dot status-dot--${item.status}"><span aria-hidden="true"></span>${escapeHtml(titleCase(item.status))}</span>${badge(item.category || "General", "neutral")}${item.bodyMapAreas ? badge(`Body map · ${item.bodyMapAreas}`, "teal") : ""}</div><h3>${escapeHtml(item.text)}</h3><time datetime="${escapeHtml(item.created_at)}">${escapeHtml(relativeTime(item.created_at))}</time>${item.reason ? `<p>${escapeHtml(item.reason)}</p>` : ""}${item.answer ? `<div class="submission-answer"><strong>MedAssist · ${item.answer.sources?.length || 0} verified reference${item.answer.sources?.length === 1 ? "" : "s"}</strong><p>${escapeHtml(item.answer.text)}</p><small>Source grounding is not medical certainty.</small><div class="citations"><ol>${(item.answer.sources || []).map((source) => `<li><div>${safeUrl(source.url) === "#" ? escapeHtml(source.title) : `<a href="${safeUrl(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)}</a>`}<p>${escapeHtml(source.snippet || "")}</p></div></li>`).join("")}</ol></div><fieldset class="feedback-control" data-history-answer="${escapeHtml(item.answer.id)}"><legend>Rate this answer</legend>${["helpful", "not-helpful", "accuracy-concern"].map((rating) => `<button type="button" data-history-feedback="${rating}" aria-pressed="${rating === "accuracy-concern" ? Boolean(item.answer.accuracy_concern || item.answer.rating === rating) : item.answer.rating === rating}">${rating === "helpful" ? "Helpful" : rating === "not-helpful" ? "Not helpful" : "Accuracy concern"}</button>`).join("")}</fieldset></div>` : ""}</article>`).join("")}</div>` : emptyState("No matching submissions", "Try a different search, status, or category.");
-    return `<section class="content-section submission-history"><div class="section-heading"><div><h2>My submissions</h2><p>${filtered.length} of ${history.length} shown</p></div></div><div class="toolbar"><label class="search-field">${icon("search")}<span class="sr-only">Search submissions</span><input id="history-search" type="search" value="${escapeHtml(historySearch)}" placeholder="Search questions"></label><label class="filter-field"><span>Status</span><select id="history-status"><option value="all">All statuses</option><option value="pending"${historyStatus === "pending" ? " selected" : ""}>Pending</option>${["answered", "abstained", "failed"].map((status) => `<option value="${status}"${historyStatus === status ? " selected" : ""}>${titleCase(status)}</option>`).join("")}</select></label><label class="filter-field"><span>Category</span><select id="history-category"><option value="all">All categories</option>${CATEGORIES.map((item) => `<option value="${item}"${historyCategory === item ? " selected" : ""}>${item}</option>`).join("")}</select></label></div><div id="history-results">${list}</div></section>`;
+    const cards = filtered.map((item) => {
+      const { answer } = item;
+      return `<article>
+        <div class="submission-meta">
+          <span class="status-dot status-dot--${item.status}"><span aria-hidden="true"></span>${escapeHtml(titleCase(item.status))}</span>
+          ${badge(item.category || "General", "neutral")}
+          ${item.bodyMapAreas ? badge(`Body map · ${item.bodyMapAreas}`, "teal") : ""}
+        </div>
+        <h3>${escapeHtml(item.text)}</h3>
+        <time datetime="${escapeHtml(item.created_at)}">${escapeHtml(relativeTime(item.created_at))}</time>
+        ${item.reason ? `<p>${escapeHtml(item.reason)}</p>` : ""}
+        ${answer ? `<div class="submission-answer">
+          ${answerDetailsMarkup(answer)}
+          <div class="answer-actions">${feedbackMarkup(answer, { history: true, notice: feedback })}</div>
+        </div>` : ""}
+      </article>`;
+    }).join("");
+    const list = cards ? `<div class="submission-list">${cards}</div>`
+      : emptyState("No matching submissions", "Try a different search, status, or category.");
+    return `${feedback && !feedback.answerId ? statusBanner({ ...feedback, transient: feedback.tone === "success" }) : ""}<section class="content-section submission-history"><div class="section-heading"><div><h2>My submissions</h2><p>${filtered.length} of ${history.length} shown</p></div></div><div class="toolbar"><label class="search-field">${icon("search")}<span class="sr-only">Search submissions</span><input id="history-search" type="search" value="${escapeHtml(historySearch)}" placeholder="Search questions"></label><label class="filter-field"><span>Status</span><select id="history-status"><option value="all">All statuses</option><option value="pending"${historyStatus === "pending" ? " selected" : ""}>Pending</option>${["answered", "abstained", "failed"].map((status) => `<option value="${status}"${historyStatus === status ? " selected" : ""}>${titleCase(status)}</option>`).join("")}</select></label><label class="filter-field"><span>Category</span><select id="history-category"><option value="all">All categories</option>${CATEGORIES.map((item) => `<option value="${item}"${historyCategory === item ? " selected" : ""}>${item}</option>`).join("")}</select></label></div><div id="history-results">${list}</div></section>`;
   }
 
   function render() {
@@ -106,36 +245,43 @@ export function mountPatientChat(container, context) {
     container.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => { tab = button.dataset.tab; feedback = null; render(); }));
     const input = container.querySelector("#patient-question");
     const form = container.querySelector("#question-form");
-    input?.addEventListener("input", () => { draftText = input.value; container.querySelector("#question-count").textContent = `${input.value.length}/1200 · Shift + Enter for a new line`; form.querySelector('button[type="submit"]').disabled = !input.value.trim() || busy; });
-    input?.addEventListener("change", () => {
-      for (const button of container.querySelectorAll("[data-related-question]")) {
-        button.hidden = button.dataset.relatedQuestion.trim().toLowerCase() === draftText.trim().toLowerCase();
-      }
+    input?.addEventListener("input", () => {
+      draftText = input.value;
+      container.querySelector("#question-count").textContent = `${draftText.length}/1200`;
+      form.querySelector('button[type="submit"]').disabled = !draftText.trim() || busy;
+      const approval = container.querySelector("#external-approval");
+      if (approval) approval.checked = false;
+      refreshRelatedQuestions();
     });
     input?.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
     form?.addEventListener("submit", (event) => submit(event, input.value.trim()));
     container.querySelector("#question-category")?.addEventListener("change", (event) => { category = event.target.value; render(); requestAnimationFrame(() => container.querySelector("#patient-question")?.focus()); });
-    container.querySelector('[data-action="focus-composer"]')?.addEventListener("click", () => input.focus());
     container.querySelector('[data-action="remove-body-context"]')?.addEventListener("click", () => {
       bodyMapContext = null;
       clearBodyMapContext(context.user.id);
       feedback = { tone: "info", title: "Body map removed", body: "New questions will no longer include the body-map details." };
       render();
     });
-    container.querySelectorAll("[data-related-question]").forEach((button) => button.addEventListener("click", () => { draftText = button.dataset.relatedQuestion; input.value = draftText; if (!isDemo) container.querySelector("#external-approval").checked = false; input.dispatchEvent(new Event("input")); input.focus(); }));
+    container.querySelector("#related-questions")?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-related-question]");
+      if (!button) return;
+      input.value = button.dataset.relatedQuestion;
+      input.dispatchEvent(new Event("input"));
+      input.focus();
+    });
     container.querySelector("#history-search")?.addEventListener("input", (event) => { historySearch = event.target.value; render(); requestAnimationFrame(() => { const searchInput = container.querySelector("#history-search"); searchInput?.focus(); searchInput?.setSelectionRange(historySearch.length, historySearch.length); }); });
     container.querySelector("#history-status")?.addEventListener("change", (event) => { historyStatus = event.target.value; render(); });
     container.querySelector("#history-category")?.addEventListener("change", (event) => { historyCategory = event.target.value; render(); });
     container.querySelectorAll("[data-answer-feedback]").forEach((button) => button.addEventListener("click", () => {
       const card = button.closest("[data-answer-id]");
       if (isDemo) { responseFeedback = button.dataset.answerFeedback; render(); return; }
-      if (card?.dataset.answerId) saveFeedback(card.dataset.answerId, button.dataset.answerFeedback);
+      if (card?.dataset.answerId) saveFeedback(card.dataset.answerId, button.dataset.answerFeedback, button);
     }));
     container.querySelectorAll("[data-history-feedback]").forEach((button) => button.addEventListener("click", () => {
       const answerId = button.closest("[data-history-answer]")?.dataset.historyAnswer;
       if (!answerId) return;
-      if (isDemo) { feedback = { tone: "success", title: "Feedback saved", body: "Demo feedback is kept for this session." }; return render(); }
-      saveFeedback(answerId, button.dataset.historyFeedback);
+      if (isDemo) { feedback = { answerId, tone: "success", title: "Feedback saved", body: "Demo feedback is kept for this session." }; return render(); }
+      saveFeedback(answerId, button.dataset.historyFeedback, button);
     }));
     container.querySelectorAll('[data-action="retry-answer"]').forEach((button) => button.addEventListener("click", () => {
       const targetId = button.closest("[data-answer-id]")?.dataset.answerId;
@@ -176,14 +322,17 @@ export function mountPatientChat(container, context) {
       history = [{ ...q, answer: result.answer, reason: result.reason, status: q.status }, ...(Array.isArray(history) ? history : [])];
       draftText = ""; busy = false; tab = "ask"; feedback = result.answer ? null : { tone: "info", title: "No answer generated", body: result.reason || "The evidence did not support an answer." };
     } catch (error) {
+      if (routeRequests.signal.aborted) return;
       await loadHistory().catch(() => {});
       busy = false;
       feedback = { tone: "error", title: "Question could not be completed", body: describeApiError(error) };
     }
-    render(); container.querySelector("#patient-question")?.focus();
+    if (!routeRequests.signal.aborted) {
+      render(); container.querySelector("#patient-question")?.focus({ preventScroll: true });
+    }
   }
 
-  async function saveFeedback(answerId, clicked) {
+  async function saveFeedback(answerId, clicked, button) {
     if (busy) return;
     const saved = history?.find((item) => item.answer?.id === answerId)?.answer;
     const visible = messages.find((item) => item.kind === "answer" && item.answer.id === answerId)?.answer;
@@ -201,29 +350,41 @@ export function mountPatientChat(container, context) {
       else await api.createFeedback(answerId, body);
       if (saved) Object.assign(saved, body);
       if (visible) Object.assign(visible, body);
-      feedback = { tone: "success", title: "Feedback saved" };
+      feedback = { answerId, tone: "success", title: "Feedback saved" };
     } catch (error) {
-      feedback = { tone: "error", title: "Feedback not saved", body: describeApiError(error) };
+      feedback = { answerId, tone: "error", title: "Feedback not saved", body: describeApiError(error) };
     } finally {
       busy = false;
-      render();
+      if (!routeRequests.signal.aborted) {
+        const restoreFocus = document.activeElement === button;
+        render();
+        if (restoreFocus) {
+          const id = CSS.escape(answerId);
+          const action = `[data-answer-id="${id}"] [data-answer-feedback="${clicked}"]`;
+          const historyAction = `[data-history-answer="${id}"] [data-history-feedback="${clicked}"]`;
+          container.querySelector(`${action}, ${historyAction}`)?.focus({ preventScroll: true });
+        }
+      }
     }
   }
 
   async function loadHistory() {
-    const items = await api.getQuestions();
+    const items = await api.getQuestions({ signal: routeRequests.signal });
     history = items.map((item) => ({ ...item.question, answer: item.answer, reason: item.reason }));
   }
 
   render();
   if (!isDemo) loadHistory().then(() => {
-    if (container.isConnected && !draftText && !busy) render();
+    if (routeRequests.signal.aborted) return;
+    if (tab === "history" || (!draftText && !busy)) render();
+    else refreshRelatedQuestions();
   }).catch((error) => {
-    if (!container.isConnected) return;
+    if (routeRequests.signal.aborted) return;
     history = null;
     feedback = { tone: "warning", title: "History unavailable", body: describeApiError(error) };
     if (!busy) render();
   });
+  return () => routeRequests.abort();
 }
 
 function delay(ms) { return new Promise((resolve) => window.setTimeout(resolve, ms)); }

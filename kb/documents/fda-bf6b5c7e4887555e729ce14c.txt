@@ -1,0 +1,113 @@
+CEFIXIME (ORAL) — FDA label 20261208
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5128554-118a-4d8e-8425-c0000037c59d
+
+Indications and usage
+( 1.6 ) 1.1 Uncomplicated Urinary Tract Infections Cefixime capsules are indicated in the treatment of adults and pediatric patients six months of age or older with uncomplicated urinary tract infections caused by susceptible isolates of Escherichia coli and Proteus mirabilis .
+1.3 Pharyngitis and Tonsillitis Cefixime capsules are indicated in the treatment of adults and pediatric patients six months of age or older with pharyngitis and tonsillitis caused by susceptible isolates of Streptococcus pyogenes.
+
+Indications and usage
+(Note: Penicillin is the usual drug of choice in the treatment of Streptococcus pyogenes infections.
+
+Indications and usage
+Cefixime capsules are generally effective in the eradication of Streptococcus pyogenes from the nasopharynx; however, data establishing the efficacy of cefixime capsules in the subsequent prevention of rheumatic fever is not available.) 1.4 Acute Exacerbations of Chronic Bronchitis Cefixime capsules are indicated in the treatment of adults and pediatric patients six months of age or older with acute exacerbations of chronic bronchitis caused by susceptible isolates of Streptococcus pneumoniae and Haemophilus influenzae.
+
+Indications and usage
+1.5 Uncomplicated Gonorrhea (cervical/urethral) Cefixime capsules are indicated in the treatment of adults and pediatric patients six months of age or older with uncomplicated gonorrhea (cervical/urethral) caused by susceptible isolates of Neisseria gonorrhoeae (penicillinase-and non-penicillinase-producing isolates).
+
+Indications and usage
+1.6 Usage to Reduce Development of Drug-Resistant Bacteria To reduce the development of drug resistant bacteria and maintain the effectiveness of cefixime capsules and other antibacterial drugs, cefixime capsules should be used only to treat infections that are proven or strongly suspected to be caused by susceptible bacteria.
+When culture and susceptibility information are available, they should be considered in selecting or modifying antimicrobial therapy.
+
+Indications and usage
+In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy.
+
+Contraindications
+4 CONTRAINDICATIONS Cefixime capsules are contraindicated in patients with known allergy to cefixime or other cephalosporins.
+Contraindicated in patients with known allergy to cefixime or other cephalosporins.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Hypersensitivity reactions including shock and fatalities have been reported with cefixime.
+Discontinue use if a reaction occurs.
+( 5.1 ) Clostridiodes difficile- Associated Diarrhea: Evaluate if diarrhea occurs.
+( 5.2 ) 5.1 Hypersensitivity Reactions Anaphylactic/anaphylactoid reactions (including shock and fatalities) have been reported with the use of cefixime.
+
+Warnings and cautions
+Before therapy with cefixime is instituted, careful inquiry should be made to determine whether the patient has had previous hypersensitivity reactions to cephalosporins, penicillins, or other drugs.
+If this product is to be given to penicillin-sensitive patients, caution should be exercised because cross hypersensitivity among beta-lactam antibacterial drugs has been clearly documented and may occur in up to 10% of patients with a history of penicillin allergy.
+If an allergic reaction to cefixime occurs, discontinue the drug.
+
+Warnings and cautions
+5.2 Clostridioides difficile -Associated Diarrhea Clostridioides difficile- associated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including cefixime, and may range in severity from mild diarrhea to fatal colitis.
+Treatment with antibacterial agents alters the normal flora of the colon leading to overgrowth of C. difficile.
+C. difficile produces toxins A and B which contribute to the development of CDAD.
+
+Warnings and cautions
+Hypertoxin producing isolates of C. difficile cause increased morbidity and mortality, as these infections can be refractory to antimicrobial therapy and may require colectomy.
+CDAD must be considered in all patients who present with diarrhea following antibacterial drug use.
+Careful medical history is necessary since CDAD has been reported to occur over two months after the administration of antibacterial agents.
+If CDAD is suspected or confirmed, ongoing antibacterial drug use not directed against C. difficile may need to be discontinued.
+
+Warnings and cautions
+Appropriate fluid and electrolyte management, protein supplementation, antibacterial drug treatment of C. difficile, and surgical evaluation should be instituted as clinically indicated.
+5.3 Dose Adjustment in Renal Impairment The dose of cefixime should be adjusted in patients with renal impairment as well as those undergoing continuous ambulatory peritoneal dialysis (CAPD) and hemodialysis (HD).
+Patients on dialysis should be monitored carefully [see Dosage and Administration (2) ] .
+
+Warnings and cautions
+5.4 Coagulation Effects Cephalosporins, including cefixime, may be associated with a fall in prothrombin activity.
+Those at risk include patients with renal or hepatic impairment, or poor nutritional state, as well as patients receiving a protracted course of antimicrobial therapy, and patients previously stabilized on anticoagulant therapy.
+Prothrombin time should be monitored in patients at risk and exogenous vitamin K administered as indicated.
+
+Warnings and cautions
+5.5 Development of Drug-Resistant Bacteria Prescribing cefixime in the absence of a proven or strongly suspected bacterial infection is unlikely to provide benefit to the patient and increases the risk of the development of drug-resistant bacteria.
+
+Drug interactions
+7 DRUG INTERACTIONS Elevated carbamazepine levels have been reported in postmarketing experience when cefixime is administered concomitantly.
+( 7.1 ) Increased prothrombin time, with or without clinical bleeding, has been reported when cefixime is administered concomitantly with warfarin and anticoagulants.
+( 7.2 ) 7.1 Carbamazepine Elevated carbamazepine levels have been reported in postmarketing experience when cefixime is administered concomitantly.
+Drug monitoring may be of assistance in detecting alterations in carbamazepine plasma concentrations.
+
+Drug interactions
+7.2 Warfarin and Anticoagulants Increased prothrombin time, with or without clinical bleeding, has been reported when cefixime is administered concomitantly.
+7.3 Drug/Laboratory Test Interactions A false-positive reaction for ketones in the urine may occur with tests using nitroprusside but not with those using nitroferricyanide.
+The administration of cefixime may result in a false-positive reaction for glucose in the urine when using glucose tests based on the Benedict’s solution or Fehling’s solution.
+
+Drug interactions
+It is recommended that glucose tests based on enzymatic glucose oxidase reactions be used.
+A false-positive direct Coombs test has been reported during treatment with other cephalosporins; therefore, it should be recognized that a positive Coombs test may be due to the drug.
+
+Adverse reactions
+6 ADVERSE REACTIONS Most common adverse reactions are gastrointestinal such as diarrhea (16%), nausea (7%), loose stools (6%), abdominal pain (3%), dyspepsia (3%), and vomiting.
+( 6 ) To report SUSPECTED ADVERSE REACTIONS, contact Aurobindo Pharma USA, Inc. at 1-866-850-2876 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.
+
+Adverse reactions
+6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.
+The most commonly seen adverse reactions in U.S. trials of the Suprax tablet formulation were gastrointestinal events, which were reported in 30% of adult patients on either the twice daily or the once daily regimen.
+
+Adverse reactions
+Five percent (5%) of patients in the U.S. clinical trials discontinued therapy because of drug-related adverse reactions.
+Individual adverse reactions included diarrhea 16%, loose or frequent stools 6%, abdominal pain 3%, nausea 7%, dyspepsia 3%, and flatulence 4%.
+The incidence of gastrointestinal adverse reactions, including diarrhea and loose stools, in pediatric patients receiving the suspension was comparable to the incidence seen in adult patients receiving tablets.
+
+Adverse reactions
+6.2 Post-marketing Experience The following adverse reactions have been reported following the post-approval use of cefixime.
+Incidence rates were less than 1 in 50 (less than 2%).
+Gastrointestinal Several cases of documented pseudomembranous colitis were identified in clinical trials.
+The onset of pseudomembranous colitis symptoms may occur during or after therapy.
+Hypersensitivity Reactions Anaphylactic/anaphylactoid reactions (including shock and fatalities), skin rashes, urticaria, drug fever, pruritus, angioedema, and facial edema.
+
+Adverse reactions
+Erythema multiforme, Stevens-Johnson syndrome, and serum sickness-like reactions have been reported.
+Hepatic Transient elevations in SGPT, SGOT, alkaline phosphatase, hepatitis, jaundice.
+Renal Transient elevations in BUN or creatinine, acute renal failure.
+Central Nervous System Headaches, dizziness, seizures.
+Hemic and Lymphatic System Transient thrombocytopenia, leukopenia, neutropenia, prolongation in prothrombin time, elevated LDH, pancytopenia, agranulocytosis, and eosinophilia.
+Abnormal Laboratory Tests Hyperbilirubinemia.
+
+Adverse reactions
+Other Adverse Reactions Genital pruritus, vaginitis, candidiasis, toxic epidermal necrolysis.
+Adverse Reactions Reported for Cephalosporin-class Drugs Allergic reactions, superinfection, renal dysfunction, toxic nephropathy, hepatic dysfunction including cholestasis, aplastic anemia, hemolytic anemia, hemorrhage, and colitis.
+Several cephalosporins have been implicated in triggering seizures, particularly in patients with renal impairment when the dosage was not reduced [see Dosage and Administration (2) and Overdosage (10) ] .
+
+Adverse reactions
+If seizures associated with drug therapy occur, the drug should be discontinued.
+Anticonvulsant therapy can be given if clinically indicated.

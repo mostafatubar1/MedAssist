@@ -1,0 +1,113 @@
+MESALAMINE (ORAL) — FDA label 20261207
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7951139c-b271-45a4-b523-34b23800917b
+
+Indications and usage
+1 INDICATIONS AND USAGE APRISO ® is indicated for the maintenance of remission of ulcerative colitis in adults.
+APRISO is an aminosalicylate indicated for the maintenance of remission of ulcerative colitis in adults.
+
+Contraindications
+4 CONTRAINDICATIONS APRISO is contraindicated in patients with hypersensitivity to salicylates or aminosalicylates or to any of the components of APRISO capsules [see Warnings and Precautions ( 5.3 ), Adverse Reactions ( 6.2 ), Description ( 11 )] .
+Known or suspected hypersensitivity to salicylates, aminosalicylates, or any component of APRISO capsules.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS • Renal Impairment : Assess renal function at the beginning of treatment and periodically during treatment.
+Evaluate the risks and benefits in patients with known renal impairment or taking nephrotoxic drugs; monitor renal function.
+Discontinue if renal function deteriorates.
+( 5.1 , 7.2 , 8.6 ) • Mesalamine-Induced Acute Intolerance Syndrome : Symptoms may be difficult to distinguish from an exacerbation of ulcerative colitis; monitor for worsening symptoms; discontinue treatment if acute intolerance syndrome is suspected.
+
+Warnings and cautions
+(5.2 ) • Hypersensitivity Reactions, including Myocarditis and Pericarditis : Evaluate patients immediately and discontinue if a hypersensitivity reaction is suspected.
+( 5.3 ) • Hepatic Failure : Evaluate the risks and benefits in patients with known liver impairment.
+( 5.4 ) • Severe Cutaneous Adverse Reactions : Discontinue at the first signs or symptoms of severe cutaneous adverse reactions or other signs of hypersensitivity and consider further evaluation.
+
+Warnings and cautions
+( 5.5 ) • Photosensitivity : Advise patients with pre-existing skin conditions to avoid sun exposure, wear protective clothing, and use a broad-spectrum sunscreen when outdoors.
+( 5.6 ) • Nephrolithiasis : Mesalamine-containing stones are undetectable by standard radiography or computed tomography (CT).
+Ensure adequate fluid intake during treatment.
+( 5.7 ) • Risks in Patients with Phenylketonuria : Contains phenylalanine.
+Before prescribing APRISO to a patient with PKU, consider the combined daily amount of phenylalanine from all sources, including APRISO.
+
+Warnings and cautions
+( 5.8 ) • Interference with Laboratory Tests : Use of mesalamine may lead to spuriously elevated test results when measuring urinary normetanephrine by liquid chromatography with electrochemical detection.
+( 5.9 ) 5.1 Renal Impairment Renal impairment, including minimal change disease, acute and chronic interstitial nephritis, and renal failure, has been reported in patients given products such as APRISO that contain mesalamine or are converted to mesalamine.
+
+Warnings and cautions
+In animal studies, the kidney was the principal organ of mesalamine toxicity [see Adverse Reactions ( 6.2 ), Nonclinical Toxicology ( 13.2 )].
+Evaluate renal function prior to initiation of APRISO therapy and periodically while on therapy.
+Evaluate the risks and benefits of using APRISO in patients with known renal impairment or a history of renal disease or taking concomitant nephrotoxic drugs.
+Discontinue APRISO if renal function deteriorates while on therapy [see Drug Interactions ( 7.2 ), Use in Specific Populations ( 8.6 )] .
+
+Warnings and cautions
+5.2 Mesalamine-Induced Acute Intolerance Syndrome Mesalamine has been associated with an acute intolerance syndrome that may be difficult to distinguish from an exacerbation of ulcerative colitis.
+Although the exact frequency of occurrence has not been determined, it has occurred in 3% of patients in controlled clinical trials of mesalamine or sulfasalazine.
+Symptoms include cramping, acute abdominal pain and bloody diarrhea, sometimes fever, headache, and rash.
+Monitor patients for worsening of these symptoms while on treatment.
+
+Warnings and cautions
+If acute intolerance syndrome is suspected, promptly discontinue treatment with APRISO.
+5.3 Hypersensitivity Reactions Some patients have experienced a hypersensitivity reaction to sulfasalazine.
+Some patients may have a similar reaction to APRISO or to other compounds that contain or are converted to mesalamine.
+As with sulfasalazine, mesalamine-induced hypersensitivity reactions may present as internal organ involvement, including myocarditis, pericarditis, nephritis, hepatitis, pneumonitis and hematologic abnormalities.
+
+Warnings and cautions
+Evaluate patients immediately if signs or symptoms of a hypersensitivity reaction are present.
+Discontinue APRISO if an alternative etiology for the signs and symptoms cannot be established.
+5.4 Hepatic Failure There have been reports of hepatic failure in patients with pre-existing liver disease who have been administered mesalamine.
+Evaluate the risks and benefits of using APRISO in patients with known liver impairment.
+
+Warnings and cautions
+5.5 Severe Cutaneous Adverse Reactions Severe cutaneous adverse reactions, including Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN), drug reaction with eosinophilia and systemic symptoms (DRESS), and acute generalized exanthematous pustulosis (AGEP) have been reported with the use of mesalamine [see Adverse Reactions (6.2) ] .
+Discontinue APRISO at the first signs or symptoms of severe cutaneous adverse reactions or other signs of hypersensitivity and consider further evaluation.
+
+Warnings and cautions
+5.6 Photosensitivity Patients with pre-existing skin conditions such as atopic dermatitis and atopic eczema have reported more severe photosensitivity reactions.
+Advise patients to avoid sun exposure, wear protective clothing, and use a broad-spectrum sunscreen when outdoors.
+5.7 Nephrolithiasis Cases of nephrolithiasis have been reported with the use of mesalamine, including stones with 100% mesalamine content.
+Mesalamine-containing stones are radiotransparent and undetectable by standard radiography or computed tomography (CT).
+
+Warnings and cautions
+Ensure adequate fluid intake during treatment with APRISO.
+5.8 Risks in Patients with Phenylketonuria Phenylalanine can be harmful to patients with phenylketonuria (PKU).
+APRISO contains phenylalanine, a component of aspartame.
+Each APRISO 0.375 g capsule contains 0.56 mg of phenylalanine.
+Before prescribing APRISO to a patient with PKU, consider the combined daily amount of phenylalanine from all sources, including APRISO.
+
+Warnings and cautions
+5.9 Interference with Laboratory Tests Use of APRISO may lead to spuriously elevated test results when measuring urinary normetanephrine by liquid chromatography with electrochemical detection because of the similarity in the chromatograms of normetanephrine and the main metabolite of mesalamine, N-acetyl-5-aminosalicylic acid (N-Ac-5-ASA).
+Consider an alternative, selective assay for normetanephrine.
+
+Drug interactions
+7 DRUG INTERACTIONS • Nephrotoxic Agents including NSAIDs : Increased risk of nephrotoxicity; monitor for changes in renal function and mesalamine-related adverse reactions.
+( 7.2 ) • Azathioprine or 6-Mercaptopurine : Increased risk of blood disorders; monitor complete blood cell counts and platelet counts.
+( 7.3 ) 7.1 Antacids Because the dissolution of the coating of the granules in APRISO capsules depends on pH, avoid co-administration of APRISO capsules with antacids [see Dosage and Administration ( 2 )] .
+
+Drug interactions
+7.2 Nephrotoxic Agents, Including Non-Steroidal Anti-Inflammatory Drugs The concurrent use of mesalamine with known nephrotoxic agents, including non-steroidal anti-inflammatory drugs (NSAIDs) may increase the risk of nephrotoxicity.
+Monitor patients taking nephrotoxic drugs for changes in renal function and mesalamine-related adverse reactions [see Warnings and Precautions ( 5.1 )].
+
+Drug interactions
+7.3 Azathioprine or 6-Mercaptopurine The concurrent use of mesalamine with azathioprine or 6-mercaptopurine and/or other drugs known to cause myelotoxicity may increase the risk for blood disorders, bone marrow failure, and associated complications.
+If concomitant use of APRISO and azathioprine or 6-mercaptopurine cannot be avoided, monitor blood tests, including complete blood cell counts and platelet counts.
+
+Drug interactions
+7.4 Interference with Urinary Normetanephrine Measurements Use of APRISO may lead to spuriously elevated test results when measuring urinary normetanephrine by liquid chromatography with electrochemical detection [see Warnings and Precautions ( 5.9 )] .
+Consider an alternative, selective assay for normetanephrine.
+
+Adverse reactions
+( 6.1 ) To report SUSPECTED ADVERSE REACTIONS, contact Salix Pharmaceuticals at 1-800-321-4576 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.
+6.1 Clinical Trials Experience Because clinical studies are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.
+
+Adverse reactions
+The data described below reflect exposure to APRISO in 557 patients, including 354 exposed for at least 6 months and 250 exposed for greater than one year.
+APRISO was studied in two placebo-controlled trials (n=367 treated with APRISO) and in one open-label, long-term study (n=190 additional patients).
+The population consisted of patients with ulcerative colitis; the mean age was 47 years, 54% were female, and 93% were white.
+
+Adverse reactions
+Patients received doses of APRISO 1.5 g administered orally once per day for six months in the placebo-controlled trials and for up to 24 months in the open‑label study.
+In the two placebo-controlled trials, the most common reactions reported in at least 3% of APRISO-treated patients and at a greater rate than placebo are shown in Table 1 below.
+
+Adverse reactions
+Table 1: Common Adverse Reactions Reported in at least 3% of APRISO-treated patients and at a greater rate than with placebo in Clinical Trials of Adults with Ulcerative Colitis APRISO 1.5 g once daily N=367 Placebo N=185 Headache 11% 8% Diarrhea 8% 7% Upper Abdominal Pain 5% 3% Nausea 4% 3% Nasopharyngitis 4% 3% The following adverse reactions, presented by body system, were reported at a frequency less than 3% in patients treated with APRISO for up to 24 months in controlled and open-label trials.
+
+Adverse reactions
+Because many of these reactions are reported voluntarily from a population of unknown size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.

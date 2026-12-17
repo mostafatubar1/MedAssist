@@ -94,3 +94,8 @@ sequenceDiagram
 The integration uses the [FHIR R4 DocumentReference resource](https://hl7.org/fhir/R4/documentreference.html) and [FHIR conditional create](https://hl7.org/fhir/R4/http.html#ccreate). The acceptance run used two synthetic charts on the [HAPI R4 test server](https://hapi.fhir.org/). The intended chart gained one document and the second chart was unchanged. Duplicate export, mismatched chart access and consent revocation were checked. Access to an institution's system depends on its FHIR write permissions.
 
 Accuracy represents correct assessments divided by correct plus incorrect assessments. The dashboard labels the reviewed sample size. Live corpus quality and clinical performance require separate evaluation.
+
+The administrator can also display an owner-reviewed Plain RAG summary. The
+[summary format](../README.md#show-reviewed-evaluation-results) records the
+evaluation date, sample size, index digest and measured outcomes. Absent
+results remain unmeasured. An invalid file produces an unavailable status.

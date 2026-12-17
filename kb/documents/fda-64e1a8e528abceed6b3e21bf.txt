@@ -1,0 +1,395 @@
+TOPIRAMATE (ORAL) — FDA label 20261208
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d55b13c0-58f4-454f-b722-34410dbad5e4
+
+Indications and usage
+1.2 Adjunctive Therapy Epilepsy Topiramate tablets are indicated as adjunctive therapy for the treatment of partial-onset seizures, primary generalized tonic-clonic seizures, and seizures associated with Lennox-Gastaut syndrome in patients 2 years of age and older.
+1.3 Migraine Topiramate tablets are indicated for the preventive treatment of migraine in patients 12 years of age and older.
+
+Contraindications
+4 CONTRAINDICATIONS Topiramate tablets are contraindicated in patients with a history of hypersensitivity reaction to topiramate, topiramate tablets, or any of the inactive ingredients of topiramate tablets.
+Anaphylaxis and angioedema have occurred [see Warnings and Precautions (5.13) ] .
+
+Warnings and cautions
+Symptoms include acute onset of decreased visual acuity and/or ocular pain.
+Ophthalmologic findings can include some or all of the following: myopia, mydriasis, anterior chamber shallowing, ocular hyperemia (redness), choroidal detachments, retinal pigment epithelial detachments, macular striae, and increased intraocular pressure.
+This syndrome may be associated with supraciliary effusion resulting in anterior displacement of the lens and iris, with secondary angle closure glaucoma.
+
+Warnings and cautions
+Symptoms typically occur within 1 month of initiating topiramate tablets therapy.
+In contrast to primary narrow angle glaucoma, which is rare under 40 years of age, secondary angle closure glaucoma associated with topiramate has been reported in pediatric patients as well as adults.
+The primary treatment to reverse symptoms is discontinuation of topiramate tablets as rapidly as possible, according to the judgment of the treating physician.
+Other measures, in conjunction with discontinuation of topiramate tablets, may be helpful.
+
+Warnings and cautions
+Elevated intraocular pressure of any etiology, if left untreated, can lead to serious sequelae including permanent vision loss.
+5.2 Visual Field Defects Visual field defects (independent of elevated intraocular pressure) have been reported in clinical trials and in postmarketing experience in patients receiving topiramate.
+In clinical trials, most of these events were reversible after topiramate discontinuation.
+If visual problems occur at any time during topiramate treatment, consideration should be given to discontinuing the drug.
+
+Warnings and cautions
+5.3 Oligohidrosis and Hyperthermia Oligohidrosis (decreased sweating), infrequently resulting in hospitalization, has been reported in association with topiramate tablets use.
+Decreased sweating and an elevation in body temperature above normal characterized these cases.
+Some of the cases were reported after exposure to elevated environmental temperatures.
+The majority of the reports have been in pediatric patients.
+
+Warnings and cautions
+Patients (especially pediatric patients) treated with topiramate tablets should be monitored closely for evidence of decreased sweating and increased body temperature, especially in hot weather.
+Caution should be used when topiramate tablet is given with other drugs that predispose patients to heat-related disorders; these drugs include, but are not limited to, other carbonic anhydrase inhibitors and drugs with anticholinergic activity.
+
+Warnings and cautions
+5.4 Metabolic Acidosis Topiramate can cause hyperchloremic, non-anion gap, metabolic acidosis (i.e., decreased serum bicarbonate below the normal reference range in the absence of chronic respiratory alkalosis).
+This metabolic acidosis is caused by renal bicarbonate loss due to carbonic anhydrase inhibition by topiramate.
+Topiramate-induced metabolic acidosis can occur at any time during treatment.
+
+Warnings and cautions
+Bicarbonate decrements are usually mild-moderate (average decrease of 4 mEq/L at daily doses of 400 mg in adults and at approximately 6 mg/kg/day in pediatric patients); rarely, patients can experience severe decrements to values below 10 mEq/L.
+Conditions or therapies that predispose patients to acidosis (such as renal disease, severe respiratory disorders, status epilepticus, diarrhea, ketogenic diet, or specific drugs) may be additive to the bicarbonate lowering effects of topiramate.
+
+Warnings and cautions
+Metabolic acidosis was commonly observed in adult and pediatric patients treated with topiramate in clinical trials.
+The incidence of decreased serum bicarbonate in pediatric trials, for adjunctive treatment of Lennox-Gastaut syndrome or refractory partial-onset seizures was as high as 67% for topiramate (at approximately 6 mg/kg/day), and 10% for placebo.
+The incidence of a markedly abnormally low serum bicarbonate (i.e., absolute value < 17 mEq/L and ≥ 5 mEq/L decrease from pretreatment) in these trials was up to 11%, compared to ≤ 2% for placebo.
+
+Warnings and cautions
+Manifestations of acute or chronic metabolic acidosis may include hyperventilation, nonspecific symptoms such as fatigue and anorexia, or more severe sequelae including cardiac arrhythmias or stupor.
+Chronic, untreated metabolic acidosis may increase the risk for nephrolithiasis or nephrocalcinosis, and may also result in osteomalacia (referred to as rickets in pediatric patients) and/or osteoporosis with an increased risk for fractures [see Warnings and Precautions (5.9, 5.15) ] .
+
+Warnings and cautions
+A one-year, active-controlled study of pediatric patients treated with topiramate demonstrated that topiramate decreased lumbar spine bone mineral density and that this lumbar spine bone mineral density decrease was correlated (using change from baseline for lumbar spine Z score at final visit versus lowest post-treatment serum bicarbonate) with decreased serum bicarbonate, a reflection of metabolic acidosis [see Warnings and Precautions (5.9) , Use in Specific Populations (8.4) ] .
+
+Warnings and cautions
+Chronic metabolic acidosis in pediatric patients may also reduce growth rates, which may decrease the maximal height achieved.
+Long-term, open-label treatment of pediatric patients 1 to 24 months old with intractable partial epilepsy, for up to 1 year, showed reductions from baseline in length, weight, and head circumference compared to age and sex-matched normative data, although these patients with epilepsy are likely to have different growth rates than normal 1 to 24 months old pediatrics.
+
+Warnings and cautions
+Reductions in length and weight were correlated to the degree of acidosis [see Use in Specific Populations (8.4) ] .
+Topiramate treatment that causes metabolic acidosis during pregnancy can possibly produce adverse effects on the fetus and might also cause metabolic acidosis in the neonate from possible transfer of topiramate to the fetus [see Warnings and Precautions (5.7) , Use in Specific Populations (8.1) ] .
+
+Warnings and cautions
+Measurement of Serum Bicarbonate in Epilepsy and Migraine Patients Measurement of baseline and periodic serum bicarbonate during topiramate treatment is recommended.
+If metabolic acidosis develops and persists, consideration should be given to reducing the dose or discontinuing topiramate (using dose tapering).
+If the decision is made to continue patients on topiramate in the face of persistent acidosis, alkali treatment should be considered.
+
+Warnings and cautions
+5.5 Suicidal Behavior and Ideation Antiepileptic drugs (AEDs), including topiramate, increase the risk of suicidal thoughts or behavior in patients taking these drugs for any indication.
+Patients treated with any AED for any indication should be monitored for the emergence or worsening of depression, suicidal thoughts or behavior, and/or any unusual changes in mood or behavior.
+
+Warnings and cautions
+Pooled analyses of 199 placebo-controlled clinical trials (mono- and adjunctive therapy) of 11 different AEDs showed that patients randomized to one of the AEDs had approximately twice the risk (adjusted Relative Risk 1.8, 95% CI:1.2, 2.7) of suicidal thinking or behavior compared to patients randomized to placebo.
+
+Warnings and cautions
+In these trials, which had a median treatment duration of 12 weeks, the estimated incidence rate of suicidal behavior or ideation among 27,863 AED-treated patients was 0.43%, compared to 0.24% among 16,029 placebo-treated patients, representing an increase of approximately one case of suicidal thinking or behavior for every 530 patients treated.
+There were four suicides in drug-treated patients in the trials and none in placebo-treated patients, but the number is too small to allow any conclusion about drug effect on suicide.
+
+Warnings and cautions
+The increased risk of suicidal thoughts or behavior with AEDs was observed as early as one week after starting drug treatment with AEDs and persisted for the duration of treatment assessed.
+Because most trials included in the analysis did not extend beyond 24 weeks, the risk of suicidal thoughts or behavior beyond 24 weeks could not be assessed.
+The risk of suicidal thoughts or behavior was generally consistent among drugs in the data analyzed.
+
+Warnings and cautions
+The finding of increased risk with AEDs of varying mechanisms of action and across a range of indications suggests that the risk applies to all AEDs used for any indication.
+The risk did not vary substantially by age (5 to 100 years) in the clinical trials analyzed.
+Table 4 shows absolute and relative risk by indication for all evaluated AEDs.
+
+Warnings and cautions
+Anyone considering prescribing topiramate or any other AED must balance the risk of suicidal thoughts or behavior with the risk of untreated illness.
+Epilepsy and many other illnesses for which AEDs are prescribed are themselves associated with morbidity and mortality and an increased risk of suicidal thoughts and behavior.
+Should suicidal thoughts and behavior emerge during treatment, the prescriber needs to consider whether the emergence of these symptoms in any given patient may be related to the illness being treated.
+
+Warnings and cautions
+5.6 Cognitive/Neuropsychiatric Adverse Reactions Topiramate can cause cognitive/neuropsychiatric adverse reactions.
+The most frequent of these can be classified into three general categories: 1) Cognitive-related dysfunction (e.g., confusion, psychomotor slowing, difficulty with concentration/attention, difficulty with memory, speech or language problems, particularly word-finding difficulties); 2) Psychiatric/behavioral disturbances (e.g., depression or mood problems); and 3) Somnolence or fatigue.
+
+Warnings and cautions
+Adult Patients Cognitive-Related Dysfunction Rapid titration rate and higher initial dose were associated with higher incidences of cognitive-related dysfunction.
+In adult epilepsy adjunctive controlled trials, which used rapid titration (100-200 mg/day weekly increments), and target topiramate doses of 200 mg – 1000 mg/day, 56% of patients in the 800 mg/day and 1000 mg/day dose groups experienced cognitive-related dysfunction compared to approximately 42% of patients in the 200-400 mg/day groups and 14% for placebo.
+
+Warnings and cautions
+In this rapid titration regimen, these dose-related adverse reactions began in the titration or in the maintenance phase, and in some patients these events began during titration and persisted into the maintenance phase.
+In the monotherapy epilepsy controlled trial, the proportion of patients who experienced one or more cognitive-related adverse reactions was 19% for topiramate 50 mg/day and 26% for 400 mg/day.
+
+Warnings and cautions
+In the 6-month controlled trials for the preventive treatment of migraine, which used a slower titration regimen (25 mg/day weekly increments), the proportion of patients who experienced one or more cognitive-related adverse reactions was 19% for topiramate 50 mg/day, 22% for 100 mg/day (the recommended dose), 28% for 200 mg/day, and 10% for placebo.
+Cognitive adverse reactions most commonly developed during titration and sometimes persisted after completion of titration.
+
+Warnings and cautions
+Psychiatric/Behavioral Disturbances Psychiatric/behavioral disturbances (e.g., depression, mood) were dose-related for both the adjunctive epilepsy and migraine populations [see Warnings and Precautions (5.5) ] .
+Somnolence/Fatigue Somnolence and fatigue were the adverse reactions most frequently reported during clinical trials of topiramate for adjunctive epilepsy.
+For the adjunctive epilepsy population, the incidence of fatigue, appeared dose related.
+For the monotherapy epilepsy population, the incidence of somnolence was dose-related.
+
+Warnings and cautions
+For the migraine population, the incidences of both fatigue and somnolence were dose-related and more common in the titration phase.
+Pediatric Patients In pediatric epilepsy trials (adjunctive and monotherapy), the incidence of cognitive/neuropsychiatric adverse reactions was generally lower than that observed in adults.
+These reactions included psychomotor slowing, difficulty with concentration/attention, speech disorders/related speech problems, and language problems.
+
+Warnings and cautions
+The most frequently reported cognitive/neuropsychiatric reactions in pediatric epilepsy patients during adjunctive therapy double-blind studies were somnolence and fatigue.
+The most frequently reported cognitive/neuropsychiatric reactions in pediatric epilepsy patients in the 50 mg/day and 400 mg/day groups during the monotherapy double-blind study were headache, dizziness, anorexia, and somnolence.
+In pediatric migraine patients, the incidence of cognitive/neuropsychiatric adverse reactions was increased in topiramate-treated patients compared to placebo.
+
+Warnings and cautions
+The risk for cognitive/neuropsychiatric adverse reactions was dose-dependent, and was greatest at the highest dose (200 mg).
+This risk for cognitive/neuropsychiatric adverse reactions was also greater in younger patients (6 to 11 years of age) than in older patients (12 to 17 years of age).
+The most common cognitive/neuropsychiatric adverse reaction in these trials was difficulty with concentration/attention.
+Cognitive adverse reactions most commonly developed during titration and sometimes persisted for various durations after completion of titration.
+
+Warnings and cautions
+The Cambridge Neuropsychological Test Automated Battery (CANTAB) was administered to adolescents (12 to 17 years) to assess the effects of topiramate on cognitive function at baseline and at the end of the Study 13 [see Clinical Studies (14.3) ] .
+Mean change from baseline in certain CANTAB tests suggests that topiramate treatment may result in psychomotor slowing and decreased verbal fluency.
+5.7 Fetal Toxicity Topiramate can cause fetal harm when administered to a pregnant woman.
+
+Warnings and cautions
+Data from pregnancy registries indicate that infants exposed to topiramate in utero have an increased risk of major congenital malformations, including but not limited to cleft lip and/or cleft palate (oral clefts), and of being small for gestational age (SGA).
+When multiple species of pregnant animals received topiramate at clinically relevant doses, structural malformations, including craniofacial defects, and reduced fetal weights occurred in offspring [see Use in Specific Populations (8.1) ] .
+
+Warnings and cautions
+Consider the benefits and the risks of topiramate when administering this drug in women of childbearing potential, particularly when topiramate is considered for a condition not usually associated with permanent injury or death [see Use in Specific Populations (8.1) , Patient Counseling Information (17) ] .
+Topiramate should be used during pregnancy only if the potential benefit outweighs the potential risk.
+
+Warnings and cautions
+If this drug is used during pregnancy, or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ] .
+5.8 Withdrawal of Antiepileptic Drugs In patients with or without a history of seizures or epilepsy, antiepileptic drugs, including topiramate, should be gradually withdrawn to minimize the potential for seizures or increased seizure frequency [see Clinical Studies (14) ] .
+
+Warnings and cautions
+In situations where rapid withdrawal of topiramate is medically required, appropriate monitoring is recommended.
+5.9 Decrease in Bone Mineral Density Results of a one-year active-controlled study in pediatric patients (N=63) demonstrated negative effects of topiramate monotherapy on bone mineral acquisition via statistically significant decreases in bone mineral density (BMD) measured in lumbar spine and in total body less head [see Use in Specific Populations (8.4) ] .
+
+Warnings and cautions
+Twenty-one percent of topiramate-treated patients experienced clinically important reductions in BMD (Z score change from baseline of –0.5 or greater) compared to 0 patients in the control group.
+Although decreases in BMD occurred across all pediatric age subgroups, patients 6 to 9 years of age were most commonly affected.
+The sample size and study duration were too small to determine if fracture risk is increased.
+
+Warnings and cautions
+Decreased BMD in the lumbar spine was correlated with decreased serum bicarbonate, which commonly occurs with topiramate treatment and reflects metabolic acidosis, a known cause of increased bone resorption [ see Warnings and Precautions (5.4) ] .
+
+Warnings and cautions
+Although small decreases in some markers of bone metabolism (e.g., serum alkaline phosphatase, calcium, phosphorus, and 1,25-dihydroxyvitamin D) occurred in topiramate-treated patients, more significant decreases in serum parathyroid hormone and 25-hydroxyvitamin D, hormones involved in bone metabolism, were observed, along with an increased excretion of urinary calcium.
+
+Warnings and cautions
+5.10 Negative Effects on Growth (Height and Weight) Results of a one-year active-controlled study of pediatric patients (N=63) demonstrated negative effects of topiramate monotherapy on growth (i.e., height and weight) [see Use in Specific Populations (8.4) ] .
+Although continued growth was observed in both treatment groups, the topiramate group showed statistically significant reductions in mean annual change from baseline in body weight compared to the control group.
+
+Warnings and cautions
+A similar trend of attenuation in height velocity and height change from baseline was also observed in the topiramate group compared to the control group.
+Negative effects on weight and height were seen across all topiramate age subgroups.
+Growth (height and weight) of children receiving prolonged topiramate therapy should be carefully monitored.
+
+Warnings and cautions
+5.11 Drug Reaction with Eosinophilia and Systemic Symptoms (DRESS)/Multiorgan Hypersensitivity Reactions Drug Reaction with Eosinophilia and Systemic Symptoms (DRESS), also known as multiorgan hypersensitivity, has been reported in patients taking topiramate.
+DRESS may be fatal or life-threatening.
+
+Warnings and cautions
+DRESS typically, although not exclusively, presents with fever, rash, lymphadenopathy, and/or facial swelling, in association with other organ system involvement, such as hepatitis, nephritis, hematological abnormalities, myocarditis, or myositis sometimes resembling an acute viral infection.
+Eosinophilia is often present.
+Because this disorder is variable in its expression, other organ systems not noted here may be involved.
+
+Warnings and cautions
+It is important to note that early manifestations of hypersensitivity, such as fever or lymphadenopathy, may be present even though rash is not evident.
+If such signs or symptoms are present, the patient should be evaluated immediately.
+Topiramate should be discontinued if an alternative etiology for the signs or symptoms cannot be established.
+5.12 Serious Skin Reactions Serious skin reactions (Stevens-Johnson Syndrome [SJS] and Toxic Epidermal Necrolysis [TEN]) have been reported in patients receiving topiramate.
+
+Warnings and cautions
+Topiramate should be discontinued at the first sign of a rash, unless the rash is clearly not drug-related.
+If signs or symptoms suggest SJS/TEN, use of this drug should not be resumed, and alternative therapy should be considered.
+Inform patients about the signs of serious skin reactions.
+5.13 Anaphylaxis and Angioedema Hypersensitivity reactions, including anaphylaxis and angioedema, have occurred in patients treated with topiramate in the postmarketing setting.
+
+Warnings and cautions
+If a hypersensitivity reaction occurs, discontinue topiramate and initiate appropriate therapy [see Contraindications (4) ] .
+5.14 Hyperammonemia and Encephalopathy (Without and With Concomitant Valproic Acid Use) Topiramate treatment can cause hyperammonemia with or without encephalopathy [see Adverse Reactions (6.2) ] .
+The risk for hyperammonemia with topiramate appears dose-related.
+Hyperammonemia has been reported more frequently when topiramate is used concomitantly with valproic acid.
+
+Warnings and cautions
+Postmarketing cases of hyperammonemia with or without encephalopathy have been reported with topiramate and valproic acid in patients who previously tolerated either drug alone [see Drug Interactions (7.1) ] .
+Clinical symptoms of hyperammonemic encephalopathy often include acute alterations in level of consciousness and/or cognitive function with lethargy and/or vomiting.
+In most cases, hyperammonemic encephalopathy abated with discontinuation of treatment.
+
+Warnings and cautions
+The incidence of hyperammonemia in pediatric patients 12 to 17 years of age in the preventive treatment of migraine trials was 26% in patients taking topiramate monotherapy at 100 mg/day, and 14% in patients taking topiramate at 50 mg/day, compared to 9% in patients taking placebo.
+There was also an increased incidence of markedly increased hyperammonemia at the 100 mg dose.
+
+Warnings and cautions
+Dose-related hyperammonemia was also seen in pediatric patients 1 to 24 months of age treated with topiramate and concomitant valproic acid for partial-onset epilepsy and this was not due to a pharmacokinetic interaction.
+In some patients, hyperammonemia can be asymptomatic.
+Monitoring for Hyperammonemia Patients with inborn errors of metabolism or reduced hepatic mitochondrial activity may be at an increased risk for hyperammonemia with or without encephalopathy.
+
+Warnings and cautions
+Although not studied, topiramate treatment or an interaction of concomitant topiramate and valproic acid treatment may exacerbate existing defects or unmask deficiencies in susceptible persons.
+In patients who develop unexplained lethargy, vomiting or changes in mental status associated with any topiramate treatment, hyperammonemic encephalopathy should be considered and an ammonia level should be measured.
+5.15 Kidney Stones Topiramate increases the risk of kidney stones.
+
+Warnings and cautions
+During adjunctive epilepsy trials, the risk for kidney stones in topiramate-treated adults was 1.5%, an incidence about 2 to 4 times greater than expected in a similar, untreated population.
+As in the general population, the incidence of stone formation among topiramate-treated patients was higher in men.
+Kidney stones have also been reported in pediatric patients taking topiramate for epilepsy or migraine.
+
+Warnings and cautions
+During long-term (up to 1 year) topiramate treatment in an open-label extension study of 284 pediatric patients 1-24 months old with epilepsy, 7% developed kidney or bladder stones.
+Topiramate is not approved for treatment of epilepsy in pediatric patients less than 2 years old [see Use in Specific Populations (8.4) ] .
+Topiramate is a carbonic anhydrase inhibitor.
+Carbonic anhydrase inhibitors can promote stone formation by reducing urinary citrate excretion and by increasing urinary pH [see Warnings and Precautions (5.4) ] .
+
+Warnings and cautions
+The concomitant use of topiramate with any other drug producing metabolic acidosis, or potentially in patients on a ketogenic diet, may create a physiological environment that increases the risk of kidney stone formation, and should therefore be avoided.
+Increased fluid intake increases the urinary output, lowering the concentration of substances involved in stone formation.
+Hydration is recommended to reduce new stone formation.
+
+Warnings and cautions
+An increase in urinary calcium and a marked decrease in urinary citrate was observed in topiramate-treated pediatric patients in a one-year active-controlled study [see Use in Specific Populations (8.4) ] .
+This increased ratio of urinary calcium/citrate increases the risk of kidney stones and/or nephrocalcinosis.
+
+Warnings and cautions
+5.16 Hypothermia with Concomitant Valproic Acid Use Hypothermia, defined as a drop in body core temperature to <35°C (95°F), has been reported in association with topiramate use with concomitant valproic acid both in conjunction with hyperammonemia and in the absence of hyperammonemia.
+This adverse reaction in patients using concomitant topiramate and valproate can occur after starting topiramate treatment or after increasing the daily dose of topiramate [see Drug Interactions (7.1) ] .
+
+Warnings and cautions
+Consideration should be given to stopping topiramate or valproate in patients who develop hypothermia, which may be manifested by a variety of clinical abnormalities including lethargy, confusion, coma, and significant alterations in other major organ systems such as the cardiovascular and respiratory systems.
+Clinical management and assessment should include examination of blood ammonia levels.
+
+Drug interactions
+7 DRUG INTERACTIONS Contraceptives: decreased contraceptive efficacy and increased breakthrough bleeding, especially at doses greater than 200 mg/day ( 7.4 ) Monitor lithium levels if lithium is used with high-dose topiramate tablets ( 7.7 ) 7.1 Antiepileptic Drugs Concomitant administration of phenytoin or carbamazepine with topiramate resulted in a clinically significant decrease in plasma concentrations of topiramate when compared to topiramate given alone.
+A dosage adjustment may be needed [see Dosage and Administration (2.1) , Clinical Pharmacology (12.3) ] .
+
+Drug interactions
+Concomitant administration of valproic acid and topiramate has been associated with hypothermia and hyperammonemia with and without encephalopathy.
+Examine blood ammonia levels in patients in whom the onset of hypothermia has been reported [see Warnings and Precautions (5.14, 5.16) , Clinical Pharmacology (12.3) ] .
+
+Drug interactions
+7.2 Other Carbonic Anhydrase Inhibitors Concomitant use of topiramate, a carbonic anhydrase inhibitor, with any other carbonic anhydrase inhibitor (e.g., zonisamide or acetazolamide) may increase the severity of metabolic acidosis and may also increase the risk of kidney stone formation.
+Therefore, patients given topiramate concomitantly with another carbonic anhydrase inhibitor should be monitored particularly closely for the appearance or worsening of metabolic acidosis [see Clinical Pharmacology (12.3) ] .
+
+Drug interactions
+7.3 CNS Depressants Concomitant administration of topiramate and alcohol or other CNS depressant drugs has not been evaluated in clinical studies.
+Because of the potential of topiramate to cause CNS depression, as well as other cognitive and/or neuropsychiatric adverse reactions, topiramate should be used with extreme caution if used in combination with alcohol and other CNS depressants.
+7.4 Contraceptives The possibility of decreased contraceptive efficacy and increased breakthrough bleeding may occur in patients taking contraceptive products with topiramate.
+
+Drug interactions
+Patients taking estrogen-containing or progestin-only contraceptives should be asked to report any change in their bleeding patterns.
+Contraceptive efficacy can be decreased even in the absence of breakthrough bleeding [see Clinical Pharmacology (12.3) ] .
+7.5 Hydrochlorothiazide (HCTZ) Topiramate C max and AUC increased when HCTZ was added to topiramate.
+The clinical significance of this change is unknown.
+The addition of HCTZ to topiramate may require a decrease in the topiramate dose [see Clinical Pharmacology (12.3) ] .
+
+Drug interactions
+7.6 Pioglitazone A decrease in the exposure of pioglitazone and its active metabolites were noted with the concurrent use of pioglitazone and topiramate in a clinical trial.
+The clinical relevance of these observations is unknown; however, when topiramate is added to pioglitazone therapy or pioglitazone is added to topiramate therapy, careful attention should be given to the routine monitoring of patients for adequate control of their diabetic disease state [see Clinical Pharmacology (12.3) ] .
+
+Drug interactions
+7.7 Lithium An increase in systemic exposure of lithium following topiramate doses of up to 600 mg/day can occur.
+Lithium levels should be monitored when co-administered with high-dose topiramate [see Clinical Pharmacology (12.3) ] .
+7.8 Amitriptyline Some patients may experience a large increase in amitriptyline concentration in the presence of topiramate and any adjustments in amitriptyline dose should be made according to the patient's clinical response and not on the basis of plasma levels [see Clinical Pharmacology (12.3) ] .
+
+Adverse reactions
+6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, the incidence of adverse reactions observed in the clinical trials of a drug cannot be directly compared to the incidence of adverse reactions in the clinical trials of another drug, and may not reflect the incidence of adverse reactions observed in practice.
+
+Adverse reactions
+Monotherapy Epilepsy Adults 16 Years of Age and Older The most common adverse reactions in the controlled clinical trial (Study 1) that occurred in adults in the 400 mg/day topiramate group and at an incidence higher (≥ 10%) than in the 50 mg/day group were: paresthesia, weight loss and anorexia (see Table 5).
+Approximately 21% of the 159 adult patients in the 400 mg/day group who received topiramate as monotherapy in Study 1 discontinued therapy due to adverse reactions.
+
+Adverse reactions
+The most common (≥ 2% more frequent than low-dose 50 mg/day topiramate) adverse reactions causing discontinuation were difficulty with memory, fatigue, asthenia, insomnia, somnolence, and paresthesia.
+Pediatric Patients 6 to 15 Years of Age The most common adverse reactions in the controlled clinical trial (Study 1) that occurred in pediatric patients in the 400 mg/day topiramate group and at an incidence higher (≥10%) than in the 50 mg/day group were fever and weight loss (see Table 5).
+
+Adverse reactions
+Approximately 14% of the 77 pediatric patients in the 400 mg/day group who received topiramate as monotherapy in the controlled clinical trial discontinued therapy due to adverse reactions.
+The most common (≥2% more frequent than low-dose 50 mg/day topiramate) adverse reactions resulting in discontinuation were difficulty with concentration/attention, fever, flushing, and confusion.
+
+Adverse reactions
+Table 5 presents the incidence of adverse reactions occurring in at least 3% of adult and pediatric patients treated with 400 mg/day topiramate and occurring with greater incidence than 50 mg/day topiramate.
+
+Adverse reactions
+Patients in these trials were receiving 1 to 2 concomitant antiepileptic drugs in addition to topiramate or placebo.
+The most common adverse reactions in the controlled clinical trial that occurred in adult patients in the 200-400 mg/day topiramate group with an incidence higher (≥ 10%) than in the placebo group were: dizziness, speech disorders/related speech problems, somnolence, nervousness, psychomotor slowing, and vision abnormal (Table 6).
+
+Adverse reactions
+Table 6 presents the incidence of adverse reactions occurring in at least 3% of adult patients treated with 200 to 400 mg/day topiramate and was greater than placebo incidence.
+
+Adverse reactions
+The incidence of some adverse reactions (e.g., fatigue, dizziness, paresthesia, language problems, psychomotor slowing, depression, difficulty with concentration/attention, mood problems) was dose-related and much greater at higher than recommended topiramate dosing (i.e., 600 mg - 1000 mg daily) compared to the incidence of these adverse reactions at the recommended dosing (200 mg to 400 mg daily) range.
+
+Adverse reactions
+In controlled clinical trials in adults, 11% of patients receiving topiramate 200 to 400 mg/day as adjunctive therapy discontinued due to adverse reactions.
+This rate appeared to increase at dosages above 400 mg/day.
+Adverse reactions associated with discontinuing topiramate included somnolence, dizziness, anxiety, difficulty with concentration or attention, fatigue and paresthesia.
+
+Adverse reactions
+Pediatric Patients 2 to 15 Years of Age In pooled, controlled clinical trials in pediatric patients (2 to 15 years of age) with partial-onset seizures, primary generalized tonic-clonic seizures, or Lennox-Gastaut syndrome, 98 patients received adjunctive therapy with topiramate at dosages of 5 to 9 mg/kg/day (recommended dose range) and 101 patients received placebo.
+
+Adverse reactions
+The most common adverse reactions in the controlled clinical trial that occurred in pediatric patients in the 5 mg to 9 mg/kg/day topiramate group with an incidence higher (≥ 10%) than in the placebo group were: fatigue and somnolence (Table 7).
+Table 7 presents the incidence of adverse reactions that occurred in at least 3% of pediatric patients 2 to 15 years of age receiving 5 mg to 9 mg/kg/day (recommended dose range) of topiramate and was greater than placebo incidence.
+
+Adverse reactions
+Patients may have reported more than one adverse reaction during the study and can be included in more than one adverse reaction category.
+None of the pediatric patients who received topiramate adjunctive therapy at 5 to 9 mg/kg/day in controlled clinical trials discontinued due to adverse reactions.
+
+Adverse reactions
+Migraine Adults In the four multicenter, randomized, double-blind, placebo-controlled, parallel group migraine clinical trials for the preventive treatment of migraine (which included 35 pediatric patients 12 to 15 years of age), most adverse reactions occurred more frequently during the titration period than during the maintenance period.
+
+Adverse reactions
+The most common adverse reactions with topiramate 100 mg in the clinical trials for the preventive treatment of migraine of predominantly adults that were seen at an incidence higher (≥ 5%) than in the placebo group were: paresthesia, anorexia, weight loss, taste perversion, diarrhea, difficulty with memory, hypoesthesia, and nausea (see Table 8).
+Table 8 includes those adverse reactions that occurred in the placebo-controlled trials where the incidence in any topiramate treatment group was at least 3% and was greater than that for placebo patients.
+
+Adverse reactions
+The incidence of some adverse reactions (e.g., fatigue, dizziness, somnolence, difficulty with memory, difficulty with concentration/attention) was dose-related and greater at higher than recommended topiramate dosing (200 mg daily) compared to the incidence of these adverse reactions at the recommended dosing (100 mg daily).
+
+Adverse reactions
+Patients may have reported more than one adverse reaction during the study and can be included in more than one adverse reaction category. c Blurred vision was the most common term considered as vision abnormal.
+Blurred vision was an included term that accounted for >50% of reactions coded as vision abnormal, a preferred term.
+Of the 1,135 patients exposed to topiramate in the adult placebo-controlled studies, 25% of topiramate-treated patients discontinued due to adverse reactions, compared to 10% of the 445 placebo-treated patients.
+
+Adverse reactions
+The adverse reactions associated with discontinuing therapy in the topiramate-treated patients included paresthesia (7%), fatigue (4%), nausea (4%), difficulty with concentration/attention (3%), insomnia (3%), anorexia (2%), and dizziness (2%).
+Patients treated with topiramate experienced mean percent reductions in body weight that were dose-dependent.
+This change was not seen in the placebo group.
+Mean changes of 0%, -2%, -3%, and -4% were seen for the placebo group, topiramate 50, 100, and 200 mg groups, respectively.
+
+Adverse reactions
+Pediatric Patients 12 to 17 Years of Age In five, randomized, double-blind, placebo-controlled, parallel group clinical trials for the preventive treatment of migraine, most adverse reactions occurred more frequently during the titration period than during the maintenance period.
+Among adverse reactions with onset during titration, approximately half persisted into the maintenance period.
+
+Adverse reactions
+In four, fixed-dose, double-blind clinical trials for the preventive treatment of migraine in topiramate-treated pediatric patients 12 to 17 years of age, the most common adverse reactions with topiramate 100 mg that were seen at an incidence higher (≥5%) than in the placebo group were: paresthesia, upper respiratory tract infection, anorexia, and abdominal pain (see Table 9).
+
+Adverse reactions
+Table 9 shows adverse reactions from the pediatric trial (Study 13 [see Clinical Studies (14.3) ] ) in which 103 pediatric patients were treated with placebo or 50 mg or 100 mg of topiramate, and three predominantly adult trials in which 49 pediatric patients (12 to 17 years of age) were treated with placebo or 50 mg, 100 mg or 200 mg of topiramate.
+Table 9 also shows adverse reactions in pediatric patients in the controlled migraine trials when the incidence in a topiramate dose group was at least 5% or higher and greater than the incidence of placebo.
+
+Adverse reactions
+Many adverse reactions shown in Table 9 indicate a dose-dependent relationship.
+The incidence of some adverse reactions (e.g., allergy, fatigue, headache, anorexia, insomnia, somnolence, and viral infection) was dose-related and greater at higher than recommended topiramate dosing (200 mg daily) compared to the incidence of these adverse reactions at the recommended dosing (100 mg daily).
+
+Adverse reactions
+Adverse reactions associated with discontinuing therapy that occurred in more than one topiramate-treated patient were fatigue (1%), headache (1%), and somnolence (1%).
+Increased Risk for Bleeding Topiramate is associated with an increased risk for bleeding.
+In a pooled analysis of placebo-controlled studies of approved and unapproved indications, bleeding was more frequently reported as an adverse reaction for topiramate than for placebo (4.5% versus 3.0% in adult patients, and 4.4% versus 2.3% in pediatric patients).
+
+Adverse reactions
+In this analysis, the incidence of serious bleeding events for topiramate and placebo was 0.3% versus 0.2% for adult patients, and 0.4% versus 0% for pediatric patients.
+Adverse bleeding reactions reported with topiramate ranged from mild epistaxis, ecchymosis, and increased menstrual bleeding to life-threatening hemorrhages.
+
+Adverse reactions
+In patients with serious bleeding events, conditions that increased the risk for bleeding were often present, or patients were often taking drugs that cause thrombocytopenia (other antiepileptic drugs) or affect platelet function or coagulation (e.g., aspirin, nonsteroidal anti-inflammatory drugs, selective serotonin reuptake inhibitors, or warfarin or other anticoagulants).
+
+Adverse reactions
+Other Adverse Reactions Observed During Clinical Trials Other adverse reactions seen during clinical trials were: abnormal coordination, eosinophilia, gingival bleeding, hematuria, hypotension, myalgia, myopia, postural hypotension, scotoma, suicide attempt, syncope, and visual field defect.
+
+Adverse reactions
+Laboratory Test Abnormalities Adult Patients In addition to changes in serum bicarbonate (i.e., metabolic acidosis), sodium chloride and ammonia, topiramate was associated with changes in several clinical laboratory analytes in randomized, double-blind, placebo-controlled studies [see Warnings and Precautions (5.4, 5.14) ] .
+
+Adverse reactions
+Controlled trials of adjunctive topiramate treatment of adults for partial-onset seizures showed an increased incidence of markedly decreased serum phosphorus (6% topiramate versus 2% placebo), markedly increased serum alkaline phosphatase (3% topiramate versus 1% placebo), and decreased serum potassium (0.4% topiramate versus 0.1% placebo).
+
+Adverse reactions
+Pediatric Patients In pediatric patients (1-24 months) receiving adjunctive topiramate for partial-onset seizures, there was an increased incidence for an increased result (relative to normal analyte reference range) associated with topiramate (vs placebo) for the following clinical laboratory analytes: creatinine, blood urea nitrogen (BUN), alkaline phosphatase, and total protein, The incidence was also increased for a decreased result for bicarbonate (i.e., metabolic acidosis), and potassium with topiramate (vs placebo) [see Use in Specific Populations (8.4) ] .
+
+Adverse reactions
+Topiramate is not indicated for partial-onset seizures in pediatric patients less than 2 years of age.
+
+Adverse reactions
+Topiramate is not indicated for the preventive treatment of migraine in pediatric patients less than 12 years of age.
+6.2 Postmarketing Experience The following adverse reactions have been identified during post approval use of topiramate.
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.

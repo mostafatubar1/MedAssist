@@ -76,6 +76,28 @@ Vite uses port 5173 by default. If you select another port, add its exact origin
 to `CORS_ORIGINS` and update `AUTH_PUBLIC_ORIGIN`.
 Keep one API worker for the local database and in-process request limits.
 
+### Windows PowerShell
+
+Use Python 3.12.4 or later in the 3.12 series so newly created local mailboxes have restricted Windows permissions. Run these commands from the repository root.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+if (!(Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
+.\.venv\Scripts\python.exe -c 'import secrets; print(secrets.token_urlsafe(32))'
+```
+
+Set `JWT_SECRET` in `.env` to the generated value, then apply the migrations and start the API.
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --no-access-log
+```
+
+Run `npm ci` and `npm run dev` inside `frontend` from a second PowerShell window. Open `http://localhost:5173`. The API readiness check is `Invoke-RestMethod http://localhost:8000/ready`.
+
+### Accounts and consultation notes
+
 Create an administrator from the local terminal. The command prompts for a password.
 
 ```bash
@@ -86,6 +108,7 @@ Open **Users** in the admin dashboard to invite another administrator, doctor
 or patient. Public patient and doctor signups require email verification.
 Existing migrated accounts retain access. To try signup or reset locally, open
 the newest matching `.eml` in `var/auth-mailbox` and follow its one-time link.
+If you set `AUTH_MAILBOX_DIR`, use a directory restricted to the account running MedAssist.
 Use `AUTH_EMAIL_MODE=smtp` with the `AUTH_SMTP_*` settings in
 [`.env.example`](.env.example) for actual email delivery.
 
@@ -132,7 +155,15 @@ before retrying. Use the verified backup for rollback.
 ## Prepare a local evidence index
 
 The knowledge-base owner supplies the text files and chooses the retrieval
-cutoff. To prepare the pinned CPU encoder, run this once from the repository
+cutoff. An owner-supplied index and matching encoder cache can be placed at
+`kb/index.npz` and `.model-cache/`. Set the approved `RAG_MIN_SCORE` in `.env`
+to enable retrieval from the supplied index.
+
+The bundled sources are MedlinePlus health-topic summaries and DailyMed drug
+label material. Each source file records its title and original URL. The bundle
+also includes the candidate cutoff and retrieval review in `rag_review/`.
+
+To prepare the pinned CPU encoder for a fresh index, run this once from the repository
 root with the project environment loaded.
 
 ```bash
@@ -174,6 +205,15 @@ One explicitly approved, supported question can use one completion with
 `openai/gpt-oss-120b`. The browser displays verified source excerpts and marks
 live answers unscored.
 
+## Show reviewed evaluation results
+
+Place a manually reviewed aggregate summary at `backend/eval/results/summary.json`.
+Provide `date` in ISO date format, `index_digest` as 64 lowercase hexadecimal digits,
+and `n` as the positive sample size. Include measured `accuracy`, `faithfulness`,
+and `retrieval_quality` as fractions from 0 to 1, and `latency_ms` in milliseconds.
+Omit unmeasured fields or set them to `null`. The admin evaluation page reads
+the summary when opened and displays results for Plain RAG.
+
 ## Validation
 
 Frontend:
@@ -204,7 +244,7 @@ pytest -q backend/tests
 
 - Public: `/`, `/login`, `/signup`, `/forgot-password`, `/verify-email`
 - Patient: `/patient/chat`, `/patient/body-map`, `/patient/consent`, `/patient/forum`
-- Doctor: `/doctor/dashboard`, `/doctor/chat`, `/doctor/forum`
+- Doctor: `/doctor/dashboard`, `/doctor/questions`, `/doctor/chat`, `/doctor/forum`
 - Administrator: `/admin/dashboard`, `/admin/security`, `/admin/forum`, `/admin/evaluation`
 
 Administrator accounts require controlled provisioning. Evaluation is an administrator navigation item in Phase 1, not a doctor-facing workflow.

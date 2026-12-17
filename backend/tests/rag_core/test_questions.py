@@ -11,7 +11,8 @@ from backend.main import app
 from backend.models import QuestionModel
 from backend.rag_core import answer as adapter
 from backend.rag_core.answer import AnswerUnavailable, _validated_result, refusal_reason
-from backend.rag_core.router import get_generator, get_index
+from backend.rag_core.index import IndexUnavailableError
+from backend.rag_core.router import get_generator, get_index_loader
 from backend.tests.conftest import register_verified
 
 
@@ -33,12 +34,12 @@ class FakeIndex:
 
 
 def override(client, index, generator):
-    app.dependency_overrides[get_index] = lambda: index
+    app.dependency_overrides[get_index_loader] = lambda: lambda: index
     app.dependency_overrides[get_generator] = lambda: generator
 
 
 def clear_overrides():
-    app.dependency_overrides.pop(get_index, None)
+    app.dependency_overrides.pop(get_index_loader, None)
     app.dependency_overrides.pop(get_generator, None)
 
 
@@ -100,6 +101,39 @@ def test_zero_call_abstention_and_one_call_cited_answer(client, db):
         clear_overrides()
 
 
+def test_index_load_failure_preserves_approved_submission(client, monkeypatch):
+    identity = signup(client)
+    headers = {"Authorization": f"Bearer {identity['access_token']}"}
+    index_calls = []
+    provider_calls = []
+
+    def missing_index():
+        index_calls.append(1)
+        raise IndexUnavailableError("Failed to open /private/index.npz")
+
+    monkeypatch.setitem(app.dependency_overrides, get_index_loader, lambda: missing_index)
+    monkeypatch.setitem(app.dependency_overrides, get_generator, lambda: lambda *args: provider_calls.append(args))
+    payload = {"request_id": str(uuid4()), "text": "What is a polygon?", "category": "Symptoms", "external_ok": False}
+    assert client.post("/api/rag/questions", json=payload, headers=headers).status_code == 422
+    assert not index_calls
+    assert client.get("/api/rag/questions", headers=headers).json() == []
+
+    payload["external_ok"] = True
+    response = client.post("/api/rag/questions", json=payload, headers=headers)
+    assert response.status_code == 503
+    detail = "The local knowledge base is unavailable."
+    assert response.json() == {"detail": detail}
+    assert client.post("/api/rag/questions", json=payload, headers=headers).status_code == 409
+    assert len(index_calls) == 1
+    assert not provider_calls
+
+    [entry] = client.get("/api/rag/questions", headers=headers).json()
+    assert entry["question"]["text"] == payload["text"]
+    assert entry["question"]["status"] == "failed"
+    assert entry["reason"] == detail
+    assert entry["answer"] is None
+
+
 def test_citation_validation_rejects_fabricated_chunk_reference():
     passage = {"chunk_id": "note:hash:0001", "title": "Notes", "url": "https://example.test/notes", "text": "A polygon has three or more straight sides."}
     raw = json.dumps({"abstain": False, "claims": [{"text": "A polygon has three or more straight sides.", "ref": "S2", "quote": passage["text"]}]})
@@ -145,3 +179,8 @@ def test_locked_groq_adapter_sends_one_completion_with_compatible_reasoning_opti
     assert calls[0]["model"] == "openai/gpt-oss-120b"
     assert calls[0]["include_reasoning"] is False
     assert "reasoning_format" not in calls[0]
+    output = calls[0]["response_format"]
+    assert output["type"] == "json_schema"
+    assert output["json_schema"]["strict"] is True
+    claim = output["json_schema"]["schema"]["properties"]["claims"]["items"]
+    assert claim["required"] == ["text", "ref", "quote"]
