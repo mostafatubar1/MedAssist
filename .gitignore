@@ -16,13 +16,16 @@ backend/eval/results/*
 .DS_Store
 *.db-*
 *.sqlite*
-/kb/
-/.model-cache/
+/.model-cache/*
+!/.model-cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/
+/.model-cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/*
+!/.model-cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/
+/.model-cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/*
+!/.model-cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/
 
 /var/auth-mailbox/
 
 # Local course materials and generated review or submission files
 /requirements(IMPORTANT)/
-/rag_review/
 /docs/MedAssist_SRS.docx
 /docs/MedAssist_SRS.pdf

@@ -1,0 +1,259 @@
+OLMESARTAN MEDOXOMIL / AMLODIPINE BESYLATE / HYDROCHLOROTHIAZIDE (ORAL) — FDA label 20261209
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6ebafdc-4301-4d6c-b578-b3212648b13a
+
+Indications and usage
+1 INDICATIONS AND USAGE Olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets are indicated for the treatment of hypertension, alone or with other antihypertensive agents, to lower blood pressure.
+Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular (CV) events, primarily strokes and myocardial infarctions.
+These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including the class to which this drug principally belongs.
+
+Indications and usage
+There are no controlled trials demonstrating risk reduction with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets.
+Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake.
+Many patients will require more than one drug to achieve blood pressure goals.
+
+Indications and usage
+For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program’s Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).
+
+Indications and usage
+Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits.
+
+Indications and usage
+The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.
+Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit.
+
+Indications and usage
+Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.
+
+Indications and usage
+Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease).
+These considerations may guide selection of therapy.
+Limitations of Use This fixed combination drug is not indicated for the initial therapy of hypertension.
+
+Indications and usage
+Olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets is a combination of olmesartan medoxomil, an angiotensin II receptor blocker, amlodipine, a dihydropyridine calcium channel blocker, and hydrochlorothiazide, a thiazide diuretic, indicated for the treatment of hypertension, to lower blood pressure.
+Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions.
+Limitations of Use Olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets are not indicated for initial therapy.
+
+Contraindications
+4 CONTRAINDICATIONS Because of the hydrochlorothiazide component, olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets are contraindicated in patients with anuria, hypersensitivity to any component, or hypersensitivity to other sulfonamide-derived drugs.
+Do not coadminister aliskiren with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets in patients with diabetes [see Drug Interactions ( 7.2 )].
+Anuria: Hypersensitivity to sulfonamide-derived drugs (4).
+
+Contraindications
+Do not coadminister aliskiren with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets in patients with diabetes (4).
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Hypotension: Correct volume or salt depletion prior to administration.
+( 5.2 ).
+Monitor renal function and potassium in susceptible patients Increased angina or myocardial infarction with calcium channel blockers may occur upon dosage initiation or increase ( 5.3 ).
+Observe for signs of fluid or electrolyte imbalance ( 5.6 ).
+Exacerbation or activation of systemic lupus erythematosus ( 5.8 ).
+Acute angle-closure glaucoma ( 5.9 ).
+Sprue-like enteropathy has been reported.
+
+Warnings and cautions
+Consider discontinuation of olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets in cases where no other etiology is found ( 5.10 ) 5.1 Fetal Toxicity Olmesartan medoxomil .
+Olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets can cause fetal harm when administered to a pregnant woman.
+Use of drugs that act on the renin-angiotensin system during the second and third trimesters of pregnancy reduces fetal renal function and increases fetal and neonatal morbidity and death.
+
+Warnings and cautions
+Resulting oligohydramnios can be associated with fetal lung hypoplasia and skeletal deformations.
+Potential neonatal adverse effects include skull hypoplasia, anuria, hypotension, renal failure, and death.
+When pregnancy is detected, discontinue olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets as soon as possible [see Use in Specific Populations ( 8.1 )].
+Hydrochlorothiazide.
+Thiazides cross the placental barrier and appear in cord blood.
+
+Warnings and cautions
+Adverse reactions include fetal or neonatal jaundice and thrombocytopenia [see Use in Specific Populations ( 8.1 )].
+5.2 Hypotension in Volume-or Salt-Depleted Patients Olmesartan medoxomil.
+In patients with an activated renin-angiotensin system, such as volume-and/or salt-depleted patients (e.g., those being treated with high doses of diuretics) symptomatic hypotension may be anticipated after initiation of treatment with olmesartan medoxomil.
+
+Warnings and cautions
+Initiate treatment with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets under close medical supervision.
+If hypotension does occur, place the patient in the supine position and, if necessary, give an intravenous infusion of normal saline.
+A transient hypotensive response is not a contraindication to further treatment, which usually can be continued without difficulty once the blood pressure has stabilized.
+Amlodipine.
+Symptomatic hypotension is possible, particularly in patients with severe aortic stenosis.
+
+Warnings and cautions
+Because of the gradual onset of action, acute hypotension is unlikely.
+5.3 Increased Angina and/or Myocardial Infarction Amlodipine.
+Patients, particularly those with severe obstructive coronary artery disease, may develop increased frequency, duration, or severity of angina or acute myocardial infarction upon starting calcium channel blocker therapy or at the time of dosage increase.
+The mechanism of this effect has not been elucidated.
+5.4 Impaired Renal Function Olmesartan medoxomil, amlodipine and hydrochlorothiazide.
+
+Warnings and cautions
+Impaired renal function was reported in 2.1% of subjects receiving olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets compared to 0.2% to 1.3% of subjects receiving dual combination therapy of olmesartan medoxomil and amlodipine, olmesartan medoxomil and hydrochlorothiazide or amlodipine and hydrochlorothiazide.
+If progressive renal impairment becomes evident consider withholding or discontinuing olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets.
+Olmesartan medoxomil.
+
+Warnings and cautions
+Changes in renal function occur in some individuals treated with olmesartan medoxomil as a consequence of inhibiting the renin-angiotensin-aldosterone system.
+In patients whose renal function may depend upon the activity of the renin-angiotensin-aldosterone system (e.g., patients with severe congestive heart failure), treatment with ACE inhibitors and angiotensin receptor antagonists has been associated with oliguria or progressive azotemia and (rarely) with acute renal failure and/or death.
+
+Warnings and cautions
+Similar effects may occur in patients treated with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets due to the olmesartan medoxomil component [see Drug Interactions ( 7.2 ) and Clinical Pharmacology ( 12.3 )].
+In studies of ACE inhibitors in patients with unilateral or bilateral renal artery stenosis, increases in serum creatinine or blood urea nitrogen (BUN) have been reported.
+
+Warnings and cautions
+There has been no long-term use of olmesartan medoxomil in patients with unilateral or bilateral renal artery stenosis, but similar effects would be expected with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets because of the olmesartan medoxomil component.
+Hydrochlorothiazide.
+Thiazides may precipitate azotemia in patients with renal disease.
+Cumulative effects of the drug may develop in patients with impaired renal function.
+5.5 Patients with Hepatic Impairment Amlodipine.
+
+Warnings and cautions
+Since amlodipine is extensively metabolized by the liver and the plasma elimination half-life (t 1/2 ) is 56 hours in patients with severely impaired hepatic function, titrate slowly when administering to patients with severe hepatic impairment.
+5.6 Electrolyte and Metabolic Imbalances Olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets contains hydrochlorothiazide which can cause hypokalemia, hyponatremia and hypomagnesemia.
+Hypomagnesemia can result in hypokalemia which may be difficult to treat despite potassium repletion.
+
+Warnings and cautions
+Olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets also contains olmesartan, a drug that affects the RAS.
+Drugs that inhibit the RAS can also cause hyperkalemia.
+Hydrochlorothiazide may alter glucose tolerance and raise serum levels of cholesterol and triglycerides.
+Hyperuricemia may occur or frank gout may be precipitated in patients receiving thiazide therapy.
+Hydrochlorothiazide decreases urinary calcium excretion and may cause elevations of serum calcium.
+Monitor calcium levels.
+
+Warnings and cautions
+5.7 Postsympathectomy Patients The antihypertensive effects of the drug may be enhanced in the post-sympathectomy patient.
+5.8 Systemic Lupus Erythematosus Hydrochlorothiazide.
+Thiazide diuretics have been reported to cause exacerbation or activation of systemic lupus erythematosus.
+5.9 Acute Myopia and Secondary Angle-Closure Glaucoma Hydrochlorothiazide, a sulfonamide, can cause an idiosyncratic reaction, resulting in acute transient myopia and acute angle-closure glaucoma.
+
+Warnings and cautions
+Symptoms include acute onset of decreased visual acuity or ocular pain and typically occur within hours to weeks of drug initiation.
+Untreated acute angle-closure glaucoma can lead to permanent vision loss.
+The primary treatment is to discontinue hydrochlorothiazide as rapidly as possible.
+Prompt medical or surgical treatments may need to be considered if the intraocular pressure remains uncontrolled.
+Risk factors for developing acute angle-closure glaucoma may include a history of sulfonamide or penicillin allergy.
+
+Warnings and cautions
+5.10 Sprue-like Enteropathy Olmesartan medoxomil .
+Severe, chronic diarrhea with substantial weight loss has been reported in patients taking olmesartan months to years after drug initiation.
+Intestinal biopsies of patients often demonstrated villous atrophy.
+If a patient develops these symptoms during treatment with olmesartan, exclude other etiologies.
+Consider discontinuation of olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets in cases where no other etiology is identified.
+
+Drug interactions
+7 DRUG INTERACTIONS Olmesartan medoxomil (7.1 ): Nonsteroidal anti-inflammatory drugs (NSAIDS): May lead to increased risk of renal impairment and loss of antihypertensive effect.
+Dual inhibition of the renin-angiotensin system: Increased risk of renal impairment, hypotension, and hyperkalemia.
+Colesevelam hydrochloride: Consider administering olmesartan at least 4 hours before Colesevelam hydrochloride dose.
+Lithium: Increases in serum lithium concentrations and lithium toxicity.
+Amlodipine ( 7.2 ): Limit simvastatin to 20 mg daily when coadministered.
+
+Drug interactions
+Increased exposure to cyclosporin and tacrolimus Increased amlodipine exposure when coadministered with CYP3A inhibitors Hydrochlorothiazide ( 7.3 ): Antidiabetic drugs: Dosage adjustment of antidiabetic may be required.
+Cholestyramine and colestipol: Reduced absorption of thiazides.
+NSAIDs: Can reduce the diuretic, natriuretic, and antihypertensive effects of diuretics.
+
+Drug interactions
+7.1 Drug Interactions with Olmesartan Medoxomil Non-Steroidal Anti-Inflammatory Agents including Selective Cyclooxygenase-2 Inhibitors (COX-2 Inhibitors) In patients who are elderly, volume-depleted (including those on diuretic therapy), or with compromised renal function, coadministration of NSAIDs, including selective COX-2 inhibitors, with angiotensin II receptor antagonists, including olmesartan medoxomil, may result in deterioration of renal function, including possible acute renal failure.
+These effects are usually reversible.
+
+Drug interactions
+Monitor renal function periodically in patients receiving olmesartan medoxomil and NSAID therapy.
+The antihypertensive effect of angiotensin II receptor antagonists, including olmesartan medoxomil may be attenuated by NSAIDs including selective COX-2 inhibitors.
+Dual Blockade of the Renin-Angiotensin System (RAS) Dual blockade of the RAS with angiotensin receptor blockers, ACE inhibitors, or aliskiren is associated with increased risks of hypotension, hyperkalemia, and changes in renal function (including acute renal failure) compared to monotherapy.
+
+Drug interactions
+Most patients receiving the combination of two RAS inhibitors do not obtain any additional benefit compared to monotherapy.
+In general, avoid combined use of RAS inhibitors.
+Closely monitor blood pressure, renal function and electrolytes in patients on olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets and other agents that affect the RAS.
+Do not coadminister aliskiren with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets in patients with diabetes [see Contraindications ( 4 )] .
+
+Drug interactions
+Avoid use of aliskiren with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets in patients with renal impairment (GFR <60 ml/min).
+Use with Colesevelam Hydrochloride Concurrent administration of bile acid sequestering agent colesevelam hydrochloride reduces the systemic exposure and peak plasma concentration of olmesartan.
+Administration of olmesartan at least 4 hours prior to colesevelam hydrochloride decreased the drug interaction effect.
+
+Drug interactions
+Consider administering olmesartan at least 4 hours before the colesevelam hydrochloride dose [see Clinical Pharmacology ( 12.3 )].
+Lithium Increases in serum lithium concentrations and lithium toxicity have been reported with concomitant use of olmesartan or thiazide diuretics.
+Monitor lithium levels in patients receiving olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets and lithium.
+7.2 Drug Interactions with Amlodipine Simvastatin Coadministration of simvastatin with amlodipine increases the systemic exposure of simvastatin.
+
+Drug interactions
+Limit the dose of simvastatin in patients on amlodipine to 20 mg daily. [see Clinical Pharmacology ( 12.3 )].
+Immunosuppressants Amlodipine may increase the systemic exposure of cyclosporine or tacrolimus when coadministered.
+Frequent monitoring of trough blood levels of cyclosporine and tacrolimus is recommended and adjust the dose when appropriate [see Clinical Pharmacology ( 12.3 )] .
+CYP3A Inhibitors Coadministration of amlodipine with CYP3A inhibitors (moderate and strong) results in increased systemic exposure to amlodipine and may require dose reduction.
+
+Drug interactions
+Monitor for symptoms of hypotension and edema when amlodipine is coadministered with CYP3A inhibitors to determine the need for dose adjustment.
+CYP3A Inducers No information is available on the quantitative effects of CYP3A inducers on amlodipine.
+Blood pressure should be closely monitored when amlodipine is coadministered with CYP3A inducers.
+
+Drug interactions
+7.3 Drug Interactions with Hydrochlorothiazide When administered concurrently the following drugs may interact with thiazide diuretics: Antidiabetic Drugs (oral agents and insulin): Dosage adjustment of the antidiabetic drug may be required.
+Cholestyramine and Colestipol Resins: Absorption of hydrochlorothiazide is impaired in the presence of anionic exchange resins.
+Single dose of either cholestyramine or colestipol resins bind the hydrochlorothiazide and reduce its absorption from the gastrointestinal tract by up to 85% and 43%, respectively.
+
+Drug interactions
+Corticosteroids, ACTH: Intensified electrolyte depletion, particularly hypokalemia.
+Non-steroidal Anti-inflammatory Drugs: In some patients the administration of a non-steroidal anti-inflammatory agent can reduce the diuretic, natriuretic, and antihypertensive effects of loop, potassium-sparing and thiazide diuretics.
+Therefore, when hydrochlorothiazide tablets and non-steroidal anti-inflammatory agents are used concomitantly, the patients should be observed closely to determine if the desired effect of the diuretic is obtained.
+
+Adverse reactions
+6 ADVERSE REACTIONS Most common adverse reactions (incidence ≥2%) are dizziness, peripheral edema, headache, fatigue, nasopharyngitis, muscle spasms, nausea, upper respiratory tract infection, diarrhea, urinary tract infection, and joint swelling ( 6.1 ).
+To report SUSPECTED ADVERSE REACTIONS, contact Par Health at 1-800-828-9393 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.
+
+Adverse reactions
+6.1 Clinical Trials Experience Because clinical studies are conducted under widely varying conditions, adverse reaction rates observed in the clinical studies of a drug cannot be directly compared to rates in the clinical studies of another drug and may not reflect the rates observed in practice.
+
+Adverse reactions
+Olmesartan medoxomil, amlodipine and hydrochlorothiazide In the controlled trial of olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets, patients were randomized to olmesartan medoxomil, amlodipine and hydrochlorothiazide 40/10/25 mg, olmesartan medoxomil/ amlodipine 40/10 mg, olmesartan medoxomil/ hydrochlorothiazide 40/25 mg, or amlodipine/ hydrochlorothiazide 10/25 mg.
+Subjects who received triple combination therapy were treated between two and four weeks with one of the three dual combination therapies.
+
+Adverse reactions
+Safety data from this study were obtained in 574 patients with hypertension who received olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets for 8 weeks.
+The frequency of adverse reactions was similar between men and women, patients <65 years of age and patients ≥65 years of age, patients with and without diabetes, and Black and non-Black patients.
+
+Adverse reactions
+Discontinuations because of adverse events occurred in 4% of patients treated with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets 40/10/25 mg compared to 1% of patients treated with olmesartan medoxomil/amlodipine 40/10 mg, 2% of patients treated with olmesartan medoxomil/hydrochlorothiazide 40/25 mg, and 2% of patients treated with amlodipine/hydrochlorothiazide 10/25 mg.
+The most common reason for discontinuation with olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets was dizziness (1%).
+
+Adverse reactions
+Dizziness was one of the most frequently reported adverse reactions with incidence of 1.4% to 3.6% in subjects continuing on dual combination therapy compared to 5.8% to 8.9% in subjects who switched to olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets.
+
+Adverse reactions
+Olmesartan medoxomil Olmesartan medoxomil has been evaluated for safety in more than 3825 patients/subjects, including more than 3275 patients treated for hypertension in controlled trials.
+This experience included about 900 patients treated for at least 6 months and more than 525 treated for at least 1 year.
+Treatment with olmesartan medoxomil was well tolerated, with an incidence of adverse reactions similar to that seen with placebo.
+Adverse reactions were generally mild, transient, and without relationship to the dose of olmesartan medoxomil.
+
+Adverse reactions
+Amlodipine Amlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials.
+6.2 Post-Marketing Experience The following adverse reactions have been identified during post-approval use of the individual components of olmesartan medoxomil, amlodipine and hydrochlorothiazide tablets.
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.
+Olmesartan medoxomil.
+
+Adverse reactions
+The randomized, placebo-controlled, double-blind ROADMAP trial (Randomized olmesartan And Diabetes MicroAlbuminuria Prevention trial, n=4447) examined the use of olmesartan, 40 mg daily, vs. placebo in patients with type 2 diabetes mellitus, normoalbuminuria, and at least one additional risk factor for CV disease.
+The trial met its primary endpoint, delayed onset of microalbuminuria, but olmesartan had no beneficial effect on decline in glomerular filtration rate (GFR).
+
+Adverse reactions
+There was a finding of increased CV mortality (adjudicated sudden cardiac death, fatal myocardial infarction, fatal stroke, revascularization death) in the olmesartan group compared to the placebo group (15 olmesartan vs.
+3 placebo, HR 4.9, 95% confidence interval [CI], 1.4, 17), but the risk of non-fatal myocardial infarction was lower with olmesartan (HR 0.64, 95% CI 0.35, 1.18).
+The epidemiologic study included patients 65 years and older with overall exposure of > 300,000 patient-years.
+
+Adverse reactions
+In the sub-group of diabetic patients receiving high-dose olmesartan (40 mg/d) for > 6 months, there appeared to be an increased risk of death (HR 2.0, 95% CI 1.1, 3.8) compared to similar patients taking other angiotensin receptor blockers.
+In contrast, high-dose olmesartan use in non-diabetic patients appeared to be associated with a decreased risk of death (HR 0.46, 95% CI 0.24, 0.86) compared to similar patients taking other angiotensin receptor blockers.
+
+Adverse reactions
+No differences were observed between the groups receiving lower doses of olmesartan compared to other angiotensin blockers or those receiving therapy for ˂ 6 months.
+Overall, these data raise a concern of a possible increased CV risk associated with the use of high-dose olmesartan in diabetic patients.
+There are, however, concerns with the credibility of the finding of increased CV risk, notably the observation in the large epidemiologic study for a survival benefit in non-diabetics of a magnitude similar to the adverse finding in diabetics.
+Amlodipine.
+
+Adverse reactions
+The following post-marketing event has been reported infrequently where a causal relationship is uncertain: gynecomastia.
+In post-marketing experience, jaundice and hepatic enzyme elevations (mostly consistent with cholestasis or hepatitis), in some cases severe enough to require hospitalization, have been reported in association with use of amlodipine.
+Postmarketing reporting has also revealed a possible association between extrapyramidal disorder and amlodipine.
+Hydrochlorothiazide .
+
+Adverse reactions
+Non-melanoma Skin Cancer Hydrochlorothiazide is associated with an increased risk of non-melanoma skin cancer.
+In a study conducted in the Sentinel System, increased risk was predominantly for squamous cell carcinoma (SCC) and in white patients taking large cumulative doses.
+The increased risk for SCC in the overall population was approximately 1 additional case per 16,000 patients per year, and for white patients taking a cumulative dose of ≥50,000mg the risk increase was approximately 1 additional SCC case for every 6,700 patients per year.

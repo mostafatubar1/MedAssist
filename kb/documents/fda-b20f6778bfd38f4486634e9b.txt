@@ -1,0 +1,157 @@
+ARSENIC TRIOXIDE (INTRAVENOUS) — FDA label 20261209
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cb52683-1e74-4831-a771-55a78536cfe5
+
+Indications and usage
+1 INDICATIONS AND USAGE Arsenic trioxide injection is an arsenical indicated: In combination with tretinoin for treatment of adults with newly-diagnosed low-risk acute promyelocytic leukemia (APL) whose APL is characterized by the presence of the t(15;17) translocation or PML/RAR-alpha gene expression.
+
+Indications and usage
+( 1.1 ) For induction of remission and consolidation in patients with APL who are refractory to, or have relapsed from, retinoid and anthracycline chemotherapy, and whose APL is characterized by the presence of the t(15;17) translocation or PML/RAR-alpha gene expression.
+
+Indications and usage
+( 1.2 ) 1.1 Newly-Diagnosed Low-Risk APL Arsenic trioxide injection is indicated in combination with tretinoin for treatment of adults with newly-diagnosed low-risk acute promyelocytic leukemia (APL) whose APL is characterized by the presence of the t(15;17) translocation or PML/RAR-alpha gene expression.
+
+Indications and usage
+1.2 Relapsed or Refractory APL Arsenic trioxide injection is indicated for induction of remission and consolidation in patients with APL who are refractory to, or have relapsed from, retinoid and anthracycline chemotherapy, and whose APL is characterized by the presence of the t(15;17) translocation or PML/RAR-alpha gene expression.
+
+Contraindications
+4 CONTRAINDICATIONS Arsenic trioxide is contraindicated in patients with hypersensitivity to arsenic.
+Hypersensitivity to arsenic.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Hepatotoxicity : Elevated aspartate aminotransferase (AST), alkaline phosphatase and serum bilirubin have occurred in patients with newly-diagnosed low-risk APL treated with arsenic trioxide in combination with tretinoin.
+Monitor hepatic function tests at least twice weekly during induction and at least once weekly during consolidation.
+Withhold arsenic trioxide for certain elevations in AST, alkaline phosphatase and bilirubin and resume at reduced dose upon resolution.
+
+Warnings and cautions
+( 2.3 , 5.4 ) Ca r c in og e n e sis: Arsenic trioxide is a human carcinogen.
+Monitor patients for the development of second primary malignancies.
+( 5.5 ) Embryo - F e ta l Toxicity: Can cause fetal harm.
+Advise of potential risk to a fetus and use of effective contraception.
+( 5.6 , 8.1 , 8.3 ) 5.1 Differentiation Syndrome Differentiation syndrome, which may be life-threatening or fatal, has been observed in patients with acute promyelocytic leukemia (APL) treated with arsenic trioxide.
+
+Warnings and cautions
+In clinical trials, 16 to 23% of patients treated with arsenic trioxide for APL developed differentiation syndrome.
+Signs and symptoms include unexplained fever, dyspnea, hypoxia, acute respiratory distress, pulmonary infiltrates, pleural or pericardial effusion, weight gain, peripheral edema, hypotension, renal insufficiency, hepatopathy and multi-organ dysfunction.
+Differentiation syndrome has been observed with and without concomitant leukocytosis, and it has occurred as early as day 1 of induction to as late as the second month induction therapy.
+
+Warnings and cautions
+When arsenic trioxide is used in combination with tretinoin, prophylaxis with prednisone is recommended during the induction cycle [see Dosage and Administration (2.1 )].
+If differentiation syndrome is suspected, temporarily withhold arsenic trioxide and immediately initiate dexamethasone 10 mg intravenously every 12 hours and hemodynamic monitoring until resolution of signs and symptoms for a minimum of 3 days [see Dosage and Administration (2.3) ] .
+
+Warnings and cautions
+5.2 Cardiac Conduction Abnormalities Patients treated with arsenic trioxide can develop QTc prolongation, torsade de pointes, and complete atrioventricular block.
+In the clinical trials of patients with newly-diagnosed low-risk APL treated with arsenic trioxide in combination with tretinoin, 11% experienced QTc (Framingham formula) prolongation >450 msec for men and >460 msec for women throughout the treatment cycles.
+
+Warnings and cautions
+In the clinical trial of patients with relapsed or refractory APL treated with arsenic trioxide monotherapy, 40% had at least one ECG tracing with a QTc interval greater than 500 msec.
+A prolonged QTc was observed between 1 and 5 weeks after start of arsenic trioxide infusion, and it usually resolved by 8 weeks after arsenic trioxide infusion.
+There are no data on the effect of arsenic trioxide on the QTc interval during the infusion of the drug.
+
+Warnings and cautions
+The risk of torsade de pointes is related to the extent of QTc prolongation, concomitant administration of QTc prolonging drugs, a history of torsade de pointes, pre-existing QTc interval prolongation, congestive heart failure, administration of potassium-wasting diuretics, or other conditions that result in hypokalemia or hypomagnesemia.
+The risk may be increased when arsenic trioxide is coadministered with medications that can lead to electrolyte abnormalities (such as diuretics or amphotericin B) [see Drug Interactions (7) ] .
+
+Warnings and cautions
+Prior to initiating therapy with arsenic trioxide, assess the QTc interval by electrocardiogram, correct pre-existing electrolyte abnormalities, and consider discontinuing drugs known to prolong QTc interval.
+Do not administer arsenic trioxide to patients with a ventricular arrhythmia or prolonged QTc.
+If possible, discontinue drugs that are known to prolong the QTc interval.
+If it is not possible to discontinue the interacting drug, perform cardiac monitoring frequently [see Drug Interactions (7) ].
+
+Warnings and cautions
+During arsenic trioxide therapy, maintain potassium concentrations above 4 mEq/L and magnesium concentrations above 1.8 mg/dL.
+Monitor ECG weekly and more frequently for clinically unstable patients.
+For patients who develop a QTc Framingham greater than 450 msec for men or greater than 460 msec for women, withhold arsenic trioxide and any medication known to prolong the QTc interval.
+Correct electrolyte abnormalities.
+
+Warnings and cautions
+When the QTc normalizes and electrolyte abnormalities are corrected, resume arsenic trioxide at a reduced dose [see Dosage and Administration (2.3) ] .
+5.3 Encephalopathy Serious encephalopathies were reported in patients receiving arsenic trioxide.
+Monitor patients for neurological symptoms, such as confusion, decreased level of consciousness, seizures, cognitive deficits, ataxia, visual symptoms and ocular motor dysfunction.
+Advise patients and caregivers of the need for close observation.
+
+Warnings and cautions
+W er nicke’s Encephalopathy Wernicke’s encephalopathy occurred in patients receiving arsenic trioxide.
+Wernicke’s encephalopathy is a neurologic emergency that can be prevented and treated with thiamine.
+Consider testing thiamine levels in patients at risk for thiamine deficiency (e.g., chronic alcohol use, malabsorption, nutritional deficiency, concomitant use of furosemide).
+Administer parenteral thiamine in patients with or at risk for thiamine deficiency.
+Monitor patients for neurological symptoms and nutritional status while receiving arsenic trioxide.
+
+Warnings and cautions
+If Wernicke’s encephalopathy is suspected, immediately interrupt arsenic trioxide and initiate parenteral thiamine.
+Monitor until symptoms resolve or improve and thiamine levels normalize.
+5.4 Hepatotoxicity In the clinical trials, 44% of patients with newly-diagnosed low-risk APL treated with arsenic trioxide in combination with tretinoin experienced elevated aspartate aminotransferase (AST), alkaline phosphatase, and/or serum bilirubin.
+These abnormalities resolved with temporary discontinuation of arsenic trioxide and/or tretinoin.
+
+Warnings and cautions
+Long-term liver abnormalities can occur in patients with APL treated with arsenic trioxide in combination with tretinoin.
+In a published series, mild liver dysfunction and hepatic steatosis were seen in 15% and 43%, respectively, of patients at a median of 7 years (range 0 to 14 years) after treatment with arsenic trioxide in combination with tretinoin.
+During treatment with arsenic trioxide, monitor hepatic function tests at least twice weekly during induction and at least once weekly during consolidation.
+
+Warnings and cautions
+Withhold arsenic trioxide and/or tretinoin if elevations in AST or alkaline phosphatase occur to greater than 5 times the upper limit of normal and/or elevation in serum total bilirubin occurs to greater than 3 times the upper limit of normal and resume at reduced dose upon resolution [see Dosage and Administration (2.3) ] .
+5.5 Carcinogenesis The active ingredient of arsenic trioxide, is a human carcinogen.
+Monitor patients for the development of second primary malignancies.
+
+Warnings and cautions
+5.6 Embryo-Fetal Toxicity Arsenic trioxide can cause fetal harm when administered to a pregnant woman.
+Arsenic trioxide was embryolethal and teratogenic in rats when administered on gestation day 9 at a dose approximately 10 times the recommended human daily dose on a mg/m² basis.
+
+Warnings and cautions
+A related trivalent arsenic, sodium arsenite, produced teratogenicity when administered during gestation in mice at a dose approximately 5 times the projected human dose on a mg/m² basis and in hamsters at an intravenous dose approximately equivalent to the projected human daily dose on a mg/m² basis.
+Advise pregnant women of the potential risk to a fetus.
+Advise females of reproductive potential to use effective contraception during treatment with arsenic trioxide and for 6 months after the last dose.
+
+Warnings and cautions
+Advise males with female partners of reproductive potential to use effective contraception during treatment with arsenic trioxide and for 3 months after the last dose [see Use in Specific Populations (8.1 , 8.3 )] .
+
+Drug interactions
+7 DRUG INTERACTIONS Drugs That Can Prolong the QT/QTc Interval Concomitant use of these drugs and arsenic trioxide may increase the risk of serious QT/QTc interval prolongation [see Warnings and Precautions (5.1) ] .
+Discontinue or replace with an alternative drug that does not prolong the QT/QTc interval while the patient is using arsenic trioxide.
+Monitor ECGs more frequently in patients when it is not feasible to avoid concomitant use.
+
+Drug interactions
+Drugs That Can Lead to Electrolyte Abnormalities Electrolyte abnormalities increase the risk of serious QT/QTc interval prolongation [see Warnings and Precautions (5.1) ] .
+Avoid concomitant use of drugs that can lead to electrolyte abnormalities.
+Monitor electrolytes more frequently in patients who must receive concomitant use of these drugs and arsenic trioxide.
+
+Drug interactions
+Drugs That Can Lead to Hepatotoxicity Concomitant use of these drugs and arsenic trioxide, particularly when given in combination with tretinoin, may increase the risk of serious hepatotoxicity [see Warnings and Precautions (5.4) ] .
+Discontinue or replace with an alternative drug that does not cause hepatotoxicity while the patient is using arsenic trioxide.
+Monitor liver function tests more frequently in patients when it is not feasible to avoid concomitant use.
+
+Adverse reactions
+To report SUSPECTED ADVERSE REACTIONS, contact Gland Pharma at 866-770-7144 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.
+6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.
+
+Adverse reactions
+Newly-Diagnosed Low-Risk APL The safety of arsenic trioxide in combination with tretinoin was evaluated in Study APL0406, a randomized trial comparing arsenic trioxide plus tretinoin (n=129) versus chemotherapy plus tretinoin (n=137) in patients with newly-diagnosed APL [see Clinical Studies ( 14.1 )] .
+In the arsenic trioxide/tretinoin group, 98% of patients completed induction therapy and 89% completed at least three consolidation cycles.
+
+Adverse reactions
+In the chemotherapy/tretinoin group, 96% completed induction therapy and 87% patients completed all three courses of consolidation therapy.
+Serious adverse reactions were reported in 25% of patients on the arsenic trioxide/tretinoin arm and 24% on the chemotherapy/tretinoin arm.
+The serious adverse reactions reported in ≥ 2% of patients who received arsenic trioxide/tretinoin were abnormal liver tests, differentiation syndrome, dyspnea, pneumonia, and other infections.
+
+Adverse reactions
+Fatal adverse reactions were reported in 1 (1%) patient on the arsenic trioxide/tretinoin arm and 8 (6%) patients on the chemotherapy/tretinoin arm.
+Arsenic trioxide/tretinoin was discontinued due to toxicity in 1 patient during induction and in 4 patients during the first three consolidation courses, whereas chemotherapy/tretinoin was discontinued due to toxicity in 4 patients during induction and in 6 patients during consolidation.
+Selected hematologic and nonhematologic toxicities that occurred during induction or consolidation are presented in Table 4.
+
+Adverse reactions
+Forty patients in the Study PLRXAS01 received the recommended dose of 0.15 mg/kg, of whom 28 completed both induction and consolidation cycles.
+An additional 12 patients with relapsed or refractory APL received doses generally similar to the recommended dose.
+Serious adverse reactions observed in the 40 patients with refractory or relapsed APL enrolled in Study PLRXAS01 included differentiation syndrome (n=3), hyperleukocytosis (n=3), QTc interval ≥ 500 msec (n=16, 1 with torsade de pointes), atrial dysrhythmias (n=2), and hyperglycemia (n=2).
+
+Adverse reactions
+The most common adverse reactions (> 30%) were nausea, cough, fatigue, pyrexia, headache, abdominal pain, vomiting, tachycardia, diarrhea, dyspnea, hypokalemia, leukocytosis, hyperglycemia, hypomagnesemia, insomnia, dermatitis, edema, QTc prolongation, rigors, sore throat, arthralgia, paresthesia, and pruritus.
+Table 5 describes the adverse reactions in patients aged 5 to 73 years with APL who received arsenic trioxide at the recommended dose.
+Similar adverse reactions profiles were seen in the other patient populations who received arsenic trioxide.
+
+Adverse reactions
+Leukocytosis greater than 10 Gi/L developed during induction therapy in 43% patients receiving arsenic trioxide/tretinoin for newly-diagnosed low-risk APL and in 50% of patients receiving arsenic trioxide monotherapy for relapsed/refractory APL.
+In the relapsed/refractory setting, a relationship did not exist between baseline WBC counts and development of hyperleukocytosis nor baseline WBC counts and peak WBC counts.
+6.2 Postmarketing Experience The following adverse reactions have been identified during postapproval use of arsenic trioxide.
+
+Adverse reactions
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate the frequency or establish a causal relationship to drug exposure.
+Cardiac disorders: Ventricular extrasystoles in association with QT prolongation, ventricular tachycardia in association with QT prolongation, including torsade de pointes, atrioventricular block, and congestive heart failure.

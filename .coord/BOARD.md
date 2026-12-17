@@ -1,5 +1,18 @@
 # MedAssist · Phase II
 
+## Completion pass · 17 December 2026
+
+| Path | Writer | Acceptance |
+|---|---|---|
+| `backend/eval/`, `backend/tests/eval/`, `frontend/eval/`, `frontend/dashboard/page.js` | Luna Medium | Done. The admin views show reviewed results, sample size and missing measures through the existing contract. |
+| Question controller, question UI and tests, setup, docs and integration | Sol | Done. Failed approved submissions remain visible across reload. Related drafts update as the question changes. Local verification email works on Windows. |
+
+- The attached archive supplied a compatible 10,690-passage index, matching encoder, 1,166 source files and review reports. Git preserves the exact bytes of the supplied artifacts. Retrieval remains subject to the owner's approved cutoff.
+- Ruff, 61 backend tests, 16 Node tests, frontend lint and both builds passed. The Vite 6.4.6 audit reported zero findings. Edge verified failed question tracking after reload, editable related drafts and the absent, reviewed and invalid evaluation states at 320 px. Windows signup created an email in a mailbox with restricted permissions. TestClient and Three.js build warnings persist. Live Groq, SMTP and FHIR were outside this pass.
+- A subsequent authorized live patient test exposed a rejected model response. The Groq adapter now requests strict structured output and specifies third-person claims. The retest displayed a MedlinePlus citation matching the local index, and the cited answer remained in submission history after reload. Ruff and all 61 backend tests passed after the adapter change.
+- Submission history now stacks answer text, numbered sources and feedback. The existing patient answer used a full-width source card at desktop and 320 px in the browser. Frontend lint, 16 Node tests and the live-mode build passed.
+- The chatbot refresh shares source cards and rating controls between live and saved answers. Edge fixture checks at 1280 px and 320 px passed for permission, source links, feedback focus and selections, retry drafts and history. Both frontend builds, 16 Node tests, Ruff and 61 backend tests passed.
+
 **17 December 2026 · Phase II verified in the local tree.** [Requirements](../professor.txt) · [Phase II trace](../docs/PHASE-II.md) · [Run instructions](../README.md)
 
 | Lane | Writer | Status |

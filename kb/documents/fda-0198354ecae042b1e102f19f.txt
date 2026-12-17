@@ -1,0 +1,90 @@
+AMPICILLIN INJECTION (INTRAMUSCULAR / INTRAVENOUS) — FDA label 20261207
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=302e6df7-37c5-4625-8a61-3e2f302addf2
+
+Indications and usage
+INDICATIONS AND USAGE Ampicillin for Injection, USP is indicated in the treatment of infections caused by susceptible strains of the designated organisms in the following conditions: Respiratory Tract Infections caused by S treptococcus pneumoniae, Staphylococcus aureus (penicillinase and nonpenicillinase-producing), H. influenzae, and Group A beta-hemolytic Streptococci.
+Bacterial Meningitis caused by E. coli, Group B Streptococci, and other Gram-negative bacteria (Listeria monocytogenes, N. meningitidis).
+
+Indications and usage
+The addition of an aminoglycoside with ampicillin may increase its effectiveness against Gram-negative bacteria.
+Septicemia and Endocarditis caused by susceptible Gram-positive organisms including Streptococcus spp. , penicillin G-susceptible staphylococci, and enterococci.
+Gram-negative sepsis caused by E. coli, Proteus mirabilis and Salmonella spp . responds to ampicillin.
+Endocarditis due to enterococcal strains usually respond to intravenous therapy.
+
+Indications and usage
+The addition of an aminoglycoside may enhance the effectiveness of ampicillin when treating streptococcal endocarditis.
+Urinary Tract Infections caused by sensitive strains of E. coli and P roteus mirabilis.
+Gastrointestinal Infections caused by Salmonella typhi (typhoid fever), other Salmonella spp ., and Shigella spp .
+(dysentery) usually respond to oral or intravenous therapy.
+Bacteriology studies to determine the causative organisms and their susceptibility to ampicillin should be performed.
+
+Indications and usage
+Therapy may be instituted prior to obtaining results of susceptibility testing.
+It is advisable to reserve the parenteral form of this drug for moderately severe and severe infections and for patients who are unable to take the oral forms.
+A change to oral ampicillin may be made as soon as appropriate.
+
+Indications and usage
+To reduce the development of drug-resistant bacteria and maintain the effectiveness of Ampicillin for Injection, USP and other antibacterial drugs, Ampicillin for Injection, USP should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.
+When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy.
+In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy.
+
+Indications and usage
+Indicated surgical procedures should be performed.
+
+Contraindications
+CONTRAINDICATIONS A history of a previous hypersensitivity reaction to any of the penicillins is a contraindication.
+
+Warnings
+WARNINGS Serious and occasionally fatal hypersensitivity (anaphylactoid) reactions have been reported in patients on penicillin therapy.
+Although anaphylaxis is more frequent following parenteral therapy, it has occurred in patients on oral penicillins.
+These reactions are more apt to occur in individuals with a history of penicillin hypersensitivity and/or a history of sensitivity to multiple allergens.
+
+Warnings
+There have been well-documented reports of individuals with a history of penicillin hypersensitivity reactions who have experienced severe hypersensitivity reactions when treated with a cephalosporin.
+Before initiating therapy with a penicillin, careful inquiry should be made concerning previous hypersensitivity reactions to penicillins, cephalosporins, and other allergens.
+If an allergic reaction occurs, the drug should be discontinued and appropriate therapy instituted.
+
+Warnings
+SERIOUS ANAPHYLACTOID REACTIONS REQUIRE IMMEDIATE EMERGENCY TREATMENT WITH EPINEPHRINE, OXYGEN, INTRAVENOUS STEROIDS, AND AIRWAY MANAGEMENT, INCLUDING INTUBATION, SHOULD ALSO BE ADMINISTERED AS INDICATED.
+Clostridium difficile associated diarrhea (CDAD) has been reported with use of nearly all anti-bacterial agents, including ampicillin for injection, and may range in severity from mild diarrhea to fatal colitis.
+Treatment with antibacterial agents alters the normal flora of the colon leading to overgrowth of C. difficile.
+
+Warnings
+C. difficile produces toxins A and B which contribute to the development of CDAD.
+Hypertoxin producing strains of C. difficile cause increased morbidity and mortality, as these infections can be refractory to antimicrobial therapy and may require colectomy.
+CDAD must be considered in all patients who present with diarrhea following antibiotic use.
+Careful medical history is necessary since CDAD has been reported to occur over two months after the administration of antibacterial agents.
+
+Warnings
+If CDAD is suspected or confirmed, ongoing antibiotic use not directed against C. difficile may need to be discontinued.
+Appropriate fluid and electrolyte management, protein supplementation, antibiotic treatment of C. difficile , and surgical evaluation should be instituted as clinically indicated.
+
+Drug interactions
+Drug Interactions The concurrent administration of allopurinol and ampicillin increases substantially the incidence of skin rashes in patients receiving both drugs as compared to patients receiving ampicillin alone.
+It is not known whether this potentiation of ampicillin rashes is due to allopurinol or the hyperuricemia present in these patients.
+
+Adverse reactions
+ADVERSE REACTIONS As with other penicillins, it may be expected that untoward reactions will be essentially limited to sensitivity phenomena.
+They are more likely to occur in individuals who have previously demonstrated hypersensitivity to penicillins and in those with a history of allergy, asthma, hay fever, or urticaria.
+The following adverse reactions have been reported as associated with the use of ampicillin: Gastrointestinal Glossitis, stomatitis, black “hairy” tongue, nausea, vomiting, enterocolitis, pseudomembranous colitis, and diarrhea.
+
+Adverse reactions
+(These reactions are usually associated with oral dosage forms.) Hypersensitivity Reactions Skin rashes and urticaria have been reported frequently.
+A few cases of exfoliative dermatitis and erythema multiforme have been reported.
+Linear IgA bullous dermatosis has been reported.
+Anaphylaxis is the most serious reaction experienced and has usually been associated with the parenteral dosage form.
+Note: Urticaria, other skin rashes, and serum sickness-like reactions may be controlled with antihistamines and, if necessary, systemic corticosteroids.
+
+Adverse reactions
+Whenever such reactions occur, ampicillin should be discontinued, unless, in the opinion of the physician, the condition being treated is life-threatening and amenable only to ampicillin therapy.
+Serious anaphylactic reactions require the immediate use of epinephrine, oxygen, and intravenous steroids.
+Liver - A moderate rise in serum glutamic oxaloacetic transaminase (SGOT) has been noted, particularly in infants, but the significance of this finding is unknown.
+
+Adverse reactions
+Mild transitory SGOT elevations have been observed in individuals receiving larger (two to four times) than usual and oft-repeated intramuscular injections.
+Evidence indicates that glutamic oxaloacetic transaminase (GOT) is released at the site of intramuscular injection of ampicillin sodium and that the presence of increased amounts of this enzyme in the blood does not necessarily indicate liver involvement.
+
+Adverse reactions
+Hemic and Lymphatic Systems - Anemia, thrombocytopenia, thrombocytopenic purpura, eosinophilia, leukopenia, and agranulocytosis have been reported during therapy with the penicillins.
+These reactions are usually reversible on discontinuation of therapy and are believed to be hypersensitivity phenomena.
+Central Nervous System – Seizures To report SUSPECTED ADVERSE REACTIONS, contact Avet Pharmaceuticals Inc. at 1-866-901-DRUG (3784) or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.

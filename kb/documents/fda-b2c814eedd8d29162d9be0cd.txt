@@ -1,0 +1,186 @@
+RALTEGRAVIR (ORAL) — FDA label 20261208
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a74c27fa-1240-4259-bcfc-11f2db158ddd
+
+Indications and usage
+1 INDICATIONS AND USAGE Adult Patients: Raltegravir tablets are indicated in combination with other antiretroviral agents for the treatment of human immunodeficiency virus (HIV-1) infection in adult patients.
+Pediatric Patients: Raltegravir tablets are indicated in combination with other antiretroviral agents for the treatment of HIV-1 infection in pediatric patients weighing at least 2 kg.
+
+Indications and usage
+Adult Patients: Raltegravir tablets are human immunodeficiency virus integrase strand transfer inhibitors (HIV-1 INSTI) indicated in combination with other antiretroviral agents for the treatment of HIV-1 infection in adult patients ( 1 ).
+Pediatric Patients: Raltegravir tablets are indicated in combination with other antiretroviral agents for the treatment of HIV-1 infection in pediatric patients weighing at least 2 kg ( 1 ).
+
+Contraindications
+4 CONTRAINDICATIONS None None ( 4 ).
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS • Severe, potentially life-threatening and fatal skin reactions have been reported.
+This includes cases of Stevens-Johnson syndrome, hypersensitivity reaction and toxic epidermal necrolysis.
+Immediately discontinue treatment with raltegravir and other suspect agents if severe hypersensitivity, severe rash, or rash with systemic symptoms or liver aminotransferase elevations develops and monitor clinical status, including liver aminotransferases closely ( 5.1 ). • Monitor for Immune Reconstitution Syndrome ( 5.2 ).
+
+Warnings and cautions
+5.1 Severe Skin and Hypersensitivity Reactions Severe, potentially life-threatening, and fatal skin reactions have been reported.
+These include cases of Stevens-Johnson syndrome and toxic epidermal necrolysis.
+Hypersensitivity reactions have also been reported and were characterized by rash, constitutional findings, and sometimes, organ dysfunction, including hepatic failure.
+
+Warnings and cautions
+Discontinue raltegravir and other suspect agents immediately if signs or symptoms of severe skin reactions or hypersensitivity reactions develop (including, but not limited to, severe rash or rash accompanied by fever, general malaise, fatigue, muscle or joint aches, blisters, oral lesions, conjunctivitis, facial edema, hepatitis, eosinophilia, angioedema).
+Clinical status including liver aminotransferases should be monitored and appropriate therapy initiated.
+
+Warnings and cautions
+Delay in stopping raltegravir treatment or other suspect agents after the onset of severe rash may result in a life-threatening reaction.
+5.2 Immune Reconstitution Syndrome Immune reconstitution syndrome has been reported in patients treated with combination antiretroviral therapy, including raltegravir.
+
+Warnings and cautions
+During the initial phase of combination antiretroviral treatment, patients whose immune systems respond may develop an inflammatory response to indolent or residual opportunistic infections (such as Mycobacterium avium infection, cytomegalovirus, Pneumocystis jiroveci pneumonia, tuberculosis), which may necessitate further evaluation and treatment.
+
+Warnings and cautions
+Autoimmune disorders (such as Graves’ disease, polymyositis, and Guillain-Barré syndrome) have also been reported to occur in the setting of immune reconstitution; however, the time to onset is more variable, and can occur many months after initiation of treatment.
+
+Drug interactions
+7 DRUG INTERACTIONS • Coadministration of raltegravir and other drugs may alter the plasma concentration of raltegravir.
+The potential for drug-drug interactions must be considered prior to and during therapy ( 7 ). • Coadministration of raltegravir with drugs that are strong inducers of UGT1A1, such as rifampin, may result in reduced plasma concentrations of raltegravir ( 2.1 , 7.1 ).
+7.1 Effect of Other Agents on the Pharmacokinetics of Raltegravir Raltegravir is not a substrate of cytochrome P450 (CYP) enzymes.
+
+Drug interactions
+Based on in vivo and in vitro studies, raltegravir is eliminated mainly by metabolism via a UGT1A1-mediated glucuronidation pathway.
+Coadministration of raltegravir with drugs that inhibit UGT1A1 may increase plasma levels of raltegravir and coadministration of raltegravir with drugs that induce UGT1A1, such as rifampin, may reduce plasma levels of raltegravir (see Table 11).
+Selected drug interactions are presented in Table 11 [see Clinical Pharmacology (12.3) ] .
+In some cases, recommendations differ for raltegravir.
+
+Drug interactions
+Table 11: Selected Drug Interactions in Adults Concomitant Drug Class: Drug Name Effect on Concentration of Raltegravir Clinical Comment for Raltegravir Metal-Containing Antacids Aluminum and/or magnesium-containing antacids ↓ Coadministration or staggered administration is not recommended.
+Calcium carbonate antacid ↓ No dose adjustment Other Agents Rifampin ↓ The recommended dosage is 800 mg twice daily during coadministration with rifampin.
+
+Drug interactions
+There are no data to guide co-administration of raltegravir with rifampin in patients below 18 years of age [see Dosage and Administration (2.1) ].
+Tipranavir/ritonavir No dose adjustment Etravirine ↓ No dose adjustment Strong inducers of drug metabolizing enzymes not mentioned above e.g., Carbamazepine Phenobarbital Phenytoin ↓↔ The impact of other strong inducers of drug metabolizing enzymes on raltegravir is unknown.
+Coadministration is not recommended.
+
+Drug interactions
+7.2 Drugs without Clinically Significant Interactions with Raltegravir In drug interaction studies performed using raltegravir film-coated tablets 400 mg twice daily dose, raltegravir did not have a clinically meaningful effect on the pharmacokinetics of the following: ethinyl estradiol/norgestimate, methadone, midazolam, lamivudine, tenofovir disoproxil fumarate, etravirine, darunavir/ritonavir, or boceprevir.
+
+Drug interactions
+Moreover, atazanavir, atazanavir/ritonavir, boceprevir, calcium carbonate antacids, darunavir/ritonavir, efavirenz, etravirine, omeprazole, or tipranavir/ritonavir did not have a clinically meaningful effect on the pharmacokinetics of 400 mg twice daily raltegravir.
+No dose adjustment is required when raltegravir 400 mg twice daily is coadministered with these drugs.
+There is no predicted pharmacokinetic drug interaction between raltegravir and tenofovir alafenamide.
+
+Adverse reactions
+6 ADVERSE REACTIONS Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice. • The most common adverse reactions of moderate to severe intensity (≥2%) are insomnia, headache, dizziness, nausea and fatigue ( 6.1 ). • Creatine kinase elevations were observed in subjects who received raltegravir.
+Myopathy and rhabdomyolysis have been reported.
+
+Adverse reactions
+Use with caution in patients at increased risk of myopathy or rhabdomyolysis, such as patients receiving concomitant medications known to cause these conditions and patients with a history of rhabdomyolysis, myopathy or increased serum creatine kinase ( 6.2 ).
+To report SUSPECTED ADVERSE REACTIONS, contact Hetero Labs Limited at 1-866-495-1995 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.
+
+Adverse reactions
+6.1 Clinical Trials Experience Treatment-Naïve Adults The safety of raltegravir was evaluated in HIV-infected treatment-naïve subjects in 2 Phase III studies: STARTMRK evaluated raltegravir 400 mg twice daily versus efavirenz, both in combination with emtricitabine (+) tenofovir disoproxil fumarate (TDF), and ONCEMRK evaluated ISENTRESS HD 1200 mg (2 x 600 mg) once daily versus raltegravir 400 mg twice daily, both in combination with emtricitabine (+) tenofovir disoproxil fumarate.
+
+Adverse reactions
+Safety data from these two studies are presented side-by-side in Tables 6 and 7 to simplify presentation; direct comparisons across trials should not be made due to differing duration of follow-up and study design.
+STARTMRK (Raltegravir 400 mg twice daily) In STARTMRK, subjects received raltegravir 400 mg twice daily (N=281) or efavirenz (EFV) 600 mg at bedtime (N=282) both in combination with emtricitabine (+) tenofovir disoproxil fumarate, (N=282).
+
+Adverse reactions
+During double-blind treatment, the total follow-up for subjects receiving raltegravir 400 mg twice daily + emtricitabine (+) tenofovir disoproxil fumarate was 1104 patient-years and 1036 patient-years for subjects receiving efavirenz 600 mg at bedtime + emtricitabine (+) tenofovir disoproxil fumarate.
+
+Adverse reactions
+In STARTMRK, the rate of discontinuation of therapy due to adverse events through Week 240 was 5% in subjects receiving raltegravir + emtricitabine (+) tenofovir disoproxil fumarate and 10% in subjects receiving efavirenz + emtricitabine (+) tenofovir disoproxil fumarate.
+ONCEMRK (ISENTRESS HD 1200 mg [2 x 600 mg] once daily) In ONCEMRK, subjects received ISENTRESS HD 1200 mg once daily (n=531) or raltegravir 400 mg twice daily (n=266) both in combination with emtricitabine (+) tenofovir disoproxil fumarate.
+
+Adverse reactions
+During double-blind treatment, the total follow-up for subjects with ISENTRESS HD 1200 mg once daily was 913 patient-years and for raltegravir 400 mg twice daily was 450 patient-years.
+In ONCEMRK, the rate of discontinuation of therapy due to adverse events through Week 96 was 1% in subjects receiving ISENTRESS HD 1200 mg (2 x 600 mg) once daily and 2% in subjects receiving raltegravir 400 mg twice daily.
+
+Adverse reactions
+Clinical adverse reactions of moderate to severe intensity occurring in ≥2% of treatment-naïve subjects treated with raltegravir 400 mg twice daily or efavirenz in STARTMRK through Week 240 or ISENTRESS HD 1200 mg once daily or raltegravir 400 mg twice daily in ONCEMRK through Week 96 are presented in Table 6.
+
+Adverse reactions
+In STARTMRK, clinical adverse reactions of all intensities (mild, moderate and severe) occurring in ≥2% of subjects on raltegravir 400 mg twice daily through Week 240 also include diarrhea, flatulence, asthenia, decreased appetite, abnormal dreams, depression and nightmare.
+In ONCEMRK, clinical adverse reactions of all intensities (mild, moderate and severe) occurring in ≥2% of subjects on ISENTRESS HD or raltegravir 400 mg twice daily through Week 96 also include abdominal pain, diarrhea, vomiting, and decreased appetite.
+
+Adverse reactions
+N= total number of subjects per treatment group Laboratory Abnormalities The percentages of adult subjects with selected Grade 2 to 4 laboratory abnormalities (that represent a worsening Grade from baseline) who were treated with raltegravir 400 mg twice daily or efavirenz in STARTMRK or ISENTRESS HD 1200 mg once daily or raltegravir 400 mg twice daily in ONCEMRK are presented in Table 7.
+
+Adverse reactions
+Notes: N = total number of subjects per treatment group with at least one lipid test result available.
+The analysis is based on all available data.
+If subjects initiated or increased serum lipid-reducing agents, the last available lipid values prior to the change in therapy were used in the analysis.
+If the missing data was due to other reasons, subjects were censored thereafter for the analysis.
+At baseline, serum lipid-reducing agents were used in 5% of subjects in the group receiving raltegravir and 3% in the efavirenz group.
+
+Adverse reactions
+Through Week 240, serum lipid-reducing agents were used in 9% of subjects in the group receiving raltegravir and 15% in the efavirenz group.
+Treatment-Experienced Adults The safety assessment of raltegravir in treatment-experienced subjects is based on the pooled safety data from the randomized, double-blind, placebo-controlled trials, BENCHMRK 1 and BENCHMRK 2 in antiretroviral treatment-experienced HIV-1 infected adult subjects.
+
+Adverse reactions
+A total of 462 subjects received the recommended dose of raltegravir 400 mg twice daily in combination with optimized background therapy (OBT) compared to 237 subjects taking placebo in combination with OBT.
+The median duration of therapy in these trials was 96 weeks for subjects receiving raltegravir and 38 weeks for subjects receiving placebo.
+The total exposure to raltegravir was 708 patient-years versus 244 patient-years on placebo.
+The rates of discontinuation due to adverse events were 4% in subjects receiving raltegravir and 5% in subjects receiving placebo.
+
+Adverse reactions
+Clinical ADRs were considered by investigators to be causally related to raltegravir + OBT or placebo + OBT.
+Clinical ADRs of moderate to severe intensity occurring in ≥2% of subjects treated with raltegravir and occurring at a higher rate compared to placebo are presented in Table 9.
+
+Adverse reactions
+Laboratory Abnormalities The percentages of adult subjects treated with raltegravir 400 mg twice daily or placebo in Studies BENCHMRK 1 and BENCHMRK 2 with selected Grade 2 to 4 laboratory abnormalities representing a worsening Grade from baseline are presented in Table 10.
+
+Adverse reactions
+These events have been included because of their seriousness, increased frequency compared with efavirenz or placebo, or investigator’s assessment of potential causal relationship.
+
+Adverse reactions
+The types and rates of specific cancers were those expected in a highly immunodeficient population (many had CD4+ counts below 50 cells/mm3 and most had prior AIDS diagnoses).
+The risk of developing cancer in these studies was similar in the group receiving raltegravir and the group receiving the comparator.
+Grade 2 to 4 creatine kinase laboratory abnormalities were observed in subjects treated with raltegravir and ISENTRESS HD (see Tables 6 and 8).
+Myopathy and rhabdomyolysis have been reported with raltegravir.
+
+Adverse reactions
+Use with caution in patients at increased risk of myopathy or rhabdomyolysis, such as patients receiving concomitant medications known to cause these conditions and patients with a history of rhabdomyolysis, myopathy or increased serum creatine kinase.
+Rash occurred more commonly in treatment-experienced subjects receiving regimens containing raltegravir + darunavir/ritonavir compared to subjects receiving raltegravir without darunavir/ritonavir or darunavir/ritonavir without raltegravir.
+
+Adverse reactions
+However, rash that was considered drug related occurred at similar rates for all three groups.
+These rashes were mild to moderate in severity and did not limit therapy; there were no discontinuations due to rash.
+
+Adverse reactions
+Patients with Co-existing Conditions – Adults Patients Co-infected with Hepatitis B and/or Hepatitis C Virus In Phase III studies of raltegravir, patients with chronic (but not acute) active hepatitis B and/or hepatitis C virus co-infection were permitted to enroll provided that baseline liver function tests did not exceed 5 times the upper limit of normal (ULN).
+
+Adverse reactions
+In the treatment-experienced studies, BENCHMRK 1 and BENCHMRK 2, 16% of all patients (114/699) were co-infected; in the treatment-naïve studies, STARTMRK and ONCEMRK, 6% (34/563) and 3% (23/797), respectively, were co-infected.
+
+Adverse reactions
+In general the safety profile of raltegravir in subjects with hepatitis B and/or hepatitis C virus co-infection was similar to that in subjects without hepatitis B and/or hepatitis C virus co-infection, although the rates of AST and ALT abnormalities were higher in the subgroup with hepatitis B and/or hepatitis C virus co-infection for all treatment groups.
+
+Adverse reactions
+At 96 weeks, in treatment-experienced subjects receiving raltegravir 400 mg twice daily, Grade 2 or higher laboratory abnormalities that represent a worsening Grade from baseline of AST, ALT or total bilirubin occurred in 29%, 34% and 13%, respectively, of co-infected subjects treated with raltegravir as compared to 11%, 10% and 9% of all other subjects treated with raltegravir.
+
+Adverse reactions
+At 240 weeks, in treatment-naïve subjects receiving raltegravir 400 mg twice daily, Grade 2 or higher laboratory abnormalities that represent a worsening Grade from baseline of AST, ALT or total bilirubin occurred in 22%, 44% and 17%, respectively, of co-infected subjects treated with raltegravir as compared to 13%, 13% and 5% of all other subjects treated with raltegravir.
+
+Adverse reactions
+At 96 weeks, in treatment-naïve subjects receiving ISENTRESS HD 1200 mg (2 x 600 mg) once daily, Grade 2 or higher laboratory abnormalities that represent a worsening Grade from baseline of AST, ALT or total bilirubin occurred in 27%, 40% and 13%, respectively, of co-infected subjects treated with ISENTRESS HD 1200 mg once daily as compared to 7%, 5% and 3% of all other subjects treated with ISENTRESS HD 1200 mg once daily.
+
+Adverse reactions
+Pediatrics 2 to 18 Years of Age Raltegravir has been studied in 126 antiretroviral treatment-experienced HIV-1 infected children and adolescents 2 to 18 years of age, in combination with other antiretroviral agents in IMPAACT P1066 [see Use in Specific Populations (8.4) and Clinical Studies (14.4) ] .
+Of the 126 patients, 96 received the recommended dose of raltegravir.
+In these 96 children and adolescents, frequency, type and severity of drug related adverse reactions through Week 24 were comparable to those observed in adults.
+
+Adverse reactions
+One patient experienced drug related clinical adverse reactions of Grade 3 psychomotor hyperactivity, abnormal behavior and insomnia; one patient experienced a Grade 2 serious drug related allergic rash.
+One patient experienced drug related laboratory abnormalities, Grade 4 AST and Grade 3 ALT, which were considered serious.
+
+Adverse reactions
+4 Weeks to Less than 2 Years of Age Raltegravir has also been studied in 26 HIV-1 infected infants and toddlers 4 weeks to less than 2 years of age, in combination with other antiretroviral agents in IMPAACT P1066 [see Use in Specific Populations (8.4) and Clinical Studies (14.4) ] .
+In these 26 infants and toddlers, the frequency, type and severity of drug-related adverse reactions through Week 48 were comparable to those observed in adults.
+One patient experienced a Grade 3 serious drug-related allergic rash that resulted in treatment discontinuation.
+
+Adverse reactions
+HIV-1 Exposed Neonates Forty-two neonates were treated with raltegravir for up to 6 weeks from birth, and followed for a total of 24 weeks in IMPAACT P1110 [see Use in Specific Populations (8.4) ] .
+
+Adverse reactions
+There were no drug-related clinical adverse reactions and three drug-related laboratory adverse reactions (one case of transient Grade 4 neutropenia in a subject receiving zidovudine-containing regimen for prevention of mother to child transmission (PMTCT), and two bilirubin elevations (one each, Grade 1 and Grade 2) considered non-serious and not requiring specific therapy).
+The safety profile in neonates was generally similar to that observed in older patients treated with raltegravir.
+
+Adverse reactions
+No clinically meaningful differences in the adverse event profile of neonates were observed when compared to adults.
+6.2 Postmarketing Experience The following adverse reactions have been identified during postapproval use of raltegravir.
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.

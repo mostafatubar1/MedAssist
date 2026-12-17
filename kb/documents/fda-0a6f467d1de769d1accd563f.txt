@@ -1,0 +1,303 @@
+EMTRICITABINE AND TENOFOVIR DISOPROXIL FUMARATE (ORAL) — FDA label 20261209
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=974d2ec8-1b51-4e69-991d-0d5dea8360f4
+
+Indications and usage
+1 INDICATIONS AND USAGE HIV-1 Treatment ( 1.1 ) Emtricitabine and tenofovir disoproxil fumarate tablets are a two-drug combination of emtricitabine (FTC) and tenofovir disoproxil fumarate (TDF), both HIV-1 nucleoside analog reverse transcriptase inhibitors, and is indicated: in combination with other antiretroviral agents for the treatment of HIV-1 infection in adults and pediatric patients weighing at least 17 kg.
+
+Indications and usage
+HIV-1 PrEP ( 1.2 ): Emtricitabine and tenofovir disoproxil fumarate tablets are indicated in at-risk adults and adolescents weighing at least 35 kg for pre-exposure prophylaxis (PrEP) to reduce the risk of sexually acquired HIV-1 infection.
+Individuals must have a negative HIV-1 test immediately prior to initiating emtricitabine and tenofovir disoproxil fumarate tablets for HIV-1 PrEP.
+
+Indications and usage
+1.1 Treatment of HIV-1 Infection Emtricitabine and tenofovir disoproxil fumarate tablets are indicated in combination with other antiretroviral agents for the treatment of HIV-1 infection in adults and pediatric patients weighing at least 17 kg [see Clinical Studies (14)] .
+1.2 HIV-1 Pre-Exposure Prophylaxis (PrEP) Emtricitabine and tenofovir disoproxil fumarate tablets are indicated in at-risk adults and adolescents weighing at least 35 kg for pre-exposure prophylaxis (PrEP) to reduce the risk of sexually acquired HIV-1 infection.
+
+Indications and usage
+Individuals must have a negative HIV-1 test immediately prior to initiating emtricitabine and tenofovir disoproxil fumarate tablets for HIV-1 PrEP [see Dosage and Administration (2.2) , Warnings and Precautions (5.2) ].
+
+Contraindications
+4 CONTRAINDICATIONS Emtricitabine and tenofovir disoproxil fumarate tablets for HIV-1 PrEP are contraindicated in individuals with unknown or positive HIV-1 status [see Warnings and Precautions (5.2) ] .
+Emtricitabine and tenofovir disoproxil fumarate tablets for HIV-1 PrEP are contraindicated in individuals with unknown or positive HIV-1 status.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Comprehensive management to reduce the risk of acquiring HIV-1 when emtricitabine and tenofovir disoproxil fumarate is used for HIV-1 PrEP: Use as part of a comprehensive prevention strategy including other prevention measures; strictly adhere to dosing schedule.
+( 5.2 ) Management to reduce the risk of acquiring HIV-1 drug resistance when emtricitabine and tenofovir disoproxil fumarate is used for HIV-1 PrEP: refer to full prescribing information for additional detail.
+
+Warnings and cautions
+( 5.2 ) New onset or worsening renal impairment: Can include acute renal failure and Fanconi syndrome.
+Avoid administering emtricitabine and tenofovir disoproxil fumarate with concurrent or recent use of nephrotoxic drugs.
+( 5.3 ) Immune reconstitution syndrome during treatment of HIV-1 infection: May necessitate further evaluation and treatment.
+( 5.4 ) Decreases in bone mineral density (BMD): Consider assessment of BMD in individuals with a history of pathologic fracture or other risk factors for osteoporosis or bone loss.
+
+Warnings and cautions
+( 5.5 ) Lactic acidosis/severe hepatomegaly with steatosis: Discontinue emtricitabine and tenofovir disoproxil fumarate in individuals who develop symptoms or laboratory findings suggestive of lactic acidosis or pronounced hepatotoxicity.
+( 5.6 ) 5.1 Severe Acute Exacerbation of Hepatitis B in Individuals with HBV Infection All individuals should be tested for the presence of chronic hepatitis B virus (HBV) before or when initiating emtricitabine and tenofovir disoproxil fumarate [see Dosage and Administration (2.1)] .
+
+Warnings and cautions
+Severe acute exacerbations of hepatitis B (e.g., liver decompensation and liver failure) have been reported in HBV-infected individuals who have discontinued emtricitabine and tenofovir disoproxil fumarate.
+Individuals infected with HBV who discontinue emtricitabine and tenofovir disoproxil fumarate should be closely monitored with both clinical and laboratory follow-up for at least several months after stopping treatment.
+
+Warnings and cautions
+If appropriate, anti-hepatitis B therapy may be warranted, especially in individuals with advanced liver disease or cirrhosis, since posttreatment exacerbation of hepatitis may lead to hepatic decompensation and liver failure.
+HBV-uninfected individuals should be offered vaccination.
+
+Warnings and cautions
+5.2 Comprehensive Management to Reduce the Risk of Sexually Transmitted Infections, Including HIV-1, and Development of HIV-1 Resistance When Emtricitabine and Tenofovir Disoproxil Fumarate Is Used for HIV-1 PrEP Use emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP to reduce the risk of HIV-1 infection as part of a comprehensive prevention strategy that includes other prevention measures, including adherence to daily administration and safer sex practices, including condoms, to reduce the risk of sexually transmitted infections (STIs).
+
+Warnings and cautions
+The time from initiation of emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP to maximal protection against HIV-1 infection is unknown .
+Risk for HIV-1 acquisition includes behavioral, biological, or epidemiologic factors including but not limited to condomless sex, past or current STIs, self-identified HIV risk, having sexual partners of unknown HIV-1 viremic status, or sexual activity in a high prevalence area or network.
+
+Warnings and cautions
+Counsel individuals on the use of other prevention measures (e.g., consistent and correct condom use, knowledge of partner(s)’ HIV-1 status, including viral suppression status, regular testing for STIs that can facilitate HIV-1 transmission).
+Inform uninfected individuals about and support their efforts in reducing sexual risk behavior.
+Use emtricitabine and tenofovir disoproxil fumarate to reduce the risk of acquiring HIV-1 only in individuals confirmed to be HIV-negative.
+
+Warnings and cautions
+HIV-1 resistance substitutions may emerge in individuals with undetected HIV-1 infection who are taking only emtricitabine and tenofovir disoproxil fumarate, because emtricitabine and tenofovir disoproxil fumarate alone does not constitute a complete regimen for HIV-1 treatment [see Microbiology (12.4) ] ; therefore, care should be taken to minimize the risk of initiating or continuing emtricitabine and tenofovir disoproxil fumarate before confirming the individual is HIV-1 negative.
+
+Warnings and cautions
+Some HIV-1 tests only detect anti-HIV antibodies and may not identify HIV-1 during the acute stage of infection.
+Prior to initiating emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP, ask seronegative individuals about recent (in past month) potential exposure events (e.g., condomless sex or condom breaking during sex with a partner of unknown HIV-1 status or unknown viremic status, or a recent STI), and evaluate for current or recent signs or symptoms consistent with acute HIV-1 infection (e.g., fever, fatigue, myalgia, skin rash).
+
+Warnings and cautions
+If recent (<1 month) exposures to HIV-1 are suspected or clinical symptoms consistent with acute HIV-1 infection are present, use a test approved or cleared by the FDA as an aid in the diagnosis of acute or primary HIV-1 infection.
+While using emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP, HIV-1 testing should be repeated at least every 3 months, and upon diagnosis of any other STIs.
+
+Warnings and cautions
+If an HIV-1 test indicates possible HIV-1 infection, or if symptoms consistent with acute HIV-1 infection develop following a potential exposure event, convert the HIV-1 PrEP regimen to an HIV treatment regimen until negative infection status is confirmed using a test approved or cleared by the FDA as an aid in the diagnosis of acute or primary HIV-1 infection.
+Counsel HIV-1 uninfected individuals to strictly adhere to the once daily emtricitabine and tenofovir disoproxil fumarate dosing schedule.
+
+Warnings and cautions
+The effectiveness of emtricitabine and tenofovir disoproxil fumarate in reducing the risk of acquiring HIV-1 is strongly correlated with adherence, as demonstrated by measurable drug levels in clinical trials of emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP.
+Some individuals, such as adolescents, may benefit from more frequent visits and counseling to support adherence [see Use in Specific Populations (8.4) , Microbiology (12.4) , and Clinical Studies (14.3 and 14.4) ].
+
+Warnings and cautions
+5.3 New Onset or Worsening Renal Impairment Emtricitabine and tenofovir are principally eliminated by the kidney.
+Renal impairment, including cases of acute renal failure and Fanconi syndrome (renal tubular injury with severe hypophosphatemia), has been reported with the use of TDF, a component of emtricitabine and tenofovir disoproxil fumarate tablet [see Adverse Reactions (6.2) ] .
+
+Warnings and cautions
+Prior to initiation and during use of emtricitabine and tenofovir disoproxil fumarate, on a clinically appropriate schedule, assess serum creatinine, estimated creatinine clearance, urine glucose, and urine protein in all individuals.
+In individuals with chronic kidney disease, also assess serum phosphorus.
+Emtricitabine and tenofovir disoproxil fumarate should be avoided with concurrent or recent use of a nephrotoxic agent (e.g., high-dose or multiple non-steroidal anti-inflammatory drugs [NSAIDs]) [see Drug Interactions (7.1) ] .
+
+Warnings and cautions
+Cases of acute renal failure after initiation of high-dose or multiple NSAIDs have been reported in HIV-infected patients with risk factors for renal dysfunction who appeared stable on TDF.
+Some patients required hospitalization and renal replacement therapy.
+Alternatives to NSAIDs should be considered, if needed, in patients at risk for renal dysfunction.
+
+Warnings and cautions
+Persistent or worsening bone pain, pain in extremities, fractures, and/or muscular pain or weakness may be manifestations of proximal renal tubulopathy and should prompt an evaluation of renal function in individuals at risk of renal dysfunction.
+Treatment of HIV-1 Infection Dosing interval adjustment of emtricitabine and tenofovir disoproxil fumarate and close monitoring of renal function are recommended in all patients with estimated creatinine clearance 30 to 49 mL/min [see Dosage and Administration (2.6) ] .
+
+Warnings and cautions
+No safety or efficacy data are available in patients with renal impairment who received emtricitabine and tenofovir disoproxil fumarate using these dosing guidelines, so the potential benefit of emtricitabine and tenofovir disoproxil fumarate therapy should be assessed against the potential risk of renal toxicity.
+Emtricitabine and tenofovir disoproxil fumarate is not recommended in patients with estimated creatinine clearance below 30 mL/min or patients requiring hemodialysis.
+
+Warnings and cautions
+HIV-1 PrEP Emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP is not recommended in uninfected individuals with estimated creatinine clearance less than 60 mL/min.
+If a decrease in estimated creatinine clearance is observed while using emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP, evaluate potential causes and re-assess potential risks and benefits of continued use [see Dosage and Administration (2.6) ] .
+
+Warnings and cautions
+5.4 Immune Reconstitution Syndrome Immune reconstitution syndrome has been reported in HIV-1 infected patients treated with combination antiretroviral therapy, including emtricitabine and tenofovir disoproxil fumarate.
+
+Warnings and cautions
+During the initial phase of combination antiretroviral treatment, HIV-1 infected patients whose immune system responds may develop an inflammatory response to indolent or residual opportunistic infections (such as Mycobacterium avium infection, cytomegalovirus, Pneumocystis jirovecii pneumonia [PCP], or tuberculosis), which may necessitate further evaluation and treatment.
+
+Warnings and cautions
+Autoimmune disorders (such as Graves’ disease, polymyositis, Guillain-Barré syndrome, and autoimmune hepatitis) have also been reported to occur in the setting of immune reconstitution; however, the time to onset is more variable and can occur many months after initiation of treatment.
+
+Warnings and cautions
+5.5 Bone Loss and Mineralization Defects Bone Mineral Density In clinical trials in HIV-1 infected adults and in a clinical trial of HIV-1 uninfected individuals, TDF (a component of emtricitabine and tenofovir disoproxil fumarate tablet) was associated with slightly greater decreases in bone mineral density (BMD) and increases in biochemical markers of bone metabolism, suggesting increased bone turnover relative to comparators [see Adverse Reactions (6.1)] .
+Serum parathyroid hormone levels and 1,25 Vitamin D levels were also higher in subjects receiving TDF.
+
+Warnings and cautions
+Clinical trials evaluating TDF in pediatric and adolescent subjects were conducted.
+Under normal circumstances, BMD increases rapidly in pediatric patients.
+In HIV-1 infected subjects aged 2 years to less than 18 years, bone effects were similar to those observed in adult subjects and suggest increased bone turnover.
+Total body BMD gain was less in the TDF-treated HIV-1 infected pediatric subjects as compared to the control groups.
+Similar trends were observed in adolescent subjects aged 12 years to less than 18 years treated for chronic hepatitis B.
+
+Warnings and cautions
+In all pediatric trials, skeletal growth (height) appeared to be unaffected.
+The effects of TDF-associated changes in BMD and biochemical markers on long-term bone health and future fracture risk are unknown.
+Assessment of BMD should be considered for adult and pediatric patients who have a history of pathologic bone fracture or other risk factors for osteoporosis or bone loss.
+Although the effect of supplementation with calcium and vitamin D was not studied, such supplementation may be beneficial.
+
+Warnings and cautions
+If bone abnormalities are suspected, appropriate consultation should be obtained.
+Mineralization Defects Cases of osteomalacia associated with proximal renal tubulopathy, manifested as bone pain or pain in extremities and which may contribute to fractures, have been reported in association with TDF use [see Adverse Reactions (6.1)].
+Arthralgia and muscle pain or weakness have also been reported in cases of proximal renal tubulopathy.
+
+Warnings and cautions
+Hypophosphatemia and osteomalacia secondary to proximal renal tubulopathy should be considered in patients at risk of renal dysfunction who present with persistent or worsening bone or muscle symptoms while receiving TDF-containing products [see Warnings and Precautions (5.3) ].
+
+Warnings and cautions
+5.6 Lactic Acidosis/Severe Hepatomegaly with Steatosis Lactic acidosis and severe hepatomegaly with steatosis, including fatal cases, have been reported with the use of nucleoside analogs, including FTC and TDF, components of emtricitabine and tenofovir disoproxil fumarate tablet, alone or in combination with other antiretrovirals.
+
+Warnings and cautions
+Treatment with emtricitabine and tenofovir disoproxil fumarate should be suspended in any individual who develops clinical or laboratory findings suggestive of lactic acidosis or pronounced hepatotoxicity (which may include hepatomegaly and steatosis even in the absence of marked transaminase elevations).
+
+Warnings and cautions
+5.7 Risk of Adverse Reactions Due to Drug Interactions The concomitant use of emtricitabine and tenofovir disoproxil fumarate and other drugs may result in known or potentially significant drug interactions, some of which may lead to possible clinically significant adverse reactions from greater exposures of concomitant drugs [see Drug Interactions (7.2)] .
+See Table 7 for steps to prevent or manage these possible and known significant drug interactions, including dosing recommendations.
+
+Warnings and cautions
+Consider the potential for drug interactions prior to and during therapy with emtricitabine and tenofovir disoproxil fumarate; review concomitant medications during therapy with emtricitabine and tenofovir disoproxil fumarate; and monitor for adverse reactions associated with the concomitant drugs.
+
+Drug interactions
+7 DRUG INTERACTIONS Tenofovir disoproxil fumarate increases didanosine concentrations.
+Dose reduction and close monitoring for didanosine toxicity are warranted.
+( 7.2 ) Coadministration decreases atazanavir concentrations.
+When coadministered with emtricitabine and tenofovir disoproxil fumarate, use atazanavir given with ritonavir.
+( 7.2 ) Coadministration of emtricitabine and tenofovir disoproxil fumarate with certain HIV-1 protease inhibitors or certain drugs to treat HCV increases tenofovir concentrations.
+Monitor for evidence of tenofovir toxicity.
+
+Drug interactions
+( 7.2 ) Consult Full Prescribing Information prior to and during treatment for important drug interactions.
+(7.2 ) 7.1 Drugs Affecting Renal Function FTC and tenofovir are primarily excreted by the kidneys by a combination of glomerular filtration and active tubular secretion [see Clinical Pharmacology (12.3) ] .
+
+Drug interactions
+No drug-drug interactions due to competition for renal excretion have been observed; however, coadministration of emtricitabine and tenofovir disoproxil fumarate with drugs that are eliminated by active tubular secretion may increase concentrations of FTC, tenofovir, and/or the coadministered drug.
+Some examples include, but are not limited to, acyclovir, adefovir dipivoxil, cidofovir, ganciclovir, valacyclovir, valganciclovir, aminoglycosides (e.g., gentamicin), and high-dose or multiple NSAIDs [see Warnings and Precautions (5.3) ] .
+
+Drug interactions
+Drugs that decrease renal function may increase concentrations of FTC and/or tenofovir.
+7.2 Established and Significant Interactions Table 7 provides a listing of established or clinically significant drug interactions.
+
+Drug interactions
+The drug interactions described are based on studies conducted with either emtricitabine and tenofovir disoproxil fumarate, the components of emtricitabine and tenofovir disoproxil fumarate tablet(FTC and TDF) as individual agents and/or in combination, or are predicted drug interactions that may occur with emtricitabine and tenofovir disoproxil fumarate [see Clinical Pharmacology (12.3) ].
+
+Drug interactions
+Table 7 Established and Significant a Drug Interactions: Alteration in Dose or Regimen May Be Recommended Based on Drug Interaction Trials Concomitant Drug Class: Drug Name Effect on Concentration Clinical Comment NRTI: didanosine c ↑ didanosine Patients receiving emtricitabine and tenofovir disoproxil fumarate and didanosine should be monitored closely for didanosine-associated adverse reactions.
+Discontinue didanosine in patients who develop didanosine-associated adverse reactions.
+
+Drug interactions
+Higher didanosine concentrations could potentiate didanosine-associated adverse reactions, including pancreatitis, and neuropathy.
+Suppression of CD4+ cell counts has been observed in patients receiving TDF with didanosine 400 mg daily.
+In patients weighing greater than 60 kg, reduce the didanosine dose to 250 mg when it is coadministered with emtricitabine and tenofovir disoproxil fumarate.
+Data are not available to recommend a dose adjustment of didanosine for adult or pediatric patients weighing less than 60 kg.
+
+Drug interactions
+When coadministered, emtricitabine and tenofovir disoproxil fumarate and Videx EC may be taken under fasted conditions or with a light meal (less than 400 kcal, 20% fat).
+HIV-1 Protease Inhibitors: atazanavir c lopinavir/ritonavir c atazanavir/ritonavir c darunavir/ritonavir c ↓ atazanavir ↑ tenofovir When coadministered with emtricitabine and tenofovir disoproxil fumarate, atazanavir 300 mg should be given with ritonavir 100 mg.
+
+Drug interactions
+Monitor patients receiving emtricitabine and tenofovir disoproxil fumarate concomitantly with lopinavir/ritonavir, ritonavir-boosted atazanavir, or ritonavir-boosted darunavir for TDF-associated adverse reactions.
+Discontinue emtricitabine and tenofovir disoproxil fumarate in patients who develop TDF-associated adverse reactions.
+
+Drug interactions
+Hepatitis C Antiviral Agents: sofosbuvir/velpatasvir c sofosbuvir/velpatasvir/ voxilaprevir c ledipasvir/sofosbuvir c ↑ tenofovir Monitor patients receiving emtricitabine and tenofovir disoproxil fumarate concomitantly with EPCLUSA ® (sofosbuvir/velpatasvir) or VOSEVI ® (sofosbuvir/velpatasvir/voxilaprevir) for adverse reactions associated with TDF.
+
+Drug interactions
+Monitor patients receiving emtricitabine and tenofovir disoproxil fumarate concomitantly with HARVONI ® (ledipasvir/sofosbuvir) without an HIV-1 protease inhibitor/ritonavir or an HIV-1 protease inhibitor/cobicistat combination for adverse reactions associated with TDF.
+
+Drug interactions
+In patients receiving emtricitabine and tenofovir disoproxil fumarate concomitantly with HARVONI and an HIV-1 protease inhibitor/ritonavir or an HIV-1 protease inhibitor/cobicistat combination, consider an alternative HCV or antiretroviral therapy, as the safety of increased tenofovir concentrations in this setting has not been established.
+If coadministration is necessary, monitor for adverse reactions associated with TDF. a.
+This table is not all inclusive. b.↑=Increase, ↓=Decrease c.
+Indicates that a drug-drug interaction trial was conducted.
+
+Adverse reactions
+6 ADVERSE REACTIONS The following adverse reactions are discussed in other sections of the labeling: Severe Acute Exacerbations of Hepatitis B in Patients with HBV Infection [see Warnings and Precautions (5.1)] .
+New Onset or Worsening Renal Impairment [see Warnings and Precautions (5.3) ] .
+Immune Reconstitution Syndrome [see Warnings and Precautions (5.4) ] .
+Bone Loss and Mineralization Defects [see Warnings and Precautions (5.5) ] .
+Lactic Acidosis/Severe Hepatomegaly with Steatosis [see Warnings and Precautions (5.6) ] .
+
+Adverse reactions
+In HIV-1 infected patients, the most common adverse reactions (incidence greater than or equal to 10%) are diarrhea, nausea, fatigue, headache, dizziness, depression, insomnia, abnormal dreams, and rash.
+( 6.1 ) In HIV-1 uninfected adults in PrEP trials, adverse reactions that were reported by more than 2% of emtricitabine and tenofovir disoproxil fumarate participants and more frequently than by placebo participants were headache, abdominal pain, and weight decreased.
+
+Adverse reactions
+(6.1) To report SUSPECTED ADVERSE REACTIONS, contact Aurobindo Pharma USA, Inc. at 1-866-850-2876 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch 6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.
+
+Adverse reactions
+Adverse Reactions from Clinical Trials Experience in HIV-1 Infected Subjects Clinical Trials in Adult Subjects In Study 934, 511 antiretroviral-naïve subjects received efavirenz (EFV) administered in combination with either FTC+TDF (N=257) or zidovudine (AZT)/lamivudine (3TC) (N=254) for 144 weeks.
+The most common adverse reactions (incidence greater than or equal to 10%, all grades) included diarrhea, nausea, fatigue, headache, dizziness, depression, insomnia, abnormal dreams, and rash.
+
+Adverse reactions
+Table 3 provides the treatment-emergent adverse reactions (Grades 2 to 4) occurring in greater than or equal to 5% of subjects treated in any treatment group.
+Skin discoloration, manifested by hyperpigmentation, occurred in 3% of subjects taking FTC+TDF, and was generally mild and asymptomatic.
+The mechanism and clinical significance are unknown.
+
+Adverse reactions
+Table 3 Selected Adverse Reactions a (Grades 2 to 4) Reported in > 5% in Any TreatmentGroup in Study 934 (0 to 144 Weeks) FTC+TDF+EFV b AZT/3TC+EFV N=257 N=254 Fatigue 9% 8% Depression 9% 7% Nausea 9% 7% Diarrhea 9% 5% Dizziness 8% 7% Upper respiratory tract infections 8% 5% Sinusitis 8% 4% Rash event c 7% 9% Headache 6% 5% Insomnia 5% 7% Nasopharyngitis 5% 3% Vomiting 2% 5% a.
+Frequencies of adverse reactions are based on all treatment-emergent adverse events, regardless of relationship to study drug. b.
+
+Adverse reactions
+From Weeks 96 to 144 of the trial, subjects received emtricitabine and tenofovir disoproxil fumarate with efavirenz in place of FTC+TDF with efavirenz. c.
+Rash event includes rash, exfoliative rash, rash generalized, rash macular, rash maculo-papular, rash pruritic, and rash vesicular.
+Laboratory Abnormalities: Laboratory abnormalities observed in this trial were generally consistent with those seen in other trials of TDF and/or FTC (Table 4).
+
+Adverse reactions
+From Weeks 96 to 144 of the trial, subjects received emtricitabine and tenofovir disoproxil fumarate with efavirenz in place of FTC+TDF with efavirenz.
+Clinical Trials in Pediatric Subjects Emtricitabine: In addition to the adverse reactions reported in adults, anemia and hyperpigmentation were observed in 7% and 32%, respectively, of pediatric subjects (3 months to less than 18 years of age) who received treatment with FTC in the larger of two open-label, uncontrolled pediatric trials (N=116).
+
+Adverse reactions
+Tenofovir Disoproxil Fumarate: In pediatric clinical trials (Studies 352 and 321) conducted in 184 HIV­-1 infected subjects 2 to less than 18 years of age, the adverse reactions observed in pediatric subjects who received treatment with TDF were consistent with those observed in clinical trials of TDF in adults.
+In Study 352 (2 to less than 12 years of age), 89 pediatric subjects received TDF for a median exposure of 104 weeks.
+Of these, 4 subjects discontinued from the trial due to adverse reactions consistent with proximal renal tubulopathy.
+
+Adverse reactions
+Three of these 4 subjects presented with hypophosphatemia and had decreases in total body or spine BMD Z-score [see Warnings and Precautions (5.5) ].
+Total body BMD gain at Week 48 was less in the TDF group compared to the stavudine (d4T) or zidovudine (AZT) treatment groups.
+The mean rate of BMD gain in lumbar spine was similar between treatment groups.
+One TDF-treated subject and none of the d4T- or AZT-treated subjects experienced significant (greater than 4%) lumbar spine BMD loss at Week 48.
+
+Adverse reactions
+Changes from baseline in BMD Z-scores were −0.012 for lumbar spine and −0.338 for total body in the 64 subjects who were treated with TDF for 96 weeks.
+In Study 321 (12 to less than 18 years of age), the mean rate of BMD gain at Week 48 was less in the TDF compared to the placebo treatment group.
+Six TDF-treated subjects and one placebo-treated subject had significant (greater than 4%) lumbar spine BMD loss at Week 48.
+Changes from baseline BMD Z-scores were −0.341 for lumbar spine and −0.458 for total body in the 28 subjects who were treated with TDF for 96 weeks.
+
+Adverse reactions
+In both trials, skeletal growth (height) appeared to be unaffected.
+
+Adverse reactions
+Adverse Reactions from Clinical Trial Experience in Uninfected Subjects Taking Emtricitabine and Tenofovir Disoproxil Fumarate for HIV-1 PrEP Clinical Trials in Adult Subjects The safety profile of emtricitabine and tenofovir disoproxil fumarate for HIV-1 PrEP was comparable to that observed in clinical trials of HIV-infected subjects based on two randomized placebo-controlled clinical trials (iPrEx, Partners PrEP) in which 2,830 HIV-1 uninfected adults received emtricitabine and tenofovir disoproxil fumarate once daily for HIV-1 PrEP.
+
+Adverse reactions
+Subjects were followed for a median of 71 weeks and 87 weeks, respectively.
+Table 5 provides a list of selected adverse events that occurred in 2% or more of subjects in any treatment group in the iPrEx trial, with an incidence greater than placebo.
+
+Adverse reactions
+Table 5 Selected Adverse Events (All Grades) Reported in ≥2% in Any Treatment Group in the iPrEx Trial and Greater than Placebo FTC/TDF Placebo (N=1251) (N=1248) Headache 7% 6% Abdominal pain 4% 2% Weight decreased 3% 2% In the Partners PrEP trial, the frequency of adverse events in the emtricitabine and tenofovir disoproxil fumarate treatment group was generally either less than or the same as in the placebo group.
+Laboratory Abnormalities : Table 6 provides a list of Grade 2 to 4 laboratory abnormalities observed in the iPrEx and Partners PrEP trials.
+
+Adverse reactions
+Six subjects in the TDF-containing arms of the Partners PrEP trial discontinued from the trial due to an increase in serum creatinine compared with no discontinuations in the placebo group.
+One subject in the emtricitabine and tenofovir disoproxil fumarate arm of the iPrEx trial discontinued from the trial due to an increase in serum creatinine and another subject discontinued due to low serum phosphorus.
+
+Adverse reactions
+Grades 2 to 3 proteinuria (2 to 4+) and/or glycosuria (3+) occurred in less than 1% of subjects treated with emtricitabine and tenofovir disoproxil fumarate in the iPrEx trial and Partners PrEP trial.
+Table 6 Laboratory Abnormalities (Highest Toxicity Grade Reported for Each Subject) in the iPrEx Trial and Partners PrEP Trial a.
+Grading is per DAIDS criteria.
+
+Adverse reactions
+Grade 2 to 4 a iPrEx Trial Partners PrEP Trial FTC/TDF (N=1251) Placebo (N=1248) FTC/TDF (N=1579) Placebo (N=1584) Creatinine (>1.4 x ULN) <1% <1% <1% <1% Phosphorus (<2.0 mg/dL) 10% 8% 9% 9% AST (>2.6 x ULN) 5% 5% <1% <1% ALT (>2.6 x ULN) 7% 7% <1% <1% Hemoglobin (<9.4 mg/dL) 1% 2% 2% 2% Neutrophils (<750/mm 3 ) <1% <1% 5% 3% Changes in Bone Mineral Density: In clinical trials of HIV-1 uninfected individuals, decreases in BMD were observed.
+
+Adverse reactions
+In the iPrEx trial, a substudy of 503 subjects found mean changes from baseline in BMD ranging from –0.4% to –1.0% across total hip, spine, femoral neck, and trochanter in the emtricitabine and tenofovir disoproxil fumarate group compared with the placebo group, which returned toward baseline after discontinuation of treatment.
+Thirteen percent of emtricitabine and tenofovir disoproxil fumarate-treated subjects versus 6% of placebo-treated subjects lost at least 5% of BMD at the spine during treatment.
+
+Adverse reactions
+Bone fractures were reported in 1.7% of the emtricitabine and tenofovir disoproxil fumarate group compared with 1.4% in the placebo group.
+No correlation between BMD and fractures was noted [see Clinical Studies (14.3) ] .
+The Partners PrEP trial found similar fracture rates between the treatment and placebo groups (0.8% and 0.6%, respectively); no BMD evaluations were performed in this trial [see Clinical Studies (14.4) ] .
+
+Adverse reactions
+Clinical Trials in Adolescent Subjects In a single-arm, open-label clinical trial (ATN113), in which 67 HIV-1 uninfected adolescent (15 to 18 years of age) men who have sex with men received emtricitabine and tenofovir disoproxil fumarate once daily for HIV-1 PrEP, the safety profile of emtricitabine and tenofovir disoproxil fumarate was similar to that observed in adults.
+Median duration to exposure of emtricitabine and tenofovir disoproxil fumarate was 47 weeks [see Use in Specific Populations (8.4) ].
+
+Adverse reactions
+In the ATN113 trial, median BMD increased from baseline to Week 48, +2.58% for lumbar spine and +0.72% for total body.
+One subject had significant (greater than or equal to 4%) total body BMD loss at Week 24.
+Median changes from baseline BMD Z-scores were 0.0 for lumbar spine and −0.2 for total body at Week 48.
+Three subjects showed a worsening (change from > −2 to ≤ −2) from baseline in their lumbar spine or total body BMD Z-scores at Week 24 or 48.
+
+Adverse reactions
+Interpretation of these data, however, may be limited by the low rate of adherence to emtricitabine and tenofovir disoproxil fumarate by Week 48.
+6.2 Postmarketing Experience The following adverse reactions have been identified during postapproval use of TDF.
+No additional adverse reactions have been identified during postapproval use of FTC.
+Because postmarketing reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.

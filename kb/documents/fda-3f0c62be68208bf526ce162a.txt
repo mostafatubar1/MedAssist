@@ -1,0 +1,55 @@
+NEOSTIGMINE METHYLSULFATE (INTRAVENOUS) — FDA label 20261204
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cc2bfa1-c968-4d01-8162-2ef188974164
+
+Indications and usage
+1 INDICATIONS AND USAGE Neostigmine methylsulfate injection a cholinesterase inhibitor, is indicated for the reversal of the effects of non-depolarizing neuromuscular blocking agents (NMBAs) after surgery ( 1 ).
+Neostigmine methylsulfate injection is a cholinesterase inhibitor indicated for the reversal of the effects of non-depolarizing neuromuscular blocking agents after surgery.
+
+Contraindications
+4 CONTRAINDICATIONS Hypersensitivity to neostigmine (4) Peritonitis or mechanical obstruction of the intestinal or urinary tract (4) Neostigmine methylsulfate injection is contraindicated in patients with: known hypersensitivity to neostigmine methylsulfate (known hypersensitivity reactions have included urticaria, angioedema, erythema multiforme, generalized rash, facial swelling, peripheral edema, pyrexia, flushing, hypotension, bronchospasm, bradycardia and anaphylaxis). peritonitis or mechanical obstruction of the intestinal or urinary tract.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Bradycardia: Atropine or glycopyrrolate should be administered prior to neostigmine methylsulfate injection to lessen risk of bradycardia.
+(5.1) Serious Reactions with Coexisting Conditions: Use with caution in patients with, coronary artery disease, cardiac arrhythmias, recent acute coronary syndrome or myasthenia gravis.
+
+Warnings and cautions
+(5.2) Neuromuscular Dysfunction: Can occur if large doses of neostigmine methylsulfate injection are administered when neuromuscular blockade is minimal; reduce dose if recovery from neuromuscular blockade is nearly complete.
+(5.4) 5.1 Bradycardia Neostigmine has been associated with bradycardia.
+Atropine sulfate or glycopyrrolate should be administered prior to neostigmine methylsulfate injection to lessen the risk of bradycardia [see Dosage and Administration (2.4)].
+
+Warnings and cautions
+5.2 Serious Adverse Reactions in Patients with Certain Coexisting Conditions Neostigmine methylsulfate injection should be used with caution in patients with coronary artery disease, cardiac arrhythmias, recent acute coronary syndrome or myasthenia gravis.
+Because of the known pharmacology of neostigmine methylsulfate as an acetylcholinesterase inhibitor, cardiovascular effects such as bradycardia, hypotension or dysrhythmia would be anticipated.
+
+Warnings and cautions
+In patients with certain cardiovascular conditions such as coronary artery disease, cardiac arrhythmias or recent acute coronary syndrome, the risk of blood pressure and heart rate complications may be increased.
+Risk of these complications may also be increased in patients with myasthenia gravis.
+Standard antagonism with anticholinergics (e.g., atropine) is generally successful to mitigate the risk of cardiovascular complications.
+
+Warnings and cautions
+5.3 Hypersensitivity Because of the possibility of hypersensitivity, atropine and medications to treat anaphylaxis should be readily available.
+5.4 Neuromuscular Dysfunction Large doses of neostigmine methylsulfate injection administered when neuromuscular blockade is minimal can produce neuromuscular dysfunction.
+The dose of neostigmine methylsulfate injection should be reduced if recovery from neuromuscular blockade is nearly complete.
+
+Warnings and cautions
+5.5 Cholinergic Crisis It is important to differentiate between myasthenic crisis and cholinergic crisis caused by overdosage of neostigmine methylsulfate injection.
+Both conditions result in extreme muscle weakness but require radically different treatment [see Overdosage (10)].
+
+Drug interactions
+7 DRUG INTERACTIONS The pharmacokinetic interaction between neostigmine methylsulfate and other drugs has not been studied.
+Neostigmine methylsulfate is metabolized by microsomal enzymes in the liver.
+Use with caution when using neostigmine methylsulfate injection with other drugs which may alter the activity of metabolizing enzymes or transporters.
+
+Adverse reactions
+6 ADVERSE REACTIONS Most common adverse reactions during treatment: bradycardia, nausea and vomiting.
+( 6 ) To report SUSPECTED ADVERSE REACTIONS, contact Avet Pharmaceuticals Inc. at 1-866-901-DRUG (3784) or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch .
+6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.
+
+Adverse reactions
+Adverse reactions to neostigmine methylsulfate are most often attributable to exaggerated pharmacological effects, in particular, at muscarinic receptor sites.
+The use of an anticholinergic agent, e.g., atropine sulfate or glycopyrrolate, may prevent or mitigate these reactions.
+Quantitative adverse event data are available from trials of neostigmine methylsulfate in which 200 adult patients were exposed to the product.
+The following table lists the adverse reactions that occurred with an overall frequency of 1% or greater.
+
+Adverse reactions
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.

@@ -101,7 +101,7 @@ function mountAdminDashboard(container, isDemo) {
       }).join("");
     const hasQueueData = ["reachable", "demo"].includes(checks.queue.state);
     const hasAuditData = ["reachable", "demo"].includes(checks.audit.state);
-    return `<section class="metric-strip" aria-label="Operational summary"><div><span>Queue items</span><strong>${hasQueueData ? queue.length : "—"}</strong></div><div><span>Pending questions</span><strong>${hasQueueData ? pending : "—"}</strong></div><div><span>Audit entries</span><strong>${hasAuditData ? auditCount : "—"}</strong></div><div><span>Evaluation</span><strong>${["reachable", "demo"].includes(checks.evaluation.state) ? "Not run" : "—"}</strong><small>${escapeHtml(titleCase(checks.evaluation.state))}</small></div></section><section class="content-section">${sectionHeading("Services")}<div class="service-grid">${cards}</div></section>`;
+    return `<section class="metric-strip" aria-label="Operational summary"><div><span>Queue items</span><strong>${hasQueueData ? queue.length : "—"}</strong></div><div><span>Pending questions</span><strong>${hasQueueData ? pending : "—"}</strong></div><div><span>Audit entries</span><strong>${hasAuditData ? auditCount : "—"}</strong></div><div><span>Evaluation</span><strong>${["reachable", "demo"].includes(checks.evaluation.state) ? (checks.evaluation.result || "Not run") : "—"}</strong><small>${escapeHtml(titleCase(checks.evaluation.state))}</small></div></section><section class="content-section">${sectionHeading("Services")}<div class="service-grid">${cards}</div></section>`;
   }
 
   function usersMarkup() {
@@ -354,7 +354,7 @@ function mountAdminDashboard(container, isDemo) {
     function show(key, promise, onSuccess) {
       promise.then((result) => {
         if (request.signal.aborted) return;
-        checks[key] = { state: "reachable", detail: onSuccess(result) };
+        checks[key] = { state: "reachable", ...onSuccess(result) };
         if (tab === "overview" || tab === "submissions") render();
       }, (error) => {
         if (request.signal.aborted) return;
@@ -365,13 +365,15 @@ function mountAdminDashboard(container, isDemo) {
 
     show("queue", api.getQueue(options), (rows) => {
       queue = rows;
-      return `${rows.length} question${rows.length === 1 ? "" : "s"} returned.`;
+      return { detail: `${rows.length} question${rows.length === 1 ? "" : "s"} returned.` };
     });
     show("audit", api.getAuditLog(options), (entries) => {
       auditCount = entries.length;
-      return `${entries.length} audit entr${entries.length === 1 ? "y" : "ies"} returned.`;
+      return { detail: `${entries.length} audit entr${entries.length === 1 ? "y" : "ies"} returned.` };
     });
-    show("evaluation", api.getEvaluationStatus(options), () => "No evaluation has been run.");
+    show("evaluation", api.getEvaluationStatus(options), ({ run }) => run
+      ? { result: "Reviewed results", detail: `Reviewed Plain RAG results · ${run.date} · n = ${run.n}` }
+      : { detail: "No reviewed evaluation summary is available." });
   }
 
   load();

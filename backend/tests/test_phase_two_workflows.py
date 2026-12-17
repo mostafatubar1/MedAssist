@@ -3,7 +3,7 @@ from uuid import UUID, uuid4
 from backend.auth.security import create_access_token
 from backend.main import app
 from backend.models import AnswerFeedbackModel, AnswerModel, ConsentSettingModel, PatientModel, QuestionModel, UserModel
-from backend.rag_core.router import get_index
+from backend.rag_core.router import get_index_loader
 from shared.python.schemas import ConsentCategory
 
 
@@ -51,7 +51,7 @@ def test_doctor_owned_questions_and_consultation_note_crud(client, db, monkeypat
             assert not region_labels
             return []
 
-    monkeypatch.setitem(app.dependency_overrides, get_index, EmptyIndex)
+    monkeypatch.setitem(app.dependency_overrides, get_index_loader, lambda: EmptyIndex)
     own_auth = bearer(doctor)
     result = client.post("/api/rag/questions", headers=own_auth, json={
         "request_id": str(uuid4()), "text": "What is a polygon?", "category": "Symptoms", "external_ok": True,

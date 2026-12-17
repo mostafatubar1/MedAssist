@@ -1,0 +1,342 @@
+ESCITALOPRAM OXALATE (ORAL) — FDA label 20261209
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a1d5ca0-4098-4588-a45e-cddc81fcd840
+
+Indications and usage
+1 INDICATIONS AND USAGE Escitalopram tablets are indicated for the treatment of: major depressive disorder (MDD) in adults and pediatric patients 12 years of age and older. generalized anxiety disorder (GAD) in adults and pediatric patients 7 years of age and older.
+
+Contraindications
+4 CONTRAINDICATIONS Escitalopram tablets is contraindicated in patients: taking MAOIs with escitalopram tablets or within 14 days of stopping treatment with escitalopram tablets because of an increased risk of serotonin syndrome.
+The use of escitalopram tablets within 14 days of stopping an MAOI intended to treat psychiatric disorders is also contraindicated [see Dosage and Administration (2.7) and Warnings and Precautions (5.2) ] .
+
+Contraindications
+Starting escitalopram tablets in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome [see Dosage and Administration (2.6) and Warnings and Precautions (5.2) ]. taking pimozide [see Drug Interactions (7) ]. with a hypersensitivity to escitalopram or citalopram or any of the inactive ingredients in escitalopram tablets.
+
+Contraindications
+Do not use MAOIs intended to treat psychiatric disorders with escitalopram tablets or within 14 days of stopping treatment with escitalopram tablets.
+Do not use escitalopram tablets within 14 days of stopping an MAOI intended to treat psychiatric disorders.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Serotonin Syndrome: Increased risk when co-administered with other serotonergic agents but also when taken alone.
+
+Warnings and cautions
+There was considerable variation in risk of suicidal thoughts and behaviors among drugs, but there was an increased risk identified in young patients for most drugs studied.
+There were differences in absolute risk of suicidal thoughts and behaviors across the different indications, with the highest incidence in patients with MDD.
+The drug-placebo differences in the number of cases of suicidal thoughts and behaviors per 1000 patients treated are provided in Table 1 .
+
+Warnings and cautions
+However, there is substantial evidence from placebo-controlled maintenance trials in adults with MDD that antidepressants delay the recurrence of depression and that depression itself is a risk factor for suicidal thoughts and behaviors.
+Monitor all antidepressant-treated patients for any indication for clinical worsening and emergence of suicidal thoughts and behaviors, especially during the initial few months of drug therapy, and at times of dosage changes.
+
+Warnings and cautions
+Counsel family members or caregivers of patients to monitor for changes in behavior and to alert the healthcare provider.
+Consider changing the therapeutic regimen, including possibly discontinuing escitalopram oxalate, in patients whose depression is persistently worse, or who are experiencing emergent suicidal thoughts or behaviors.
+5.2 Serotonin Syndrome SSRIs, including escitalopram oxalate, can precipitate serotonin syndrome, a potentially life-threatening condition.
+
+Warnings and cautions
+The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, meperidine, methadone, lithium, tramadol, tryptophan, buspirone, amphetamines, and St.
+John’s Wort) and with drugs that impair metabolism of serotonin, i.e., MAOIs [see Contraindications (4) and Drug Interactions (7) ].
+
+Warnings and cautions
+Serotonin syndrome symptoms may include mental status changes (e.g., agitation, hallucinations, delirium, and coma), autonomic instability (e.g., tachycardia, labile blood pressure, dizziness, diaphoresis, flushing, hyperthermia), neuromuscular symptoms (e.g., tremor, rigidity, myoclonus, hyperreflexia, incoordination) seizures, and/or gastrointestinal symptoms (e.g., nausea, vomiting, diarrhea).
+The concomitant use of escitalopram oxalate with MAOIs is contraindicated.
+
+Warnings and cautions
+In addition, do not initiate escitalopram oxalate in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue.
+No reports involved the administration of methylene blue by other routes (such as oral tablets or local tissue injection).
+If it is necessary to initiate treatment with an MAOI such as linezolid or intravenous methylene blue in a patient taking escitalopram oxalate, discontinue escitalopram oxalate before initiating treatment with the MAOI [see Contraindications (4) and Dosage and Administration (2.7) ] .
+
+Warnings and cautions
+Monitor all patients taking escitalopram oxalate for the emergence of serotonin syndrome.
+Discontinue treatment with escitalopram oxalate and any concomitant serotonergic agents immediately if the above symptoms occur, and initiate supportive symptomatic treatment.
+If concomitant use of escitalopram oxalate with other serotonergic drugs is clinically warranted, inform patients of the increased risk for serotonin syndrome and monitor for symptoms.
+
+Warnings and cautions
+5.3 Discontinuation Syndrome During marketing of escitalopram oxalate and other SSRIs, there have been spontaneous reports of adverse reactions occurring upon discontinuation of these drugs, particularly when abrupt, including the following: dysphoric mood, irritability, agitation, dizziness, sensory disturbances (e.g., paresthesias such as electric shock sensations), anxiety, confusion, headache, lethargy, emotional lability, insomnia, and hypomania.
+While these events are generally self-limiting, there have been reports of serious discontinuation symptoms.
+
+Warnings and cautions
+Monitor for these symptoms when discontinuing treatment with escitalopram oxalate.
+A gradual reduction in the dose rather than abrupt cessation is recommended whenever possible.
+If intolerable symptoms occur following a decrease in the dose or upon discontinuation of treatment, then resuming the previously prescribed dose may be considered.
+Subsequently, the physician may continue decreasing the dose but at a more gradual rate [see Dosage and Administration (2.6) ] .
+
+Warnings and cautions
+5.4 Seizures Although anticonvulsant effects of racemic citalopram have been observed in animal studies, escitalopram oxalate has not been systematically evaluated in patients with a seizure disorder.
+These patients were excluded from clinical studies during the product's premarketing testing.
+In clinical trials of escitalopram oxalate, cases of convulsion have been reported in association with escitalopram oxalate treatment.
+
+Warnings and cautions
+Like other drugs effective in the treatment of major depressive disorder, escitalopram oxalate should be introduced with care in patients with a history of seizure disorder.
+5.5 Activation of Mania or Hypomania In patients with bipolar disorder, treating a depressive episode with escitalopram oxalate or another antidepressant may precipitate a mixed/manic episode.
+
+Warnings and cautions
+In placebo-controlled trials of escitalopram oxalate in major depressive disorder, activation of mania/hypomania was reported in one (0.1%) of 715 patients treated with escitalopram oxalate and in none of the 592 patients treated with placebo.
+One additional case of hypomania has been reported in association with escitalopram oxalate treatment.
+
+Warnings and cautions
+Activation of mania/hypomania has also been reported in a small proportion of patients with major affective disorders treated with racemic citalopram and other marketed drugs effective in the treatment of major depressive disorder.
+Prior to initiating treatment with escitalopram oxalate, screen patients for any personal or family history of bipolar disorder, mania, or hypomania [see Dosage and Administration (2.4) ].
+5.6 Hyponatremia Hyponatremia may occur as a result of treatment with SSRIs, including escitalopram oxalate.
+
+Warnings and cautions
+In many cases, this hyponatremia appears to be the result of the syndrome of inappropriate antidiuretic hormone secretion (SIADH), and was reversible when escitalopram oxalate was discontinued.
+Cases with serum sodium lower than 110 mmol/L have been reported.
+Elderly patients may be at greater risk of developing hyponatremia with SSRIs and SNRIs.
+Also, patients taking diuretics or who are otherwise volume depleted may be at greater risk [see Use in Specific Populations (8.5) ].
+
+Warnings and cautions
+Consider discontinuation of escitalopram oxalate in patients with symptomatic hyponatremia and appropriate medical intervention should be instituted.
+Signs and symptoms of hyponatremia include headache, difficulty concentrating, memory impairment, confusion, weakness, and unsteadiness, which may lead to falls.
+Signs and symptoms associated with more severe and/or acute cases have included hallucination, syncope, seizure, coma, respiratory arrest, and death.
+
+Warnings and cautions
+5.7 Increased Risk of Bleeding Drugs that interfere with serotonin reuptake inhibition, including escitalopram oxalate, increase the risk of bleeding events.
+Concomitant use of aspirin, nonsteroidal anti-inflammatory drugs (NSAIDs), other antiplatelet drugs, warfarin, and other anticoagulants may add to the risk.
+Case reports and epidemiological studies (case-control and cohort design) have demonstrated an association between use of drugs that interfere with serotonin reuptake and the occurrence of gastrointestinal bleeding.
+
+Warnings and cautions
+Based on data from the published observational studies, exposure to SSRIs, particularly in the month before delivery, has been associated with a less than 2-fold increase in the risk of postpartum hemorrhage [see Use in Specific Populations (8.1) ].
+Bleeding events related to drugs that interfere with serotonin reuptake have ranged from ecchymoses, hematomas, epistaxis, and petechiae to life-threatening hemorrhages.
+
+Warnings and cautions
+Inform patients about the increased risk of bleeding associated with the concomitant use of escitalopram oxalate and antiplatelet agents or anticoagulants.
+For patients taking warfarin, carefully monitor the international normalized ratio [see Drug Interactions (7) ].
+5.8 Interference with Cognitive and Motor Performance In a study in normal volunteers, escitalopram oxalate 10 mg daily did not produce impairment of intellectual function or psychomotor performance.
+
+Warnings and cautions
+Because any psychoactive drug may impair judgment, thinking, or motor skills, however, patients should be cautioned about operating hazardous machinery, including automobiles, until they are reasonably certain that escitalopram oxalate therapy does not affect their ability to engage in such activities.
+5.9 Angle Closure Glaucoma The pupillary dilation that occurs following use of many antidepressant drugs, including escitalopram oxalate, may trigger an angle closure attack in a patient with anatomically narrow angles who does not have a patent iridectomy.
+
+Warnings and cautions
+5.10 Use in Patients with Concomitant Illness Clinical experience with escitalopram oxalate in patients with certain concomitant systemic illnesses is limited.
+Caution is advisable in using escitalopram oxalate in patients with diseases or conditions that produce altered metabolism or hemodynamic responses.
+Escitalopram oxalate has not been systematically evaluated in patients with a recent history of myocardial infarction or unstable heart disease.
+
+Warnings and cautions
+Patients with these diagnoses were generally excluded from clinical studies during the product's premarketing testing.
+In subjects with hepatic impairment, clearance of racemic citalopram was decreased and plasma concentrations were increased.
+The recommended dose of escitalopram oxalate in hepatically impaired patients is 10 mg daily [see Dosage and Administration (2.5) and Use in Specific Populations (8.6) ].
+Because escitalopram is extensively metabolized, excretion of unchanged drug in urine is a minor route of elimination.
+
+Warnings and cautions
+Until adequate numbers of patients with severe renal impairment have been evaluated during chronic treatment with escitalopram oxalate, however, it should be used with caution in such patients [see Dosage and Administration (2.5) and Use in Specific Populations (8.7) ].
+5.11 Sexual Dysfunction Use of SSRIs, including escitalopram oxalate, may cause symptoms of sexual dysfunction [see Adverse Reactions (6.1) ].
+In male patients, SSRI use may result in ejaculatory delay or failure, decreased libido, and erectile dysfunction.
+
+Warnings and cautions
+In female patients, SSRI use may result in decreased libido and delayed or absent orgasm.
+It is important for prescribers to inquire about sexual function prior to initiation of escitalopram oxalate and to inquire specifically about changes in sexual function during treatment, because sexual function may not be spontaneously reported.
+When evaluating changes in sexual function, obtaining a detailed history (including timing of symptom onset) is important because sexual symptoms may have other causes, including the underlying psychiatric disorder.
+
+Warnings and cautions
+Discuss potential management strategies to support patients in making informed decisions about treatment.
+
+Drug interactions
+7 DRUG INTERACTIONS Table 6 presents clinically important drug interactions with escitalopram oxalate.
+TABLE 6 Clinically Important Drug Interactions with Escitalopram Oxalate Monoamine Oxidase Inhibitors (MAOIs) Clinical Impact: Concomitant use of SSRIs, including escitalopram oxalate, and MAOIs increases the risk of serotonin syndrome.
+
+Drug interactions
+Intervention: Escitalopram oxalate is contraindicated in patients taking MAOIs, including MAOIs such as linezolid or intravenous methylene blue [see Dosage and Administration (2.7) , Contraindications (4) , and Warnings and Precautions (5.2) ] .
+Pimozide Clinical Impact: Concomitant use of racemic citalopram with pimozide increases plasma concentrations of pimozide, a drug with a narrow therapeutic index, and may increase the risk of QT prolongation and/or ventricular arrhythmias compared to use of racemic citalopram alone [see Clinical Pharmacology (12.3) ].
+
+Drug interactions
+Intervention: Escitalopram oxalate is contraindicated in patients taking pimozide [see Contraindications (4) ].
+Other Serotonergic Drugs Clinical Impact: Concomitant use of escitalopram oxalate and other serotonergic drugs (including other SSRIs, SNRIs, triptans, tricyclic antidepressants, opioids, lithium, buspirone, amphetamines, tryptophan, and St.
+John's Wort) increases the risk of serotonin syndrome.
+Intervention: Monitor patients for signs and symptoms of serotonin syndrome, particularly during escitalopram oxalate initiation and dosage increases.
+
+Drug interactions
+If serotonin syndrome occurs, consider discontinuation of escitalopram oxalate and/or concomitant serotonergic drugs [see Warning and Precautions (5.2) ] .
+Drugs That Interfere With Hemostasis (NSAIDs, Aspirin, Warfarin, etc.) Clinical Impact: Concomitant use of escitalopram oxalate and an antiplatelet or anticoagulant may potentiate the risk of bleeding.
+Intervention: Inform patients of the increased risk of bleeding associated with the concomitant use of escitalopram oxalate and antiplatelet agents and anticoagulants.
+
+Drug interactions
+For patients taking warfarin, carefully monitor the international normalized ratio [see Warning and Precautions (5.7) ] .
+Sumatriptan Clinical Impact: There have been postmarketing reports describing patients with weakness, hyperreflexia, and incoordination following the use of an SSRI and sumatriptan.
+Intervention: If concomitant treatment with sumatriptan and an SSRI is clinically warranted, appropriate observation of the patient is advised [see Warning and Precautions (5.2) ] .
+
+Drug interactions
+Carbamazepine Clinical Impact: Combined administration of racemic citalopram (40 mg/day for 14 days) and carbamazepine (titrated to 400 mg/day for 35 days) did not significantly affect the pharmacokinetics of carbamazepine, a CYP3A4 substrate.
+Intervention: Although trough citalopram plasma levels were unaffected, given the enzyme-inducing properties of carbamazepine, the possibility that carbamazepine might increase the clearance of escitalopram should be considered if the two drugs are coadministered.
+
+Drug interactions
+Drugs Metabolized by CYP2D6 Clinical Impact: Coadministration of escitalopram (20 mg/day for 21 days) with the tricyclic antidepressant desipramine (single dose of 50 mg), a substrate for CYP2D6, resulted in a 40% increase in C max and a 100% increase in AUC of desipramine.
+Intervention: The clinical significance of this finding is unknown.
+Exercise caution during coadministration of escitalopram and drugs metabolized by CYP2D6.
+
+Adverse reactions
+6.1 Clinical Trials Experience Because clinical studies are conducted under widely varying conditions, adverse reaction rates observed in the clinical studies of a drug cannot be directly compared to rates in the clinical studies of another drug and may not reflect the rates observed in practice.
+
+Adverse reactions
+Clinical Trial Data Sources Adults Adverse reactions information for escitalopram oxalate was collected from 715 patients with major depressive disorder who were exposed to escitalopram and from 592 patients who were exposed to placebo in double-blind, placebo-controlled trials.
+An additional 284 patients with major depressive disorder were newly exposed to escitalopram in open-label trials.
+
+Adverse reactions
+The adverse reaction information for escitalopram oxalate in patients with GAD was collected from 429 patients exposed to escitalopram and from 427 patients exposed to placebo in double-blind, placebo-controlled trials.
+Adverse reactions during exposure were obtained primarily by general inquiry and recorded by clinical investigators using terminology of their own choosing.
+
+Adverse reactions
+Consequently, it is not possible to provide a meaningful estimate of the proportion of individuals experiencing adverse reactions without first grouping similar types of reactions into a smaller number of standardized event categories.
+In the tables and tabulations that follow, standard World Health Organization (WHO) terminology has been used to classify reported adverse reactions.
+The stated frequencies of adverse reactions represent the proportion of individuals who experienced, at least once, a treatment emergent adverse event of the type listed.
+
+Adverse reactions
+An event was considered treatment-emergent if it occurred for the first time or worsened while receiving therapy following baseline evaluation.
+Pediatric Patients Adverse reaction information for pediatric patients was collected in double-blind placebo-controlled studies in 576 pediatric patients 6 to 17 years of age, (286 escitalopram oxalate, 290 placebo) with major depressive disorder and in 273 pediatric patients 7 to 17 years of age (137 escitalopram oxalate, 136 placebo) with generalized anxiety disorder.
+
+Adverse reactions
+The safety and effectiveness of escitalopram oxalate have not been established in pediatric patients less than 12 years of age with MDD or less than 7 years of age with GAD.
+Adverse Reactions Associated with Discontinuation of Treatment Major Depressive Disorder Adults Among the 715 depressed patients who received escitalopram oxalate in placebo-controlled trials, 6% discontinued treatment due to an adverse event, as compared to 2% of 592 patients receiving placebo.
+
+Adverse reactions
+In two fixed-dose studies, the rate of discontinuation for adverse reactions in patients receiving 10 mg/day escitalopram oxalate was not significantly different from the rate of discontinuation for adverse reactions in patients receiving placebo.
+The rate of discontinuation for adverse reactions in patients assigned to a fixed dose of 20 mg/day escitalopram oxalate was 10%, which was significantly different from the rate of discontinuation for adverse reactions in patients receiving 10 mg/day escitalopram oxalate (4%) and placebo (3%).
+
+Adverse reactions
+Adverse reactions that were associated with the discontinuation of at least 1% of patients treated with escitalopram oxalate, and for which the rate was at least twice that of placebo, were nausea (2%) and ejaculation disorder (2% of male patients).
+Pediatric Patients Adverse reactions in pediatric patients 6 to 17 years of age were associated with discontinuation of 3.5% of 286 patients receiving escitalopram oxalate and 1% of 290 patients receiving placebo.
+
+Adverse reactions
+The most common adverse reaction (incidence at least 1% for escitalopram oxalate and greater than placebo) associated with discontinuation was insomnia (1% escitalopram oxalate, 0% placebo).
+The safety and effectiveness of escitalopram oxalate have not been established in pediatric patients less than 12 years of age with MDD.
+
+Adverse reactions
+Generalized Anxiety Disorder Adults Among the 429 GAD patients who received escitalopram oxalate 10 to 20 mg/day in placebo-controlled trials, 8% discontinued treatment due to an adverse event, as compared to 4% of 427 patients receiving placebo.
+Adverse reactions that were associated with the discontinuation of at least 1% of patients treated with escitalopram oxalate, and for which the rate was at least twice the placebo rate, were nausea (2%), insomnia (1%), and fatigue (1%).
+
+Adverse reactions
+Pediatric Patients Adverse reactions in pediatric patients 7 to 17 years were associated with discontinuation of 2.9% of 137 patients receiving escitalopram oxalate and 1.5% of 136 patients receiving placebo.
+The most common adverse reaction (incidence at least 1% for escitalopram oxalate and greater than placebo) associated with discontinuation was activation syndrome (1% escitalopram oxalate, 0% placebo), intentional self injury (1% escitalopram oxalate, 0% placebo), epistaxis (1% escitalopram oxalate, 0% placebo), and nausea (1% escitalopram oxalate, 0% placebo).
+
+Adverse reactions
+Incidence of Adverse Reactions in Placebo-Controlled Clinical Trials Major Depressive Disorder Adults The most commonly observed adverse reactions in escitalopram oxalate patients (incidence of approximately 5% or greater and approximately twice the incidence in placebo patients) were insomnia, ejaculation disorder (primarily ejaculatory delay), nausea, sweating increased, fatigue, and somnolence.
+
+Adverse reactions
+Table 2 enumerates the incidence, rounded to the nearest percent, of adverse reactions that occurred among 715 depressed patients who received escitalopram oxalate at doses ranging from 10 to 20 mg/day in placebo-controlled trials.
+Reactions included are those occurring in 2% or more of patients treated with escitalopram oxalate and for which the incidence in patients treated with escitalopram oxalate was greater than the incidence in placebo-treated patients.
+
+Adverse reactions
+2 Denominator used was for males only (N=225 escitalopram oxalate; N=188 placebo).
+3 Denominator used was for females only (N=490 escitalopram oxalate; N=404 placebo).
+Pediatric Patients The overall profile of adverse reactions in pediatric patients 6 to 17 years in major depressive disorder was generally similar to that seen in adult studies, as shown in Table 2.
+
+Adverse reactions
+However, the following adverse reactions (excluding those which appear in Table 2 and those for which the coded terms were uninformative or misleading) were reported at an incidence of at least 2% for escitalopram oxalate and greater than placebo: back pain, urinary tract infection, vomiting, and nasal congestion.
+The safety and effectiveness of escitalopram oxalate have not been established in pediatric patients less than 12 years of age with MDD.
+
+Adverse reactions
+Generalized Anxiety Disorder Adults The most commonly observed adverse reactions in escitalopram oxalate patients (incidence of approximately 5% or greater and approximately twice the incidence in placebo patients) were nausea, ejaculation disorder (primarily ejaculatory delay), insomnia, fatigue, decreased libido, and anorgasmia.
+Table 3 enumerates the incidence, rounded to the nearest percent of treatment-emergent adverse reactions that occurred among 429 GAD patients who received escitalopram oxalate 10 to 20 mg/day in placebo-controlled trials.
+
+Adverse reactions
+Reactions included are those occurring in 2% or more of patients treated with escitalopram oxalate and for which the incidence in patients treated with escitalopram oxalate was greater than the incidence in placebo-treated patients.
+
+Adverse reactions
+2 Denominator used was for males only (N=182 escitalopram oxalate; N=195 placebo).
+3 Denominator used was for females only (N=247 escitalopram oxalate; N=232 placebo).
+Pediatric Patients The overall profile of adverse reactions in pediatric patients 7 to 17 years in generalized anxiety disorder was generally similar to that seen in adult studies, as shown in Table 3.
+
+Adverse reactions
+However, the following adverse reactions (excluding those which appear in Table 3) were reported at an incidence of at least 2% for escitalopram oxalate and greater than placebo: dizziness (3% escitalopram oxalate and 2% placebo), nasopharyngitis (3% escitalopram oxalate and 1% placebo), abdominal discomfort (3% escitalopram oxalate and 1% placebo), anxiety (3% escitalopram oxalate and 1% placebo), irritability (2% escitalopram oxalate and 1% placebo), and anger (2% escitalopram oxalate and 0% placebo).
+
+Adverse reactions
+Dose Dependency of Adverse Reactions The potential dose dependency of common adverse reactions (defined as an incidence rate of ≥5% in either the 10 mg or 20 mg escitalopram oxalate groups) was examined on the basis of the combined incidence of adverse reactions in two fixed-dose trials.
+The overall incidence rates of adverse reactions in 10 mg escitalopram oxalate-treated patients (66%) was similar to that of the placebo-treated patients (61%), while the incidence rate in 20 mg/day escitalopram oxalate-treated patients was greater (86%).
+
+Adverse reactions
+Table 4 shows common adverse reactions that occurred in the 20 mg/day escitalopram oxalate group with an incidence that was approximately twice that of the 10 mg/day escitalopram oxalate group and approximately twice that of the placebo group.
+
+Adverse reactions
+In particular, some evidence suggests that SSRIs can cause such untoward sexual experiences.
+Reliable estimates of the incidence and severity of untoward experiences involving sexual desire, performance, and satisfaction are difficult to obtain, however, in part because patients and physicians may be reluctant to discuss them.
+Accordingly, estimates of the incidence of untoward sexual experience and performance cited in product labeling are likely to underestimate their actual incidence.
+
+Adverse reactions
+TABLE 5 Incidence of Sexual Side Effects in Placebo-Controlled Clinical Trials Adverse Event Escitalopram oxalate Placebo In Males Only (N=407) (N=383) Ejaculation Disorder (primarily ejaculatory delay) 12% 1% Libido Decreased 6% 2% Impotence 2% <1% In Females Only (N=737) (N=636) Libido Decreased 3% 1% Anorgasmia 3% <1% There are no adequately designed studies examining sexual dysfunction with escitalopram treatment.
+Priapism has been reported with all SSRIs.
+
+Adverse reactions
+While it is difficult to know the precise risk of sexual dysfunction associated with the use of SSRIs, physicians should routinely inquire about such possible side effects.
+Vital Sign Changes Escitalopram oxalate and placebo groups were compared with respect to (1) mean change from baseline in vital signs (pulse, systolic blood pressure, and diastolic blood pressure) and (2) the incidence of patients meeting criteria for potentially clinically significant changes from baseline in these variables.
+
+Adverse reactions
+These analyses did not reveal any clinically important changes in vital signs associated with escitalopram oxalate treatment.
+In addition, a comparison of supine and standing vital sign measures in subjects receiving escitalopram oxalate indicated that escitalopram oxalate treatment is not associated with orthostatic changes.
+Weight Changes Patients treated with escitalopram oxalate in controlled trials did not differ from placebo-treated patients with regard to clinically important change in body weight.
+
+Adverse reactions
+Laboratory Changes Escitalopram oxalate and placebo groups were compared with respect to (1) mean change from baseline in various serum chemistry, hematology, and urinalysis variables, and (2) the incidence of patients meeting criteria for potentially clinically significant changes from baseline in these variables.
+These analyses revealed no clinically important changes in laboratory test parameters associated with escitalopram oxalate treatment.
+
+Adverse reactions
+ECG Changes Electrocardiograms from escitalopram oxalate (N=625) and placebo (N=527) groups were compared with respect to outliers defined as subjects with QTc changes over 60 msec from baseline or absolute values over 500 msec post-dose, and subjects with heart rate increases to over 100 bpm or decreases to less than 50 bpm with a 25% change from baseline (tachycardic or bradycardic outliers, respectively).
+
+Adverse reactions
+None of the patients in the escitalopram oxalate group had a QTcF interval >500 msec or a prolongation >60 msec compared to 0.2% of patients in the placebo group.
+The incidence of tachycardic outliers was 0.2% in the escitalopram oxalate and the placebo group.
+The incidence of bradycardic outliers was 0.5% in the escitalopram oxalate group and 0.2% in the placebo group.
+QTcF interval was evaluated in a randomized, placebo and active (moxifloxacin 400 mg) controlled cross-over, escalating multiple dose study in 113 healthy subjects.
+
+Adverse reactions
+The maximum mean (95% upper confidence bound) difference from placebo arm were 4.5 (6.4) and 10.7 (12.7) msec for 10 mg and supratherapeutic 30 mg escitalopram given once daily, respectively.
+Based on the established exposure-response relationship, the predicted QTcF change from placebo arm (95% confidence interval) under the C max for the dose of 20 mg is 6.6 (7.9) msec.
+Escitalopram 30 mg given once daily resulted in mean C max of 1.7-fold higher than the mean C max for the maximum recommended therapeutic dose at steady state (20 mg).
+
+Adverse reactions
+The exposure under supratherapeutic 30 mg dose is similar to the steady state concentrations expected in CYP2C19 poor metabolizers following a therapeutic dose of 20 mg.
+Other Reactions Observed During the Premarketing Evaluation of Escitalopram Oxalate Following is a list of treatment-emergent adverse reactions, as defined in the introduction to the ADVERSE REACTIONS section, reported by the 1428 patients treated with escitalopram oxalate for periods of up to one year in double-blind or open-label clinical trials during its premarketing evaluation.
+
+Adverse reactions
+The listing does not include those reactions already listed in Tables 2 & 3 , those reactions for which a drug cause was remote and at a rate less than 1% or lower than placebo, those reactions which were so general as to be uninformative, and those reactions reported only once which did not have a substantial probability of being acutely life threatening.
+Reactions are categorized by body system.
+Reactions of major clinical importance are described in the Warnings and Precautions section (5).
+Cardiovascular: hypertension, palpitation.
+
+Adverse reactions
+Central and Peripheral Nervous System Disorders: light-headed feeling, migraine.
+Gastrointestinal Disorders: abdominal cramp, heartburn, gastroenteritis.
+General: allergy, chest pain, fever, hot flushes, pain in limb.
+Metabolic and Nutritional Disorders: increased weight.
+Musculoskeletal System Disorders: arthralgia, myalgia jaw stiffness.
+Psychiatric Disorders : appetite increased, concentration impaired, irritability.
+Reproductive Disorders/Female: menstrual cramps, menstrual disorder.
+
+Adverse reactions
+Respiratory System Disorders: bronchitis, coughing, nasal congestion, sinus congestion, sinus headache.
+Skin and Appendages Disorders: rash.
+Special Senses: vision blurred, tinnitus.
+Urinary System Disorders: urinary frequency, urinary tract infection.
+6.2 Post-Marketing Experience Adverse Reactions Reported Subsequent to the Marketing of Escitalopram The following adverse reactions have been identified during post-approval use of escitalopram oxalate.
+
+Adverse reactions
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.
+Blood and Lymphatic System Disorders: anemia, agranulocytis, aplastic anemia, hemolytic anemia, idiopathic thrombocytopenia purpura, leukopenia, thrombocytopenia.
+Cardiac Disorders: atrial fibrillation, bradycardia, cardiac failure, myocardial infarction, tachycardia, torsade de pointes, ventricular arrhythmia, ventricular tachycardia.
+
+Adverse reactions
+Ear and Labyrinth Disorders: vertigo.
+Endocrine Disorders: diabetes mellitus, hyperprolactinemia, SIADH.
+Eye Disorders: angle closure glaucoma, diplopia, mydriasis, visual disturbance.
+Gastrointestinal Disorder: dysphagia, gastrointestinal hemorrhage, gastroesophageal reflux, pancreatitis, rectal hemorrhage.
+General Disorders and Administration Site Conditions: abnormal gait, asthenia, edema, fall, feeling abnormal, malaise.
+Hepatobiliary Disorders: fulminant hepatitis, hepatic failure, hepatic necrosis, hepatitis.
+
+Adverse reactions
+Immune System Disorders: allergic reaction, anaphylaxis.
+Investigations: bilirubin increased, decreased weight, electrocardiogram QT prolongation, hepatic enzymes increased, hypercholesterolemia, INR increased, prothrombin decreased.
+Metabolism and Nutrition Disorders: hyperglycemia, hypoglycemia, hypokalemia, hyponatremia.
+Musculoskeletal and Connective Tissue Disorders: muscle cramp, muscle stiffness, muscle weakness, rhabdomyolysis.
+
+Adverse reactions
+Nervous System Disorders: akathisia, amnesia, ataxia, choreoathetosis, cerebrovascular accident, dysarthria, dyskinesia, dystonia, extrapyramidal disorders, grand mal seizures (or convulsions), hypoaesthesia, myoclonus, nystagmus, Parkinsonism, restless legs, seizures, syncope, tardive dyskinesia, tremor.
+Pregnancy, Puerperium and Perinatal Conditions: spontaneous abortion.
+
+Adverse reactions
+Psychiatric Disorders: acute psychosis, aggression, agitation, anger, anxiety, apathy, completed suicide, confusion, depersonalization, depression aggravated, delirium, delusion, disorientation, feeling unreal, hallucinations (visual and auditory), mood swings, nervousness, nightmare, panic reaction, paranoia, restlessness, self-harm or thoughts of self-harm, suicide attempt, suicidal ideation, suicidal tendency.
+Renal and Urinary Disorders: acute renal failure, dysuria, urinary retention.
+Reproductive System and Breast Disorders: menorrhagia, priapism.
+
+Adverse reactions
+Respiratory, Thoracic and Mediastinal Disorders: anosmia, dyspnea, epistaxis, pulmonary embolism, hyposmia, pulmonary hypertension of the newborn.
+Skin and Subcutaneous Tissue Disorders: alopecia, angioedema, dermatitis, drug reaction with eosinophilia and systemic symptoms (DRESS), ecchymosis, erythema multiforme, photosensitivity reaction, Stevens Johnson Syndrome, toxic epidermal necrolysis, urticaria.
+Vascular Disorders: deep vein thrombosis, flushing, hypertensive crisis, hypotension, orthostatic hypotension, phlebitis, thrombosis.

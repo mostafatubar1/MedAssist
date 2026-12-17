@@ -1,0 +1,75 @@
+EPHEDRINE SULFATE (INTRAVENOUS) — FDA label 20261209
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b29542f-3a32-4113-bb1c-1fbd280046e2
+
+Indications and usage
+1 INDICATIONS AND USAGE Ephedrine sulfate injection is indicated for the treatment of clinically important hypotension occurring in the setting of anesthesia.
+Ephedrine sulfate injection is an alpha- and beta-adrenergic agonist and a norepinephrine-releasing agent that is indicated for the treatment of clinically important hypotension occurring in the setting of anesthesia.
+
+Warnings and cautions
+5 WARNINGS AND PRECAUTIONS Pressor Effects with Concomitant Use with Oxytocic Drugs : Pressor effect of sympathomimetic pressor amines is potentiated ( 5.1 ) Tachyphylaxis and Tolerance : Repeated administration of ephedrine may cause tachyphylaxis ( 5.2 ) 5.1 Pressor Effect with Concomitant Oxytocic Drugs Serious postpartum hypertension has been described in patients who received both a vasopressor (i.e., methoxamine, phenylephrine, ephedrine) and an oxytocic (i.e., methylergonovine, ergonovine) [see Drug Interactions (7) ] .
+
+Warnings and cautions
+Some of these patients experienced a stroke.
+Carefully monitor the blood pressure of individuals who have received both ephedrine and an oxytocic.
+5.2 Tolerance and Tachyphylaxis Data indicate that repeated administration of ephedrine can result in tachyphylaxis.
+Clinicians treating anesthesia-induced hypotension with ephedrine sulfate injection should be aware of the possibility of tachyphylaxis and should be prepared with an alternative pressor to mitigate unacceptable responsiveness.
+
+Warnings and cautions
+5.3 Risk of Hypertension When Used Prophylactically When used to prevent hypotension, ephedrine has been associated with an increased incidence of hypertension compared with when ephedrine is used to treat hypotension.
+
+Drug interactions
+7 DRUG INTERACTIONS Interactions that Augment the Pressor Effect Oxytocin and oxytocic drugs Clinical Impact: Serious postpartum hypertension has been described in patients who received both a vasopressor (i.e., methoxamine, phenylephrine, ephedrine) and an oxytocic (i.e., methylergonovine, ergonovine).
+Some of these patients experienced a stroke.
+Intervention: Carefully monitor the blood pressure of individuals who have received both ephedrine and an oxytocic.
+
+Drug interactions
+Clonidine, propofol, monoamine oxidase inhibitors (MAOIs), atropine Clinical Impact: These drugs augment the pressor effect of ephedrine.
+Intervention: Carefully monitor the blood pressure of individuals who have received both ephedrine and any of these drugs.
+Interactions that Antagonize the Pressor Effect Clinical Impact: These drugs antagonize the pressor effect of ephedrine.
+Intervention: Carefully monitor the blood pressure of individuals who have received both ephedrine and any of these drugs.
+
+Drug interactions
+Examples: α-adrenergic antagonists, β-adrenergic receptor antagonists, reserpine, quinidine, mephentermine Other Drug Interactions Guanethidine Clinical Impact: Ephedrine may inhibit the neuron blockage produced by guanethidine, resulting in loss of antihypertensive effectiveness.
+Intervention: Clinician should monitor patient for blood pressor response and adjust the dosage or choice of pressor accordingly.
+
+Drug interactions
+Rocuronium Clinical Impact: Ephedrine may reduce the onset time of neuromuscular blockade when used for intubation with rocuronium if administered simultaneously with anesthetic induction.
+Intervention: Be aware of this potential interaction.
+No treatment or other interventions are needed.
+Epidural anesthesia Clinical Impact: Ephedrine may decrease the efficacy of epidural blockade by hastening the regression of sensory analgesia.
+Intervention: Monitor and treat the patient according to clinical practice.
+
+Drug interactions
+Theophylline Clinical Impact: Concomitant use of ephedrine may increase the frequency of nausea, nervousness, and insomnia.
+Intervention: Monitor patient for worsening symptoms and manage symptoms according to clinical practice.
+Cardiac glycosides Clinical Impact: Giving ephedrine with a cardiac glycoside, such as digitalis, may increase the possibility of arrhythmias.
+Intervention: Carefully monitor patients on cardiac glycosides who are also administered ephedrine.
+
+Drug interactions
+Interactions that Augment Pressor Effect : clonidine, oxytocin and oxytocic drugs, propofol, monoamine oxidase inhibitors (MAOIs), and atropine.
+Monitor blood pressure.
+( 7 ) Interactions that Antagonize the Pressor Effect : Antagonistic effects with α-adrenergic antagonists, β-adrenergic antagonists, reserpine, quinidine, mephentermine.
+Monitor blood pressure.
+( 7 ) Guanethidine : Ephedrine may inhibit the neuron blockage produced by guanethidine, resulting in loss of antihypertensive effectiveness.
+
+Drug interactions
+Monitor blood pressure and adjust the dosage of pressor accordingly.
+Rocuronium : Ephedrine may reduce the onset time of neuromuscular blockade when used for intubation with rocuronium if administered simultaneously with anesthetic induction.
+Be aware of this potential interaction.
+No treatment or other interventions are needed.
+Epidural anesthesia : Ephedrine may decrease the efficacy of epidural blockade by hastening the regression of sensory analgesia.
+Monitor and treat the patient according to clinical practice.
+
+Drug interactions
+Theophylline : Concomitant use of ephedrine may increase the frequency of nausea, nervousness, and insomnia.
+Monitor patient for worsening symptoms and manage symptoms according to clinical practice.
+Cardiac glycosides : Giving ephedrine with a cardiac glycoside, such as digitalis, may increase the possibility of arrhythmias.
+Carefully monitor patients on cardiac glycosides who are also administered ephedrine.
+
+Adverse reactions
+6 ADVERSE REACTIONS The following adverse reactions associated with the use of ephedrine sulfate were identified in the literature.
+Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to estimate their frequency reliably or to establish a causal relationship to drug exposure.
+
+Adverse reactions
+Gastrointestinal disorders: Nausea, vomiting Cardiac disorders: Tachycardia, palpitations (thumping heart), reactive hypertension, bradycardia, ventricular ectopics, R-R variability Nervous system disorders: Dizziness Psychiatric disorders: Restlessness Most common adverse reactions during treatment: nausea, vomiting, and tachycardia.
+(6) To report SUSPECTED ADVERSE REACTIONS, contact NorthStar Rx LLC at 1-800-206-7821 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.

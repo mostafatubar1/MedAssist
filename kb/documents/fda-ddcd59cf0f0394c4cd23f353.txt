@@ -1,0 +1,145 @@
+CEFPODOXIME PROXETIL (ORAL) — FDA label 20261207
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dae9cbf2-65b5-49fa-898b-924c39b86c57
+
+Indications and usage
+INDICATIONS AND USAGE Cefpodoxime proxetil is indicated for the treatment of patients with mild to moderate infections caused by susceptible strains of the designated microorganisms in the conditions listed below.
+Recommended dosages, durations of therapy, and applicable patient populations vary among these infections.
+Please see DOSAGE AND ADMINISTRATION for specific recommendations.
+
+Indications and usage
+Acute otitis media caused by Streptococcus pneumoniae (excluding penicillin-resistant strains), Streptococcus pyogenes, Haemophilusinfluenzae (including beta-lactamase-producing strains), or Moraxella (Branhamella) catarrhalis (including beta-lactamase-producing strains).
+Pharyngitis and/or tonsillitis caused by Streptococcus pyogenes .
+NOTE: Only penicillin by the intramuscular route of administration has been shown to be effective in the prophylaxis of rheumatic fever.
+
+Indications and usage
+Cefpodoxime proxetil is generally effective in the eradication of streptococci from the oropharynx.
+However, data establishing the efficacy of cefpodoxime proxetil for the prophylaxis of subsequent rheumatic fever are not available.
+Community-acquired pneumonia caused by S. pneumoniae or H.
+Influenzae (including beta-lactamase-producing strains).
+Acute bacterial exacerbation of chronic bronchitis caused by S. pneumoniae, H. influenzae beta-lactamase-producing strains only), or M. catarrhalis.
+
+Indications and usage
+Data are insufficient at this time to establish efficacy in patients with acute bacterial exacerbations of chronic bronchitis caused by beta-lactamase-producing strains of H. influenzae.
+Acute, uncomplicated urethral and cervical gonorrhea caused by Neisseria gonorrhoeae (including penicillinase-producing strains).
+Acute, uncomplicated ano-rectal infections in women due to Neisseria gonorrhoeae (including penicillinase-producing strains).
+
+Indications and usage
+NOTE: The efficacy of cefpodoxime in treating male patients with rectal infections caused by N. gonorrhoeae has not been established.
+Data do not support the use of cefpodoxime proxetil in the treatment of pharyngeal infections due to N. gonorrhoeae in men or women.
+Uncomplicated skin and skin structure infections caused by Staphylococcus aureus (including penicillinase-producing strains) or Streptococcus pyogenes .
+Abscesses should be surgically drained as clinically indicated.
+
+Indications and usage
+NOTE: In clinical trials, successful treatment of uncomplicated skin and skin structure infections was dose-related.
+The effective therapeutic dose for skin infections was higher than those used in other recommended indications.
+(See DOSAGE AND ADMINISTRATION .) Acute maxillary sinusitis caused by Haemophilusinfluenzae (including beta-lactamase-producing strains), Streptococcus pneumoniae , and Moraxella catarrhalis.
+
+Indications and usage
+Uncomplicated urinary tract infections (cystitis) caused by Escherichia coli, Klebsiellapneumoniae, Proteus mirabilis , or Staphylococcus saprophyticus .
+NOTE: In considering the use of cefpodoxime proxetil in the treatment of cystitis, cefpodoxime proxetil’s lower bacterial eradication rates should be weighed against the increased eradication rates and different safety profiles of some other classes of approved agents.
+
+Indications and usage
+(See CLINICAL STUDIES section.) Appropriate specimens for bacteriological examination should be obtained in order to isolate and identify causative organisms and to determine their susceptibility to cefpodoxime.
+Therapy may be instituted while awaiting the results of these studies.
+Once these results become available, antimicrobial therapy should be adjusted accordingly.
+
+Indications and usage
+To reduce the development of drug-resistant bacteria and maintain the effectiveness of cefpodoxime proxetil tablets, and other antibacterial drugs, cefpodoxime proxetil tablets should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.
+When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy.
+In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy.
+
+Contraindications
+CONTRAINDICATIONS Cefpodoxime proxetil is contraindicated in patients with a known allergy to cefpodoxime or to the cephalosporin group of antibiotics.
+
+Warnings
+WARNINGS BEFORE THERAPY WITH CEFPODOXIME PROXETIL IS INSTITUTED, CAREFUL INQUIRY SHOULD BE MADE TO DETERMINE WHETHER THE PATIENT HAS HAD PREVIOUS HYPERSENSITIVITY REACTIONS TO CEFPODOXIME, OTHER CEPHALOSPORINS, PENICILLINS, OR OTHER DRUGS.
+IF CEFPODOXIME IS TO BE ADMINISTERED TO PENICILLIN SENSITIVE PATIENTS, CAUTION SHOULD BE EXERCISED BECAUSE CROSS HYPERSENSITIVITY AMONG BETA-LACTAM ANTIBIOTICS HAS BEEN CLEARLY DOCUMENTED AND MAY OCCUR IN UP TO 10% OF PATIENTS WITH A HISTORY OF PENICILLIN ALLERGY.
+
+Warnings
+IF AN ALLERGIC REACTION TO CEFPODOXIME PROXETIL OCCURS, DISCONTINUE THE DRUG.
+SERIOUS ACUTE HYPERSENSITIVITY REACTIONS MAY REQUIRE TREATMENT WITH EPINEPHRINE AND OTHER EMERGENCY MEASURES, INCLUDING OXYGEN, INTRAVENOUS FLUIDS, INTRAVENOUS ANTIHISTAMINE, AND AIRWAY MANAGEMENT, AS CLINICALLY INDICATED.
+Clostridium difficile associated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including cefpodoxime proxetil tablets, and may range in severity from mild diarrhea to fatal colitis.
+
+Warnings
+Treatment with antibacterial agents alters the normal flora of the colon leading to overgrowth of C. difficile.
+C. difficile produces toxins A and B which contribute to the development of CDAD.
+Hypertoxin producing strains of C. difficile cause increased morbidity and mortality, as these infections can be refractory to antimicrobial therapy and may require colectomy.
+CDAD must be considered in all patients who present with diarrhea following antibiotic use.
+
+Warnings
+Careful medical history is necessary since CDAD has been reported to occur over two months after the administration of antibacterial agents.
+If CDAD is suspected or confirmed, ongoing antibiotic use not directed against C. difficile may need to be discontinued.
+Appropriate fluid and electrolyte management, protein supplementation, antibiotic treatment of C. difficile, and surgical evaluation should be instituted as clinically indicated.
+
+Warnings
+A concerted effort to monitor for C. difficile in cefpodoxime-treated patients with diarrhea was undertaken because of an increased incidence of diarrhea associated with C. difficile in early trials in normal subjects.
+C. difficile organisms or toxin was reported in 10% of the cefpodoxime-treated adult patients with diarrhea; however, no specific diagnosis of pseudomembranous colitis was made in these patients.
+In post-marketing experience outside the United States, reports of pseudomembranous colitis associated with the use of cefpodoxime proxetil have been received.
+
+Drug interactions
+Drug Interactions Antacids Concomitant administration of high doses of antacids (sodium bicarbonate and aluminum hydroxide) or H 2 blockers reduces peak plasma levels by 24% to 42% and the extent of absorption by 27% to 32%, respectively.
+The rate of absorption is not altered by these concomitant medications.
+Oral anti-cholinergics (e.g., propantheline) delay peak plasma levels (47% increase in Tmax), but do not affect the extent of absorption (AUC).
+
+Drug interactions
+Probenecid As with other beta-lactam antibiotics, renal excretion of cefpodoxime was inhibited by probenecid and resulted in an approximately 31% increase in AUC and 20% increase in peak cefpodoxime plasma levels.
+Nephrotoxic drugs Although nephrotoxicity has not been noted when cefpodoxime proxetil was given alone, close monitoring of renal function is advised when cefpodoxime proxetil is administered concomitantly with compounds of known nephrotoxic potential.
+
+Adverse reactions
+ADVERSE REACTIONS Clinical Trials Film-coated Tablets (Multiple dose) In clinical trials using multiple doses of cefpodoxime proxetil film-coated tablets, 4696 patients were treated with the recommended dosages of cefpodoxime (100 to 400 mg Q 12 hours).
+There were no deaths or permanent disabilities thought related to drug toxicity.
+One-hundred twenty-nine (2.7%) patients discontinued medication due to adverse events thought possibly or probably related to drug toxicity.
+
+Adverse reactions
+Ninety-three (52%) of the 178 patients who discontinued therapy (whether thought related to drug therapy or not) did so because of gastrointestinal disturbances, nausea, vomiting, or diarrhea.
+The percentage of cefpodoxime proxetil-treated patients who discontinued study drug because of adverse events was significantly greater at a dose of 800 mg daily than at a dose of 400 mg daily or at a dose of 200 mg daily.
+
+Adverse reactions
+Adverse events thought possibly or probably related to cefpodoxime in multiple-dose clinical trials (N=4696 cefpodoxime-treated patients) were: Incidence Greater Than 1 % Diarrhea 7 % Diarrhea or loose stools were dose-related: decreasing from 10.4% of patients receiving 800 mg per day to 5.7% for those receiving 200 mg per day.
+
+Adverse reactions
+Cardiovascular – congestive heart failure, migraine, palpitations, vasodilation, hematoma, hypertension, hypotension.
+Digestive – vomiting, dyspepsia, dry mouth, flatulence, decreased appetite, constipation, oral moniliasis, anorexia, eructation, gastritis, mouth ulcers, gastrointestinal disorders, rectal disorders, tongue disorders, tooth disorders, increased thirst, oral lesions, tenesmus, dry throat, toothache.
+Hemic and Lymphatic – anemia.
+Metabolic and Nutritional – dehydration, gout, peripheral edema, weight increase.
+Musculo-skeletal – myalgia.
+
+Adverse reactions
+Nervous – dizziness, insomnia, somnolence, anxiety, shakiness, nervousness, cerebral infarction, change in dreams, impaired concentration, confusion, nightmares, paresthesia, vertigo.
+Respiratory – asthma, cough, epistaxis, rhinitis, wheezing, bronchitis, dyspnea, pleural effusion, pneumonia, sinusitis.
+Skin – urticaria, rash, pruritus non-application site, diaphoresis, maculopapular rash, fungal dermatitis, desquamation, dry skin non-application site, hair loss, vesiculobullous rash, sunburn.
+Special Senses – taste alterations, eye irritation, taste loss, tinnitus.
+
+Adverse reactions
+Urogenital – hematuria, urinary tract infections, metrorrhagia, dysuria, urinary frequency, nocturia, penile infection, proteinuria, vaginal pain.
+Film-coated Tablets (Single dose) In clinical trials using a single dose of cefpodoxime proxetil film-coated tablets, 509 patients were treated with the recommended dosage of cefpodoxime (200 mg).
+There were no deaths or permanent disabilities thought related to drug toxicity in these studies.
+
+Adverse reactions
+Adverse events thought possibly or probably related to cefpodoxime in single-dose clinical trials conducted in the United States were: Incidence Greater Than 1% Nausea 1.4 % Diarrhea 1.2 % Incidence Less Than 1 % Central Nervous System: Dizziness, headache, syncope.
+Dermatologic: Rash.
+Genital: Vaginitis.
+Gastrointestinal: Abdominal pain.
+Psychiatric: Anxiety.
+
+Adverse reactions
+Laboratory Changes Significant laboratory changes that have been reported in adult and pediatric patients in clinical trials of cefpodoxime proxetil, without regard to drug relationship, were: Hepatic: Transient increases in AST (SGOT), ALT (SGPT), GGT, alkaline phosphatase, bilirubin, and LDH.
+
+Adverse reactions
+Hematologic: Eosinophilia, leukocytosis, lymphocytosis, granulocytosis, basophilia, monocytosis, thrombocytosis, decreased hemoglobin, decreased hematocrit, leukopenia, neutropenia, lymphocytopenia, thrombocytopenia, thrombocythemia, positive Coombs’ test, and prolonged PT, and PTT.
+Serum Chemistry: Hyperglycemia, hypoglycemia, hypoalbuminemia, hypoproteinemia, hyperkalemia, and hyponatremia.
+Renal: Increases in BUN and creatinine.
+Most of these abnormalities were transient and not clinically significant.
+
+Adverse reactions
+Post-marketing Experience The following serious adverse experiences have been reported: allergic reactions including Stevens-Johnson syndrome, toxic epidermal necrolysis, erythema multiforme and serum sickness-like reactions, pseudomembranous colitis, bloody diarrhea with abdominal pain, ulcerative colitis, rectorrhagia with hypotension, anaphylactic shock, acute liver injury, in utero exposure with miscarriage, purpuric nephritis, pulmonary infiltrate with eosinophilia, and eyelid dermatitis.
+
+Adverse reactions
+One death was attributed to pseudomembranous colitis and disseminated intravascular coagulation.
+
+Adverse reactions
+Cephalosporin Class Labeling In addition to the adverse reactions listed above which have been observed in patients treated with cefpodoxime proxetil, the following adverse reactions and altered laboratory tests have been reported for cephalosporin class antibiotics: Adverse Reactions and Abnormal Laboratory Tests: Renal dysfunction, toxic nephropathy, hepatic dysfunction including cholestasis, aplastic anemia, hemolytic anemia, serum sickness-like reaction, hemorrhage, agranulocytosis, and pancytopenia.
+
+Adverse reactions
+Several cephalosporins have been implicated in triggering seizures, particularly in patients with renal impairment when the dosage was not reduced.(See DOSAGE AND ADMINISTRATION and OVERDOSAGE .) If seizures associated with drug therapy occur, the drug should be discontinued.
+Anticonvulsant therapy can be given if clinically indicated.
