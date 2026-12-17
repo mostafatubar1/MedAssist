@@ -1,97 +1,883 @@
-# Software Requirements Specification (SRS) — MedAssist
+---
+title: "MedAssist"
+subtitle: "Software Requirements Specification — Phase 1 Frontend Prototype"
+author:
+  - "Mostafa Wael — Team Leader"
+  - "Ziyad Mohamed"
+  - "Adham Ahmed"
+  - "Omar Yassen"
+  - "Noureldin Ahmed"
+date: "29 October 2026"
+---
 
-> **Status:** Incremental coursework template. Keep requirement IDs stable once assigned so tests can trace to them.
+# Contents
 
-## 1. Introduction
+**Front matter:** Document control and revision history
 
-### 1.1 Purpose
-_TODO_
+1. Preface
+2. Introduction
+3. Overall product description
+4. Similar systems, product rationale, and glossary
+5. Functional user requirements — natural language (FUR)
+6. Non-functional requirements (NFUR)
+7. Functional system requirements — natural and structured language (SR)
+8. Platform and environment requirements
+9. Design and scope rationale
+10. Traceability matrix
+11. Prototypes of all forms/pages, scenarios, use cases, and structured specifications
+12. Phase 1 acceptance summary
 
-### 1.2 Scope
-_TODO_
+# Document control
 
-### 1.3 Definitions, Acronyms, and Abbreviations
-_TODO_
+| Field | Value |
+|---|---|
+| Document | MedAssist Software Requirements Specification (SRS) |
+| Release | Phase 1 — frontend prototype |
+| Version | 1.0 |
+| Status | As-built specification aligned with the current repository |
+| Baseline date | 29 October 2026 |
+| Implementation scope | Responsive browser frontend, live authentication integration, and opt-in fictional demo workflows |
 
-### 1.4 References
-_TODO: course material / Sommerville edition / project references._
+## Revision history
 
-## 2. Overall Description
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 29 October 2026 | Phase 1 frontend baseline reconciled with the implementation and the official course requirements. |
 
-### 2.1 Product Perspective
-_TODO_
+# 1. Preface
 
-### 2.2 User Classes
-- Patient
-- Doctor
-- Administrator
+The [Phase II implementation supplement](PHASE-II.md) documents the features implemented after this baseline.
 
-### 2.3 Operating Environment
-_TODO_
+This document specifies the **implemented Phase 1 frontend** of MedAssist. It is an as-built requirements baseline, not a claim that the complete clinical platform or its future backend services exist. Authentication is the only live end-to-end workflow in the repository. Other domain endpoints are integration boundaries that may return `501 Not Implemented`; the frontend represents them through explicit unavailable states or through fictional, visibly labelled demo data.
 
-### 2.4 Assumptions and Dependencies
-_TODO_
+MedAssist is a university software-engineering prototype for health education and care communication. It does not diagnose, prescribe, interpret a body-map selection, replace a healthcare professional, or provide emergency services.
 
-## 3. Functional Requirements — by Role
+| Team member | Phase 1 responsibility |
+|---|---|
+| Mostafa Wael — Team Leader | Question-and-answer experience, citations, integration, and project leadership |
+| Ziyad Mohamed | Authentication, consent, security, audit, and account trust |
+| Adham Ahmed | Interactive body map and structured pain details |
+| Omar Yassen | Patient threads, conversation memory, and record handoff prototype |
+| Noureldin Ahmed | Dashboards, administration, community, evaluation, and quality coordination |
 
-### 3.1 Patient
-| ID | Requirement | Priority | Acceptance note |
+## 1.1 Requirement language
+
+- **Shall** identifies a mandatory Phase 1 frontend requirement.
+- **Should** identifies a desirable requirement whose absence does not block the prototype.
+- **Live** means that the frontend calls an implemented API workflow.
+- **Frontend** means that the behavior is implemented entirely in the browser and does not claim server persistence.
+- **Demo/session** means that the behavior is available only when `VITE_ENABLE_DEMO_DATA=true`, uses fictional data, and is not durable.
+- **Unavailable** means that the frontend deliberately displays a limitation instead of simulating a successful live operation.
+
+# 2. Introduction
+
+## 2.1 Purpose
+
+The purpose of this SRS is to provide a testable description of the MedAssist Phase 1 browser application. It gives students, reviewers, developers, and testers one source for:
+
+- the frontend product boundary;
+- functional user requirements (FURs);
+- non-functional user requirements (NFURs);
+- detailed system requirements (SRs);
+- runtime, build, data, and integration requirements;
+- the rationale behind important scope and design decisions; and
+- traceability from requirements to routes and source modules.
+
+## 2.2 Product scope
+
+MedAssist is a role-aware single-page web application for three user classes:
+
+1. **Patients** can use a structured body map, review a fictional evidence-aware answer example, prepare questions, manage local preferences, inspect consent and access-history states, and preview a community workflow.
+2. **Doctors** can review a triage queue, open read-only patient threads, and preview a connected patient-record workspace and provider community.
+3. **Administrators** can inspect service availability and preview user management, question oversight, analytics, settings, audit records, forum moderation, and RAG evaluation screens.
+
+The frontend is written in semantic HTML generated by vanilla JavaScript modules, styled with CSS, and developed/built with Vite. It can run against the companion API for authentication and service-state checks, or in an explicitly enabled demo mode for coursework presentation.
+
+## 2.3 Phase 1 boundary
+
+### In scope
+
+- Public landing, sign-in, patient/doctor registration, password-reset placeholder, and email-verification placeholder.
+- Session restoration, logout, client-side role routing, and role-specific responsive navigation.
+- Patient body-map onboarding, multi-region input, per-region pain details, review, and attachment to the chatbot.
+- Patient question composer, answer/citation presentation, question history, settings, consent states, access-history states, and community preview.
+- Doctor queue, patient-thread viewer, connected-record preview, session-only clinical-note draft, and community preview.
+- Administrator operations dashboard, service checks, demo user controls, question oversight, demo analytics/settings, security console, forum moderation, and evaluation-status screen.
+- Loading, empty, success, error, unauthorized, unavailable, and demo-state presentation.
+- Responsive, keyboard-operable, reduced-motion-aware user interface behavior.
+
+### Out of scope
+
+- Live RAG retrieval, answer generation, correction, evaluation execution, or knowledge-base updates.
+- Persistent question submission, answer feedback, pain-report delivery, patient memory, forum data, moderation, analytics, system settings, clinical notes, or EHR integration.
+- Password-reset email delivery, email verification, profile synchronization, and account deletion.
+- Clinical diagnosis, symptom interpretation, urgency inference, treatment recommendation, prescription, or emergency response.
+- Production security certification, regulatory compliance certification, production hosting, monitoring, backups, and disaster recovery.
+- Server-side authorization, consent enforcement, audit integrity, encryption at rest, and persistence. These remain backend responsibilities even where the frontend presents their intended states.
+
+## 2.4 Users and access boundaries
+
+| User class | Frontend goals | Phase 1 access boundary |
+|---|---|---|
+| Visitor | Understand the prototype, create a patient/doctor account, or sign in | Public routes only |
+| Patient | Prepare health questions and structured context; control local preferences and preview sharing | Patient routes; own browser-held data and returned API data |
+| Doctor | Review a queue and one patient thread at a time | Doctor routes; returned/demo patient data only |
+| Administrator | Review operational and moderation interfaces | Administrator routes; live service status plus explicitly fictional demo records |
+
+Client-side role gates improve navigation and prevent accidental cross-workspace display, but they are **not** a security boundary. Any live API must independently authenticate and authorize every request.
+
+## 2.5 Source baseline and official course constraints
+
+This SRS was reconciled against the current code in `frontend/`, the frontend-facing schemas in `shared/`, the route behavior in `backend/`, and the development/deployment configuration at the repository root. The runtime API contract is exposed by FastAPI at `/openapi.json`; the human-readable development view is `/docs`.
+
+The official course materials define Phase 1 as the SRS plus frontend implementation, permits teams of four or five, and requires the frontend to use HTML, CSS, and JavaScript only, without design tools or platforms. This project has five members. Vite is used only as the development/build tool; the interface itself is handwritten HTML, CSS, and JavaScript.
+
+| Official Phase 1 rubric item | Location in this SRS |
+|---|---|
+| Preface | Section 1 |
+| Introduction | Section 2 |
+| Similar systems | Section 4 |
+| Glossary | Section 4.1 |
+| Functional user requirements in natural language | Section 5 |
+| Functional system requirements in natural/structured language | Section 7 |
+| Non-functional requirements | Section 6 |
+| Prototypes of all forms/pages | Section 11 |
+| Scenarios | Section 11.1 |
+| Use cases | Section 11.2 |
+| Form-based and tabular specification | Section 11.3 |
+
+The course requirements-engineering lecture also requires consistent use of **shall** for mandatory requirements, one independently testable behavior per requirement ID, and an explanation of rationale. Sections 5–7 assign atomic IDs to separate lifecycle actions and provide a rationale and verification path for every requirement.
+
+Third-party anatomical SVG path data is attributed in `frontend/THIRD_PARTY_NOTICES.md`.
+
+# 3. Overall product description
+
+## 3.1 Product perspective
+
+The Phase 1 product is a browser client with four boundaries:
+
+1. **Presentation and navigation:** the SPA renders public, patient, doctor, and administrator views and manages history-based navigation.
+2. **Browser state:** local storage retains the access token, onboarding marker, and per-user preferences; session storage retains the demo identity and body-map context; many demo mutations remain in memory only.
+3. **Central API client:** one module attaches JSON headers and bearer credentials, parses response errors, and emits a session-expired event after authenticated `401` responses.
+4. **External service boundary:** authentication endpoints are implemented; RAG, body-map persistence, patient-memory, consent/audit, queue, and evaluation routes are currently service stubs or integration dependencies.
+
+![MedAssist system context](assets/medassist-context.png)
+
+## 3.2 Technology and architecture
+
+| Layer | Phase 1 choice | Purpose |
+|---|---|---|
+| Markup | Semantic HTML generated from JavaScript template functions | Accessible structure without a UI framework |
+| Styling | One responsive CSS design system | Shared color, typography, state, layout, and breakpoint behavior |
+| Client logic | Native ES modules and browser APIs | Routing, state, form handling, storage, and API orchestration |
+| Build tool | Vite 6 | Development server, environment variables, and optimized static build |
+| Anatomy dependency | `body-muscles` 1.x plus attributed local SVG paths | Interactive whole-body and detailed region maps |
+| Live API boundary | Configurable JSON/HTTP API | Authentication and capability/status checks |
+| Static deployment | Nginx SPA fallback | Serves built files and redirects unknown paths to `index.html` |
+
+Vite is a build tool, not a UI framework or clinical processing engine. All clinical processing and security-sensitive decisions remain outside the browser.
+
+## 3.3 Route inventory
+
+| Audience | Route | Phase 1 page |
+|---|---|---|
+| Public | `/` | Product landing and safety statement |
+| Public | `/login` | Sign in and optional demo-role entry |
+| Public | `/signup` | Patient/doctor registration |
+| Public | `/forgot-password` | Explicit unavailable reset state |
+| Public | `/verify-email` | Explicit unavailable verification state |
+| Patient | `/patient/body-map` | Onboarding and structured body-map editor |
+| Patient | `/patient/chat` | Question composer, answer example, sources, and submission history |
+| Patient | `/patient/consent` | Account, preferences, consent, and access-history tabs |
+| Patient | `/patient/forum` | Demo community workspace or unavailable state |
+| Doctor | `/doctor/dashboard` | Triage queue |
+| Doctor | `/doctor/chat` | Patient threads and patient-record preview |
+| Doctor | `/doctor/forum` | Demo community workspace or unavailable state |
+| Administrator | `/admin/dashboard` | Operations, users, questions, analytics, and settings |
+| Administrator | `/admin/security` | Audit/security console |
+| Administrator | `/admin/forum` | Demo forum moderation or unavailable state |
+| Administrator | `/admin/evaluation` | RAG comparison and service status |
+
+## 3.4 Capability status
+
+| Capability | Phase 1 state | Persistence/source |
+|---|---|---|
+| Signup, login, identity restoration | Live | `/api/auth/signup`, `/api/auth/login`, `/api/auth/me` |
+| Password recovery and email verification | Unavailable | Explanatory frontend placeholders |
+| Body-map editing and attachment | Frontend | Session storage plus navigation state |
+| Send body-map report to doctor | Demo preview / unavailable live | No report is sent |
+| Patient question submission | Demo/session / unavailable live | In-memory demo list; no RAG request is made by the page |
+| Answer, sources, grounding, feedback | Demo/session | Fictional answer and session-only feedback |
+| Patient preferences | Frontend | Per-user local storage |
+| Consent | Demo/session or live integration attempt | Fictional list or security endpoint |
+| Patient access history | Demo/session / unavailable live | Fictional list only for patient view |
+| Doctor queue and patient memory | Demo/session or live integration attempt | Fictional records or domain endpoints |
+| EHR record and clinical note | Demo/session / unavailable live | Fictional record and in-memory draft |
+| Community and moderation | Demo/session / unavailable live | In-memory only |
+| Admin users, analytics, and settings | Demo/session / unavailable live | Fictional or in-memory only |
+| Audit console | Demo/session or live integration attempt | Fictional list or audit endpoint |
+| RAG evaluation | Static comparison plus service-state check | No evaluation result is generated |
+
+## 3.5 Assumptions and dependencies
+
+- JavaScript and native ES modules are enabled in a current desktop or mobile browser.
+- Browser local storage and session storage may be unavailable; the interface must degrade honestly when a write fails.
+- Live mode requires the configured API origin to be reachable and to permit the frontend origin through CORS.
+- A patient account ID and a patient profile ID are different identifiers. The frontend must not invent a mapping between them.
+- Demo mode contains fictional records, must remain visibly labelled, and must never activate automatically after a live request fails.
+- Dates and relative times use the browser locale. The page language is English in Phase 1 even though a language preference can be stored.
+- Medical and administrative data shown in screenshots or demo mode is fictional and must not be used for real care.
+
+# 4. Similar systems and product rationale
+
+The comparison uses public product descriptions reviewed on 29 October 2026. It identifies a concrete gap relative to MedAssist rather than implying that the products have identical clinical purposes.
+
+| Reference system | Relevant capability | Gap or limitation relative to the Phase 1 scope | MedAssist response |
 |---|---|---|---|
-| FR-P-001 | _TODO_ | _TODO_ | _TODO_ |
+| [MedlinePlus](https://medlineplus.gov/about/) | Provides trusted, understandable consumer health information and links to authoritative sources. | It is primarily an information resource; it does not provide MedAssist's role-specific question preparation, multi-region body-map record, or clinician/administrator review workflow. | Retain understandable source presentation while adding structured question context and separate patient, doctor, and administrator workspaces. |
+| [NHS 111 online](https://111.nhs.uk/) | Collects symptom information and directs a user toward an appropriate source of help without claiming to provide a diagnosis. | Its purpose is urgent-care direction and service navigation, not transparent answer-source review, a reusable body-map attachment, or a coursework demonstration of role-based governance. | Keep emergency redirection prominent, but limit Phase 1 to non-triage question preparation, evidence visibility, and honest unavailable states. |
+| [Ada symptom assessment](https://ada.com/help/how-do-i-start-a-symptom-assessment/) | Uses guided symptom questions to produce a report of possible explanations. | Its assessment depends on probabilistic reasoning and a clinical knowledge base; those services do not exist in the Phase 1 repository and must not be simulated in the browser. | Capture structured body context without inferring causes, and label every fictional, unavailable, or integration-dependent result explicitly. |
 
-### 3.2 Doctor
-| ID | Requirement | Priority | Acceptance note |
+The resulting product gap is a transparent preparation-and-review frontend: it combines structured context, evidence presentation, sharing choices, and role-based review without pretending that symptom assessment, diagnosis, durable clinical delivery, or evaluation execution is implemented.
+
+## 4.1 Glossary
+
+| Term | Meaning in this document |
+|---|---|
+| API | HTTP application programming interface used by the browser client |
+| Demo mode | Opt-in mode enabled only when `VITE_ENABLE_DEMO_DATA` equals the exact string `true` |
+| EHR | Electronic health record; represented only by fictional demo content in Phase 1 |
+| FUR | Functional user requirement stated in user-visible natural language |
+| Grounding score | A displayed measure of how well a sample answer is supported by sources; not diagnostic certainty |
+| NFUR | Non-functional requirement or quality constraint |
+| RAG | Retrieval-augmented generation; execution is outside the Phase 1 frontend |
+| SPA | Single-page application using browser history navigation |
+| SR | Detailed functional system requirement derived from one or more user requirements |
+| Unavailable state | A truthful frontend state indicating that the requested live workflow is not implemented or reachable |
+
+# 5. Functional user requirements — natural language (FUR)
+
+## 5.1 Public access, authentication, and common behavior
+
+| ID | Functional user requirement | Phase 1 realization | Rationale |
 |---|---|---|---|
-| FR-D-001 | _TODO_ | _TODO_ | _TODO_ |
+| FUR-01 | A visitor shall be able to view MedAssist's purpose, supported roles, and educational-use warning before creating an account or signing in. | Frontend | Sets expectations before any health-related interaction. |
+| FUR-02 | A visitor shall be able to navigate to sign-in, signup, password-recovery, and email-verification pages without a full page reload. | Frontend | Provides a coherent SPA experience and complete public route coverage. |
+| FUR-03 | A visitor shall be able to request a patient or doctor account using an email address, a password of at least eight characters, and matching password confirmation. | Live; demo sessions are also available when enabled | Matches the implemented account contract while preventing basic confirmation errors. |
+| FUR-04 | Public signup shall not offer an administrator role. | Live/frontend | Administrator provisioning requires a controlled process and must not be exposed publicly. |
+| FUR-05A | A registered user shall be able to sign in with valid credentials. | Live | Provides authenticated access to the correct workspace. |
+| FUR-05B | The application shall restore an existing valid session when the user returns or reloads the page. | Live | Preserves continuity without requiring unnecessary re-entry. |
+| FUR-05C | A signed-in user shall be able to sign out. | Live | Gives the user explicit control over the active session. |
+| FUR-05D | A failed authentication or session-restoration attempt shall display a visible failure message. | Live | Prevents expired, invalid, or unreachable sessions from failing silently. |
+| FUR-06 | A signed-in user shall be routed only to the workspace associated with the account role; attempts to open another role's route shall return the user to the correct home page with an explanation. | Frontend | Reduces accidental disclosure and navigation confusion; the server remains the real security boundary. |
+| FUR-07 | Password recovery and email verification shall identify themselves as unavailable and shall not imply that an email was sent. | Unavailable | Honest limitation reporting is safer than false success. |
+| FUR-08 | The application shall display role-specific desktop and mobile navigation, the current page, account identity, logout, and a persistent demo indicator when demo mode is enabled. | Frontend | Keeps the user's context and the data provenance visible. |
+| FUR-09 | Data-driven views shall distinguish loading, empty, success, error, unauthorized/session-expired, unavailable, and demo states. | Frontend/integration | Users must understand whether data is absent, delayed, failed, fictional, or unsupported. |
 
-### 3.3 Administrator
-| ID | Requirement | Priority | Acceptance note |
+## 5.2 Patient requirements
+
+| ID | Functional user requirement | Phase 1 realization | Rationale |
 |---|---|---|---|
-| FR-A-001 | _TODO_ | _TODO_ | _TODO_ |
+| FUR-10 | A patient opening the workspace for the first time shall be taken to body-map onboarding and may skip to the chatbot; later access shall remain available from the chatbot. | Frontend | Introduces the distinctive structured-context feature without permanently blocking the user. |
+| FUR-11 | A patient shall be able to explore front and back whole-body views and drill into head/face, torso, arms, legs, hands, and feet using pointer or keyboard controls. | Frontend | Supports detailed input across desktop and mobile input methods. |
+| FUR-12 | A patient shall be able to select multiple detailed regions, including side-specific joints, palms/backs of hands, individual fingers, tops/soles of feet, individual toes, ankles, heels, face areas, and torso/back areas. | Frontend | Pain can affect multiple independent areas and should not be collapsed into one value. |
+| FUR-13A | Each selected region shall retain a detail record independent of every other selected region. | Frontend | Prevents one region's values from overwriting another region. |
+| FUR-13B | Each selected-region record shall require a pain type before completion. | Frontend | Ensures the context describes the kind of discomfort entered by the user. |
+| FUR-13C | Each selected-region record shall contain an integer severity from 1 through 10. | Frontend | Provides a bounded, testable severity value. |
+| FUR-13D | Each selected-region record shall require a non-blank duration before completion. | Frontend | Prevents an incomplete time description from being attached. |
+| FUR-14 | Severity shall be shown numerically and through a yellow-to-red-to-dark-red visual scale, while pain types may use distinct patterns. | Frontend | Provides quick recognition while retaining a non-color text value for accessibility. |
+| FUR-15 | A patient shall be able to edit, remove, clear, and review selected regions before choosing a completion action. | Frontend | Supports correction and informed confirmation. |
+| FUR-16A | A patient shall be able to attach a completed body-map context to the chatbot. | Frontend | Supports structured question preparation. |
+| FUR-16B | An attached body-map context shall remain visible until the patient removes or replaces it. | Frontend | Keeps the active context predictable during question preparation. |
+| FUR-16C | A send-to-doctor choice shall identify its result as either a demo preview or an unavailable live action. | Demo/unavailable live | Avoids a false claim that a clinical report was delivered. |
+| FUR-16D | The browser shall not interpret body-map selections as a diagnosis, urgency, or treatment recommendation. | Frontend | Keeps clinical inference outside the Phase 1 frontend boundary. |
+| FUR-17 | The chatbot page shall display an emergency warning and the product's educational-use boundary. | Frontend | Directs urgent situations away from a non-emergency educational prototype. |
+| FUR-18 | A patient shall be able to compose up to 1,200 characters, choose Symptoms, Treatments, Drug interactions, or Preventive care, and include or remove body-map context. | Demo/session; unavailable live | Demonstrates the intended question structure while respecting the missing patient-ID integration. |
+| FUR-19 | In demo mode, submitting a question shall add it to the visible conversation and submission history as pending, and shall explicitly state that an answer was not generated. | Demo/session | Demonstrates state transitions without inventing RAG output. |
+| FUR-20A | A sample answer shall show plain-text content and its creation time. | Demo/session | Makes the displayed response and its age clear. |
+| FUR-20B | A sample answer shall show a source-grounding label and percentage. | Demo/session | Exposes the displayed evidence-support measure. |
+| FUR-20C | A sample answer shall show its supporting references. | Demo/session | Lets the user inspect the stated evidence sources. |
+| FUR-20D | A sample answer shall state that source grounding is not medical certainty. | Demo/session | Prevents an evidence-support value from being read as diagnosis. |
+| FUR-21 | A patient shall be able to mark a sample answer helpful, not helpful, or an accuracy concern and retry it, with session-only or unavailable behavior clearly stated. | Demo/session or unavailable | Demonstrates feedback controls without implying persistence or regeneration. |
+| FUR-22 | In demo mode, the patient shall be able to use general suggested questions and search/filter submission history by text, status, and category. Live mode shall explain when history is unavailable. | Demo/session or unavailable | Demonstrates discovery and tracking while preserving provenance. |
+| FUR-23 | A patient shall be able to store a display name, time zone, reminder choices, update choice, interface language preference, and compact-layout preference on the current device. | Frontend/local | Provides useful personalization without claiming server synchronization. |
+| FUR-24 | A patient shall be able to review separate consent categories and request a sharing change; the interface shall show loading, pending, saved, failed, empty, or unavailable states and preserve the old value after failure. | Demo/session or live integration attempt | Consent must be granular and a failed save must never look successful. |
+| FUR-25 | A patient shall be able to review fictional access history in demo mode; live mode shall state that patient access history is unavailable. | Demo/session or unavailable | Avoids presenting fabricated audit records as live evidence. |
+| FUR-26 | Account deletion shall open a deliberate confirmation-style dialog but shall remain disabled and explicitly unavailable in Phase 1. | Unavailable | Shows the intended account control without pretending that destructive data removal occurred. |
+| FUR-27 | In demo mode, a patient shall be able to search/filter discussions, read a topic, create a topic, add a reply, and report a topic; all mutations shall be described as session-only. | Demo/session or unavailable live | Demonstrates a moderated community without claiming persistence. |
 
-## 4. Non-Functional Requirements
+## 5.3 Doctor requirements
 
-| ID | Quality attribute | Measurable requirement | Verification method |
+| ID | Functional user requirement | Phase 1 realization | Rationale |
 |---|---|---|---|
-| NFR-001 | Security | _TODO_ | _TODO_ |
-| NFR-002 | Performance | _TODO_ | _TODO_ |
-| NFR-003 | Reliability | _TODO_ | _TODO_ |
-| NFR-004 | Usability | _TODO_ | _TODO_ |
-| NFR-005 | Privacy | _TODO_ | _TODO_ |
+| FUR-28 | A doctor shall be able to view queue totals and a responsive list of returned/demo questions, then search, filter by status, sort, and open a patient's thread. | Demo/session or live integration attempt | Supports the core review workflow on large and small screens. |
+| FUR-29 | Urgency controls shall appear only for demo records that provide fictional urgency, and every urgency value shall include a demo label. The frontend shall not infer urgency from question text. | Demo only | Prevents prototype heuristics from being mistaken for triage. |
+| FUR-30 | A doctor shall be able to search patient threads, select exactly one patient context, and review messages in chronological order with participant, time, and reference indicators. | Demo/session or live integration attempt | Prevents context mixing and supports review of returned information. |
+| FUR-31 | Doctor threads shall be read-only and shall state that replies are unavailable. | Frontend | Avoids false expectations about communication persistence. |
+| FUR-32 | A doctor shall be able to preview a fictional connected record and save a per-patient consultation-note draft for the current session; live mode shall show the record as unavailable. | Demo/session or unavailable live | Demonstrates the intended workflow without writing to a real record. |
+| FUR-33 | In demo mode, a doctor shall have the same general community search, reading, topic, reply, and reporting controls, with no patient-private advice implied. | Demo/session or unavailable live | Supports peer discussion while preserving the non-clinical community boundary. |
 
-## 5. Sommerville: User Requirements vs System Requirements
+## 5.4 Administrator requirements
 
-### 5.1 User Requirements
-_High-level natural-language services/constraints understandable to users/customers._
+| ID | Functional user requirement | Phase 1 realization | Rationale |
+|---|---|---|---|
+| FUR-34 | The administrator dashboard shall independently check queue, audit, and evaluation services and show each as checking, reachable, demo, unavailable, or failed without inventing counts. | Live integration/demo | Gives an honest operational view even when only some services respond. |
+| FUR-35 | In demo mode, an administrator shall be able to search/filter fictional users and suspend or restore them for the current session; live mode shall identify user management as unavailable. | Demo/session or unavailable live | Demonstrates controls without claiming an account mutation. |
+| FUR-36 | An administrator shall be able to review returned/demo question submissions and their status and time, with responsive table/card presentation. | Live integration/demo | Supports oversight using only obtainable queue data. |
+| FUR-37 | Analytics shall be shown only as labelled fictional demo metrics; live mode shall show analytics as unavailable. | Demo only | Prevents fabricated measures from appearing operational. |
+| FUR-38 | Registration, community, and summary-frequency settings shall be editable only for the current demo session; live controls shall be disabled and labelled unavailable. | Demo/session or unavailable live | Demonstrates configuration without false persistence. |
+| FUR-39 | The security console shall display returned/demo actor, action, target, time, and compact hash-chain metadata and allow search and action filtering. It shall state that verification is unavailable. | Live integration/demo | Makes available metadata reviewable without claiming cryptographic verification. |
+| FUR-40 | In demo mode, an administrator shall be able to hide or restore a discussion for the current session; live forum moderation shall be unavailable. | Demo/session or unavailable live | Demonstrates moderation with honest durability limits. |
+| FUR-41A | The evaluation page shall explain the difference between plain and agentic RAG. | Static frontend | Establishes the two planned evaluation approaches. |
+| FUR-41B | The evaluation page shall define accuracy, faithfulness, retrieval quality, and latency. | Static frontend | Makes each planned measure understandable before execution exists. |
+| FUR-41C | The evaluation page shall display the evaluation service's availability state. | Live status check | Separates service reachability from evaluation results. |
+| FUR-41D | Each evaluation result shall display **Not run** until a real result is supplied. | Static frontend plus integration boundary | Prevents manufactured scientific results. |
 
-- UR-001 — _TODO_
+# 6. Non-functional requirements (NFUR)
 
-### 5.2 System Requirements
-_Detailed, precise functions, interfaces, constraints, and measurable behavior derived from user requirements._
+| ID | Quality attribute and measurable requirement | Verification | Rationale |
+|---|---|---|---|
+| NFUR-01 | **Usability consistency:** every route in Section 3.3 shall render exactly one visible page heading and one current-navigation indicator; the same action shall use the same label, and applicable data views shall use the standard Loading, Empty, Error, Unavailable, and Demo state vocabulary. | Complete the route/state checklist with zero heading, navigation, action-label, or state-vocabulary mismatches. | A finite checklist makes interface consistency observable rather than subjective. |
+| NFUR-02 | **Accessibility:** all required actions shall be operable with a keyboard; visible focus shall be present; forms shall have programmatic labels; status/error regions shall use appropriate live semantics; dialogs shall trap focus and close with Escape. | Keyboard-only review plus automated accessibility scan of representative pages. | Health-related interfaces must not depend on pointer or color alone. |
+| NFUR-03 | **Responsive layout:** the interface shall remain usable from a 320 px viewport through desktop widths without page-level horizontal scrolling; data tables shall become cards where implemented. | Manual checks at 320, 360, 620, 800, 1050, and 1280 px. | The prototype targets mobile, tablet, and desktop presentations. |
+| NFUR-04 | **Interaction feedback:** a local-only control shall update its visible state within 100 ms of input; an operation awaiting storage or a service response shall show a disabled, loading, or checking state within 100 ms. | Measure representative preference, submit, service-check, report-preview, and retry actions with browser performance tooling. | Bounded feedback prevents duplicate actions and uncertainty. |
+| NFUR-05 | **Compatibility:** the frontend shall complete the Phase 1 smoke-test checklist in the latest stable release and immediately preceding major release of Chrome, Edge, Firefox, and Safari available on the baseline date. | Record browser/version results for landing, authentication, body map, one role dashboard, keyboard navigation, and direct nested-route loading. | A dated two-version matrix makes the supported browser set reproducible. |
+| NFUR-06 | **Safety:** every patient question view shall show emergency redirection; answer grounding shall not be described as diagnosis or certainty; body-map values shall not be interpreted in the browser. | Content review and code inspection. | Prevents a coursework prototype from appearing to deliver clinical judgment. |
+| NFUR-07 | **Transparency:** demo data shall require explicit build-time enablement, remain visibly labelled, and never replace a failed live request automatically. | Test builds with the flag absent and set to `true`; simulate API failure. | Data provenance is essential for reviewer and user trust. |
+| NFUR-08 | **Security at the frontend boundary:** dynamic API/user text shall be escaped before HTML insertion; citation links shall accept only HTTP(S); protected UI routes shall require a restored identity; live APIs shall still enforce authorization independently. | Security-focused code review and hostile-string tests. | Reduces client-side injection risk without overstating browser-side security. |
+| NFUR-09 | **Privacy:** the interface shall discourage private information in community posts, identify local/session-only storage, and use fictional demo identities. | Content and storage-key review. | Minimizes accidental use of real patient information in a prototype. |
+| NFUR-10 | **Reliability:** a failed write shall not display success; a failed consent change shall retain its previous value; storage/API failures shall have a visible fallback; duplicate demo fallback shall not occur. | Fault-injection tests for storage, network, `401`, `501`, and server errors. | Visible state must match what actually happened. |
+| NFUR-11 | **Data integrity:** the client shall keep `User.id` distinct from `Patient.id`, shall not infer missing urgency, and shall validate restored body-map context before rendering it. | Code review and malformed-state tests. | Avoids cross-identity and clinical-severity errors. |
+| NFUR-12 | **Maintainability:** domain pages shall remain separated by responsibility, shared interaction behavior shall have one reusable implementation, and all service calls shall pass through one API boundary; static validation and the production build shall complete with zero errors. | Review module ownership and duplicate shared behavior, then record zero-error validation and build results. | Supports parallel coursework ownership while keeping common behavior consistent. |
+| NFUR-13 | **Motion and focus:** non-progress animation shall complete within 300 ms and shall not block input; reduced-motion mode shall reduce transitions to at most 1 ms; transient notices shall pause while hovered or focused and remain dismissible. | Measure representative transitions and run the notice lifecycle with normal and reduced-motion preferences. | Explicit durations avoid unnecessary motion and lost messages. |
+| NFUR-14 | **Localization boundary:** the document language and Phase 1 interface shall remain English; choosing Arabic may be stored as a preference but shall not claim that translation or right-to-left layout is active. | Change the preference and inspect the rendered UI. | Prevents a stored option from being mistaken for implemented localization. |
+| NFUR-15 | **Deployability:** the production build shall consist of static assets and support history-route fallback to `index.html`; development and production API origins shall be configurable. | Build, serve, and open a nested route directly. | Allows one frontend artifact to run in local or hosted environments. |
 
-- SR-001 — _TODO; trace to UR-001._
+# 7. Functional system requirements — natural and structured language (SR)
 
-## 6. Use Case Diagram
+## 7.1 Application shell, routing, and interaction
 
-> **PLACEHOLDER:** Insert/export the approved use-case diagram here.
+| ID | Derived from | System requirement and acceptance criterion | Rationale |
+|---|---|---|---|
+| SR-01 | FUR-02 | Internal navigation shall change the displayed route without a full document reload, and browser Back/Forward actions shall restore the corresponding route. | Preserves application state and predictable navigation without prescribing a DOM mount point or API. |
+| SR-01A | FUR-01 | The public landing page shall identify the product purpose, Patient/Doctor/Administrator roles, educational-use boundary, and emergency-services limitation before presenting account actions. | Makes scope and safety visible before account creation or sign-in. |
+| SR-02 | FUR-02, FUR-06 | The route registry shall expose exactly the public and role routes listed in Section 3.3. An unknown route shall redirect to the landing page or the signed-in role home. | Prevents dead-end pages in the prototype. |
+| SR-03 | FUR-06 | A protected route without an identity shall redirect to `/login` while retaining the requested destination. A role mismatch shall redirect to the account's role home with a visible notice. | Provides a clear recovery path while preserving the requested destination when valid. |
+| SR-04 | FUR-08, NFUR-02 | After each render, the system shall scroll to the top, set a page-specific document title, and move focus to the page's `h1` without showing a heading outline. | Makes route changes perceivable to keyboard and assistive-technology users. |
+| SR-05 | FUR-08 | The authenticated shell shall render desktop navigation at widths above 800 px and a mobile header/bottom navigation at 800 px and below. | Provides equivalent role navigation across form factors. |
+| SR-06 | FUR-09, NFUR-13 | Transient notices shall default to 4.5 seconds, allow manual dismissal, pause on pointer hover or keyboard focus, resume afterward, and animate out for no more than 300 ms. | Prevents status messages from disappearing while being read. |
+| SR-07 | NFUR-02 | While an `aria-modal` dialog is open, Tab/Shift+Tab shall cycle within it and Escape shall invoke its close action when one exists. | Prevents keyboard focus from escaping modal context. |
+| SR-08 | NFUR-02 | Tab lists shall support Left/Right/Up/Down, Home, and End keys; the selected tab shall have `aria-selected=true` and the only zero tab stop. | Implements standard keyboard tab behavior. |
+| SR-09 | FUR-09, NFUR-07 | Demo mode shall activate only through an explicit deployment configuration and shall display a persistent demo indicator in public and authenticated application chrome. | States the required outcome without binding it to one source-code expression. |
+| SR-10 | FUR-09, NFUR-07 | The client shall choose live or demo data before a request. It shall not catch a failed live request and substitute fictional records. | Preserves error truthfulness and provenance. |
 
-```mermaid
-flowchart LR
-  Patient((Patient))
-  Doctor((Doctor))
-  Admin((Admin))
-  System[MedAssist use cases — TODO]
-  Patient --> System
-  Doctor --> System
-  Admin --> System
-```
+## 7.2 Authentication and API behavior
 
-## 7. Constraints
+| ID | Derived from | System requirement and acceptance criterion | Rationale |
+|---|---|---|---|
+| SR-11 | FUR-03, FUR-05A–D | The service origin shall be configurable without changing application source, and every live request shall use the configured origin. | Supports local and deployed service locations without prescribing an environment-variable name. |
+| SR-12 | FUR-03, FUR-05A | Signup shall send `{email, password, role}` to `POST /api/auth/signup`; login shall send `{email, password}` to `POST /api/auth/login`; both successful responses shall supply an access token and user. | Matches the shared authentication contract. |
+| SR-13 | FUR-03 | The signup form shall use native email/required validation, enforce a minimum of eight password characters, and reject a non-matching confirmation before making a request. | Catches deterministic input errors early. |
+| SR-13A | FUR-04 | Public signup shall offer only Patient and Doctor as account-role choices and shall reject any other submitted role. | Prevents public administrator provisioning. |
+| SR-13B | FUR-07 | Password-recovery and email-verification pages shall display **Unavailable in Phase 1**, provide a route back to sign-in, and shall not display an email-sent success state. | Prevents false confirmation of an unsupported workflow. |
+| SR-14 | FUR-05B | When a stored access credential exists, startup shall request the current identity, restore a valid identity, and discard an invalid or expired credential. | Enables session continuity without exposing a storage-key implementation detail. |
+| SR-15 | FUR-05C | Logout shall remove the active credential and role identity, clear session-scoped health context, navigate to sign-in, and display a signed-out confirmation. | Removes active session state from the interface. |
+| SR-16 | FUR-05D, FUR-09 | A failed login or restoration request shall display its classified error; an authenticated `401` outside login shall clear the current identity and return the user to sign-in. | Centralizes visible authentication and expired-session recovery. |
+| SR-17 | FUR-09 | HTTP `401`, `403`, `409`, `400/422`, `501`, and `5xx` responses shall map respectively to authentication, authorization, conflict, validation, unavailable, and server error kinds; network failure shall use a separate network kind. | Lets pages present meaningful failure states. |
+| SR-18 | NFUR-08 | API requests shall send and expect JSON. Dynamic text shall pass through HTML escaping, and citation URLs shall be rendered only when their parsed scheme is HTTP or HTTPS. | Reduces injection and unsafe-link risk. |
 
-- University coursework timeline: Phase 1 Week 6; Phase 2 Week 15.
-- Selected stack: FastAPI, React/Vite, PostgreSQL, SQLAlchemy/Alembic.
-- _TODO: deployment, data, medical-safety, privacy, budget, hosting constraints._
+## 7.3 Patient system behavior
 
-## 8. Traceability Notes
+| ID | Derived from | System requirement and acceptance criterion | Rationale |
+|---|---|---|---|
+| SR-19 | FUR-10 | The system shall retain the onboarding-seen state per user when browser persistence is available, fall back to temporary state when it is not, and route an unseen patient to body-map onboarding. | Keeps onboarding user-specific while describing behavior rather than a storage implementation. |
+| SR-20 | FUR-11, FUR-12 | Whole-body regions shall be keyboard focusable and activate on Enter or Space; each drill-down shall also expose labelled shortcut controls for the same regions. | Provides alternate, discoverable selection controls. |
+| SR-21 | FUR-12, FUR-13A, FUR-13C | The system shall maintain one record per stable region ID, initialize severity to 5, and constrain every severity value to an integer from 1 through 10. | Ensures independent and bounded region state. |
+| SR-21A | FUR-14 | Every severity control shall display its numeric value and a yellow-to-red-to-dark-red visual scale; pain-type patterns shall retain text labels. | Makes the visual encoding testable and non-color-dependent. |
+| SR-22 | FUR-13B, FUR-13D, FUR-16A | Completion shall fail when any selected region lacks a pain type or non-blank duration, focus the first invalid field, and otherwise show a review of all selected areas before attachment. | Prevents incomplete context from being attached. |
+| SR-22A | FUR-15 | Before completion, each selected region shall expose Edit and Remove actions, the page shall expose Clear all, and Review shall show every current region and value. | Provides explicit correction and confirmation controls. |
+| SR-23 | FUR-16A, NFUR-11 | Attached context shall contain a creation time and an area record with region ID, label, pain type, severity, and duration; restoration shall discard malformed areas and invalid severity values. | Defines and protects the browser handoff contract without prescribing property names. |
+| SR-24 | FUR-16A, FUR-16B | Attachment shall transfer the validated context to patient chat, retain it for the active tab session when possible, and remove it on logout, explicit removal, or replacement. | Makes context lifetime predictable without prescribing storage keys or routing mechanics. |
+| SR-25 | FUR-16C | The send-report choice shall not invoke live delivery in Phase 1; demo mode shall create a labelled preview, and live mode shall state that the report was not sent because no patient profile is linked. | Avoids a false delivery claim and unsafe identifier invention. |
+| SR-25A | FUR-16D, NFUR-06 | Body-map output shall be labelled **patient-provided context** and shall not display a diagnosis, urgency class, treatment, or recommendation derived from selected regions. | Keeps clinical interpretation outside the browser. |
+| SR-26 | FUR-18 | The question form shall reject blank input, enforce a 1,200-character maximum, require one listed category, and allow the patient to include or remove the active body-map context. | Provides a deterministic, bounded question structure. |
+| SR-26A | FUR-17, NFUR-06 | The patient question page shall display an emergency-services warning and the educational/non-diagnostic boundary before the question form. | Keeps urgent-care redirection visible at the point of use. |
+| SR-27 | FUR-19 | Demo submission shall add one pending question to the visible conversation and history and display **No answer was generated**; live submission shall remain unavailable. | Aligns behavior with the unresolved user-to-patient-ID integration. |
+| SR-28 | FUR-20B, NFUR-06 | Answer rendering shall clamp grounding input to 0–1, label scores below .55 **Limited**, .55–.79 **Moderate**, and .80 or above **Strong**, and describe the value as source grounding rather than certainty. | Gives stable presentation without converting evidence support into diagnosis. |
+| SR-28A | FUR-20A, FUR-20C, FUR-20D | A sample answer shall render escaped plain text, creation time, HTTP(S)-only source links, and the statement **Source grounding is not medical certainty**. | Makes content, provenance, and the safety boundary independently verifiable. |
+| SR-28B | FUR-21 | Helpful, Not helpful, Accuracy concern, and Retry controls shall show session-only confirmation in demo mode and an unavailable state when the operation cannot be performed live. | Demonstrates feedback without claiming persistence or regeneration. |
+| SR-28C | FUR-22 | Demo mode shall provide general suggested questions and history filters for text, status, and category; live mode shall show an unavailable history state when no supported service exists. | Defines the discovery and tracking behavior without hiding the integration boundary. |
+| SR-29 | FUR-23, NFUR-14 | Preferences shall remain associated with the current user on the device when persistence is available; compact layout shall update immediately, and language selection shall not change the English Phase 1 interface. | Separates implemented personalization from future localization without prescribing keys or CSS classes. |
+| SR-30 | FUR-24 | Consent loading shall use `GET /api/security/consents`; a live change shall use `PUT /api/security/consents` with patient ID, data category, and new value. The displayed object shall change only after a successful response. | Prevents optimistic false consent state. |
+| SR-31 | FUR-25–26 | Patient access history shall use fictional audit entries only in demo mode; live patient history and account deletion shall remain unavailable regardless of other API capabilities. | Matches the page's actual Phase 1 boundary. |
 
-_TODO: map UR → SR/FR → API/use case → validation tests._
+## 7.4 Doctor, administrator, community, and evaluation behavior
+
+| ID | Derived from | System requirement and acceptance criterion | Rationale |
+|---|---|---|---|
+| SR-32 | FUR-28–30 | Queue data shall come from fictional data in demo mode or `GET /api/dashboard/queue` in live mode. Search shall include patient name, patient ID, and question text; supported sorts shall include newest, oldest, and status. | Defines deterministic queue behavior. |
+| SR-33 | FUR-29 | Demo urgency sorting shall order urgent, priority, then routine and then newest. Live mode shall omit urgency filters and urgency sorting. | Keeps fictional triage clearly separated from live information. |
+| SR-34 | FUR-30–31 | Patient-thread summaries shall be derived from the most recent queue item per patient. The optional `?patient=` parameter shall select a matching thread; message detail shall come from `GET /api/patient-memory/<patient-id>` in live mode. | Links queue review to a stable single-patient context. |
+| SR-35 | FUR-30–32 | Messages shall be sorted by timestamp and rendered as escaped plain text. Patient-record content and consultation-note storage shall exist only in demo memory and shall not call an EHR service. | Prevents cross-thread confusion and false clinical persistence. |
+| SR-36 | FUR-27, FUR-33, FUR-40 | The community shall be entirely unavailable without demo mode. With demo mode enabled, new topics, replies, reports, hide, and restore actions shall modify only current in-memory state and show session wording. | Establishes a clear no-persistence boundary. |
+| SR-37 | FUR-34 | The administrator overview shall launch queue, audit, and evaluation requests concurrently and render each settled result independently. | One unavailable service must not hide the state of the others. |
+| SR-38 | FUR-35, FUR-37, FUR-38 | User management, analytics, and system settings shall use fictional/session data only in demo mode; corresponding live controls shall be empty, unavailable, or disabled. | Prevents unsupported administrative changes. |
+| SR-38A | FUR-36 | The administrator Questions view shall present every returned/demo submission with status and time and shall provide a table above 620 px and equivalent cards at 620 px or below. | Makes oversight fields and responsive equivalence testable. |
+| SR-39 | FUR-39 | The security page shall load `GET /api/security/audit-log`, filter by exact action, search actor/target/action/hash text, and display compact identifiers with full values available in titles. | Supports review without overwhelming the layout. |
+| SR-40 | FUR-39 | The security page shall display `Verification unavailable` and shall not compute or claim hash-chain verification in the browser. | A displayed hash is not proof of integrity. |
+| SR-41 | FUR-41C, FUR-41D | The evaluation page shall classify the evaluation service as checking, reachable, unavailable, or failed, and every metric result shall remain **Not run** until a real result is supplied by a defined interface. | Separates service availability from outcomes and prevents invented results. |
+| SR-41A | FUR-41A, FUR-41B | The evaluation page shall provide separate Plain RAG and Agentic RAG explanations and define accuracy, faithfulness, retrieval quality, and latency in visible text. | Makes the planned comparison understandable without prescribing an implementation. |
+
+## 7.5 Rendering, responsive, and build behavior
+
+| ID | Derived from | System requirement and acceptance criterion | Rationale |
+|---|---|---|---|
+| SR-42 | NFUR-02–03 | The interface shall declare English, remain operable at widths from 320 px upward without page-level horizontal scrolling, provide visible focus and a keyboard skip link, and adapt navigation/content at 1050, 800, 620, and 380 px checks. | Defines a measurable responsive/accessibility baseline without prescribing stylesheet structure. |
+| SR-43 | NFUR-03 | At 620 px and below, queue/submission tables shall be hidden where a card equivalent is provided; mobile cards shall expose the same essential fields and actions. | Avoids unusable wide tables without losing functionality. |
+| SR-44 | NFUR-13 | When the user requests reduced motion, every non-progress animation and transition shall use a duration of at most 1 ms and smooth scrolling shall be disabled. | Provides a measurable reduced-motion bound. |
+| SR-45 | NFUR-12 | Static source validation and the production bundle process shall each exit successfully with zero reported syntax or bundling errors. | Defines the quality-gate outcome without naming package scripts. |
+| SR-46 | NFUR-15 | The deployable artifact shall consist of static browser assets; a direct request for any registered application route shall return the application entry document, and service origins shall be configurable without rebuilding source code. | Defines deployment outcomes while leaving the server implementation to design. |
+
+# 8. Platform and environment requirements
+
+## 8.1 End-user environment
+
+| Requirement | Phase 1 minimum |
+|---|---|
+| Device | Desktop, tablet, or smartphone capable of running a browser/version combination in the NFUR-05 compatibility matrix |
+| Viewport | 320 CSS pixels wide or greater |
+| Browser | Chrome, Edge, Firefox, or Safari versions defined by NFUR-05, with JavaScript enabled |
+| Storage | Local/session storage recommended; blocked storage must degrade to temporary state where implemented |
+| Network | Required for live authentication and live capability checks; not required for already loaded demo interactions |
+| Installation | None; the application runs as a web page |
+
+## 8.2 Implementation baseline (informative)
+
+This subsection records the as-built toolchain for reproducibility. Its product names, commands, and versions are design evidence, not normative user or system requirements.
+
+| Requirement | Value |
+|---|---|
+| Node.js | Node 22, matching development/production container definitions |
+| Package manager | npm with the committed lockfile |
+| Build tool | Vite 6.4.x |
+| Runtime dependency | `body-muscles` 1.0.x |
+| Development command | `cd frontend && npm install && npm run dev` |
+| Validation command | `cd frontend && npm run build` |
+| Default frontend URL | `http://localhost:5173` |
+| Default API URL | `http://localhost:8000`, overridable with `VITE_API_BASE_URL` |
+| Demo build flag | `VITE_ENABLE_DEMO_DATA=true` |
+
+Local HTTP endpoints are for development only. Any future real-data production deployment would require HTTPS and a separately reviewed security, privacy, operations, and compliance baseline; that deployment is outside Phase 1.
+
+## 8.3 Implemented storage design (informative)
+
+The following keys document the current implementation for maintenance and testing. Normative persistence and lifetime behavior is stated without key names in Sections 6 and 7.
+
+| Storage | Key | Contents and lifetime |
+|---|---|---|
+| Local storage | `medassist_token` | Live or demo access token until logout, expiry handling, or manual browser clearing |
+| Local storage | `medassist:body-map-seen:<user-id>` | Per-user onboarding marker |
+| Local storage | `medassist:preferences:<user-id>` | Device-local display name, time zone, notification, language, and density choices |
+| Session storage | `medassist_demo_user` | Fictional demo identity for the current tab/session |
+| Session storage | `medassist_body_map_context` | Validated body-map context for the current tab/session |
+| In memory | Page-specific collections | Demo questions, feedback, forum mutations, admin changes, note drafts, and transient UI state; lost on reload/navigation as applicable |
+
+## 8.4 External API requirements
+
+| Method and path | Frontend use | Phase 1 service expectation |
+|---|---|---|
+| `POST /api/auth/signup` | Create patient/doctor account | Implemented |
+| `POST /api/auth/login` | Authenticate | Implemented |
+| `GET /api/auth/me` | Restore identity | Implemented |
+| `POST /api/rag/questions` | Reserved API client method; not invoked by the Phase 1 patient page | Stub/not implemented |
+| `POST /api/body-map/pain-reports` | Reserved API client method; not invoked by the Phase 1 body-map page | Stub/not implemented |
+| `GET /api/patient-memory/{patient_id}` | Doctor thread detail | Stub/integration dependency |
+| `GET`, `PUT /api/security/consents` | Patient sharing preferences | Stub/integration dependency |
+| `GET /api/security/audit-log` | Administrator audit console | Stub/integration dependency |
+| `GET /api/dashboard/queue` | Doctor/admin queue | Stub/integration dependency |
+| `GET /api/eval/status` | Administrator evaluation availability | Stub/integration dependency |
+
+# 9. Design and scope rationale
+
+| Decision | Rationale and consequence |
+|---|---|
+| Vanilla JavaScript modules | Meets the Phase 1 technology constraint, keeps the bundle small, and makes behavior inspectable. It also places responsibility for focus, state, and event handling directly in project code. |
+| Centralized API client | Keeps bearer headers, JSON behavior, error classification, and session expiry consistent across domains. |
+| Opt-in demo mode | Allows complete UI review while preventing fictional data from silently masking service failures. |
+| Explicit unavailable states | A disabled or unavailable action is more accurate and safer than a simulated success for medical, consent, audit, or account operations. |
+| Separate user and patient identifiers | The data model creates a patient profile with its own ID. The browser cannot safely derive that ID from the account ID, so live question/report submission remains unavailable until a resolver contract exists. |
+| Session storage for body-map context | Context needs to survive the map-to-chat route transition but should not become a permanent clinical record. |
+| Local storage for preferences/onboarding | These choices improve repeat-device usability and do not claim server synchronization. |
+| In-memory demo mutations | Reviewers can exercise workflows without producing durable or misleading records. Reloading intentionally removes these changes. |
+| Plain-text rendering and URL allow-listing | Reduces the chance that API, user, or demo content is interpreted as executable markup or an unsafe link. |
+| No frontend urgency inference | Triage is a clinical/high-risk decision and cannot be derived from arbitrary question text in this prototype. |
+| Source-grounding language | Separates evidence support from diagnostic certainty and reinforces the educational boundary. |
+| One-time body-map onboarding | Introduces the core structured input while keeping the chatbot reachable through skip and later edit actions. |
+| Static RAG comparison | Documents the planned evaluation method without inventing measurements before the evaluation harness and dataset exist. |
+
+# 10. Traceability matrix
+
+Each row maps one requirement ID to the detailed requirement(s) that realize it and to a concrete verification target. No area-level ranges substitute for individual traceability.
+
+## 10.1 Functional user requirement traceability
+
+| User requirement | Detailed system requirement(s) | Primary verification or implementation evidence |
+|---|---|---|
+| FUR-01 | SR-01A | Landing-page content review in `components/public-home.js` |
+| FUR-02 | SR-01, SR-02 | Navigate among all public routes and exercise Back/Forward in `src/app.js` |
+| FUR-03 | SR-12, SR-13 | Patient/doctor signup validation and authentication contract test |
+| FUR-04 | SR-13A | Signup role-option and rejected-role test in `auth/pages.js` |
+| FUR-05A | SR-12 | Successful and invalid live-login tests |
+| FUR-05B | SR-14 | Reload with valid, invalid, and expired credentials |
+| FUR-05C | SR-15 | Logout state-clearance and redirect test |
+| FUR-05D | SR-16, SR-17 | Authentication/network/session-expiry error-state tests |
+| FUR-06 | SR-03 | Cross-role and unauthenticated route tests |
+| FUR-07 | SR-13B | Recovery/verification unavailable-state review |
+| FUR-08 | SR-04, SR-05, SR-09 | Desktop/mobile shell, page title, identity, logout, and demo-indicator review |
+| FUR-09 | SR-09, SR-10, SR-17 | Loading/empty/success/error/unauthorized/unavailable/demo state checklist |
+| FUR-10 | SR-19 | First-visit, returning-user, skip, and blocked-storage onboarding tests |
+| FUR-11 | SR-20 | Pointer and keyboard drill-down test in `body_map/page.js` |
+| FUR-12 | SR-20, SR-21 | Multi-region and side-specific selection test |
+| FUR-13A | SR-21 | Edit two regions and verify independent retained values |
+| FUR-13B | SR-22 | Missing-pain-type completion test |
+| FUR-13C | SR-21 | Severity boundary tests at 1, 10, and invalid values |
+| FUR-13D | SR-22 | Blank and whitespace-only duration tests |
+| FUR-14 | SR-21A | Numeric severity, color-scale, pattern, and text-label visual check |
+| FUR-15 | SR-22A | Edit, remove, clear-all, and review action tests |
+| FUR-16A | SR-22, SR-23, SR-24 | Complete and attach context to patient chat |
+| FUR-16B | SR-24 | Refresh, remove, replace, logout, and tab-session lifetime tests |
+| FUR-16C | SR-25 | Demo preview and live not-sent state tests |
+| FUR-16D | SR-25A | Body-map output safety-language review |
+| FUR-17 | SR-26A | Emergency and educational-boundary content review on patient chat |
+| FUR-18 | SR-26 | Blank, 1,200-character, category, and context-toggle tests |
+| FUR-19 | SR-27 | Demo pending item and no-answer-generated test |
+| FUR-20A | SR-28A | Sample plain-text content and creation-time review |
+| FUR-20B | SR-28 | Grounding boundary tests below .55, .55–.79, and .80–1.00 |
+| FUR-20C | SR-28A | HTTP(S) reference rendering and unsafe-scheme rejection |
+| FUR-20D | SR-28A | Medical-certainty disclaimer content review |
+| FUR-21 | SR-28B | Feedback and retry tests in demo and unavailable modes |
+| FUR-22 | SR-28C | Suggested-question and text/status/category history-filter tests |
+| FUR-23 | SR-29 | Per-user device preference and blocked-storage tests |
+| FUR-24 | SR-30 | Consent success, pending, failure, empty, and unavailable tests |
+| FUR-25 | SR-31 | Demo access-history and live unavailable-state tests |
+| FUR-26 | SR-31 | Account-deletion dialog and disabled-action test |
+| FUR-27 | SR-36 | Patient demo-community search/topic/reply/report tests |
+| FUR-28 | SR-32 | Doctor queue totals, search, filter, sort, responsive view, and open-thread tests |
+| FUR-29 | SR-33 | Demo urgency labels/order and live urgency-absence test |
+| FUR-30 | SR-34, SR-35 | Single-patient selection and chronological thread test |
+| FUR-31 | SR-35 | Read-only thread and reply-unavailable review |
+| FUR-32 | SR-35 | Demo record/note isolation and live unavailable-state tests |
+| FUR-33 | SR-36 | Doctor demo-community search/topic/reply/report tests |
+| FUR-34 | SR-37 | Independent queue/audit/evaluation settled-state tests |
+| FUR-35 | SR-38 | Demo user search/suspend/restore and live unavailable-state tests |
+| FUR-36 | SR-38A | Administrator question status/time and table/card equivalence check |
+| FUR-37 | SR-38 | Demo-labelled analytics and live unavailable-state check |
+| FUR-38 | SR-38 | Session-only setting update and disabled live-control tests |
+| FUR-39 | SR-39, SR-40 | Audit search/filter/metadata and verification-unavailable review |
+| FUR-40 | SR-36 | Administrator hide/restore session-state test |
+| FUR-41A | SR-41A | Plain-versus-agentic explanation review |
+| FUR-41B | SR-41A | Accuracy/faithfulness/retrieval-quality/latency definition review |
+| FUR-41C | SR-41 | Evaluation checking/reachable/unavailable/failed state tests |
+| FUR-41D | SR-41 | Verify every metric remains **Not run** without a real result contract |
+
+## 10.2 Non-functional requirement traceability
+
+| Quality requirement | Detailed system requirement(s) | Verification target |
+|---|---|---|
+| NFUR-01 | SR-04, SR-05, SR-17 | Complete the route/state consistency checklist with zero mismatches |
+| NFUR-02 | SR-04, SR-07, SR-08, SR-42 | Keyboard-only and automated accessibility review |
+| NFUR-03 | SR-05, SR-42, SR-43 | Width checks at 320, 360, 620, 800, 1050, and 1280 px |
+| NFUR-04 | SR-06, SR-30, SR-37 | Measure visible feedback within 100 ms for representative actions |
+| NFUR-05 | Section 8.1 | Record the dated eight-browser/version smoke-test matrix |
+| NFUR-06 | SR-25A, SR-26A, SR-28A | Safety-language and no-clinical-inference review |
+| NFUR-07 | SR-09, SR-10 | Demo opt-in, persistent-label, and no-failure-fallback tests |
+| NFUR-08 | SR-03, SR-18 | Hostile-string, unsafe-link, and protected-route tests |
+| NFUR-09 | SR-29, SR-31, SR-36 | Privacy wording, fictional identity, and storage-lifetime review |
+| NFUR-10 | SR-17, SR-24, SR-30, SR-37 | Storage/network/401/501/server fault-injection tests |
+| NFUR-11 | SR-21, SR-23, SR-33 | Malformed context, ID separation, and no-inferred-urgency tests |
+| NFUR-12 | SR-45 | Module-boundary review plus zero-error validation/build record |
+| NFUR-13 | SR-06, SR-44 | Normal/reduced-motion timing and notice-lifecycle tests |
+| NFUR-14 | SR-29 | Change language preference and verify English/LTR remains active |
+| NFUR-15 | SR-11, SR-46 | Build static artifact and directly open every nested role route |
+
+# 11. Prototypes of all forms/pages
+
+The following figures show the implemented frontend with fictional demo data enabled. The demo indicator and unavailable notices shown by the application are part of the requirements, not temporary screenshot annotations.
+
+![Prototype sheet 1 — landing, sign-in, signup, password recovery, and email verification](assets/prototypes/public-auth.png)
+
+*Figure 1. Public landing and authentication routes, including unavailable recovery and verification states.*
+
+![Prototype sheet 2 — body map and patient question workspace](assets/prototypes/patient-core.png)
+
+*Figure 2. Body-map onboarding, multi-region details, completion choices, attached context, answer sources, and submission history.*
+
+![Prototype sheet 3 — patient settings and community](assets/prototypes/patient-settings-community.png)
+
+*Figure 3. Account, local preferences, consent, access-history, community feed, and new-topic form.*
+
+![Prototype sheet 4 — doctor workspace](assets/prototypes/doctor.png)
+
+*Figure 4. Triage queue, patient threads, connected-record demo state, and provider community.*
+
+![Prototype sheet 5 — administrator dashboard](assets/prototypes/admin-dashboard.png)
+
+*Figure 5. Service overview, demo user management, question oversight, fictional analytics, and session settings.*
+
+![Prototype sheet 6 — administrator consoles](assets/prototypes/admin-consoles.png)
+
+*Figure 6. Audit/security metadata, demo forum moderation, and evaluation status with no invented results.*
+
+## 11.1 Scenarios
+
+The course requirements-engineering guidance defines a scenario through its starting situation, normal event flow, possible failures, concurrent activities, and finishing state. The following scenarios cover the principal Phase 1 frontend journeys.
+
+### SCN-01 — Patient signs in for the first time
+
+| Scenario element | Description |
+|---|---|
+| Starting situation | A visitor has a patient account or selects the patient demo role. No body-map onboarding marker exists for that user. |
+| Normal flow | The visitor signs in; the frontend stores/restores the identity; role routing identifies the patient; the app opens `/patient/body-map?onboarding=1`; the patient reviews the map and either skips or completes it; the patient continues to the chatbot. |
+| What can go wrong | Invalid credentials produce a sign-in error. An unreachable service produces a connection error. An invalid/expired restored token returns the visitor to login. If persistent onboarding storage is blocked, the session/in-memory marker allows the current visit to continue. |
+| Concurrent activities | Session restoration and route selection occur during startup. No question, report, or clinical interpretation is created automatically. |
+| Finishing state | The patient is in the correct role workspace. Body-map onboarding is marked seen for the available storage lifetime, and demo mode remains visibly labelled when used. |
+
+### SCN-02 — Patient attaches body-map context and prepares a question
+
+| Scenario element | Description |
+|---|---|
+| Starting situation | An authenticated patient is on the body map and has not yet completed the current selection. |
+| Normal flow | The patient drills into one or more regions; records pain type, severity, and duration independently; reviews all regions; chooses **Attach to chatbot**; sees the context on the chatbot; selects a category; enters a question; and, in demo mode, adds it to the conversation/history as pending. |
+| What can go wrong | Completion is blocked when type or duration is missing. Invalid stored areas are discarded. If session storage is blocked, navigation state still carries the attachment. In live mode, the unresolved patient-profile mapping prevents sending the question and the page reports that it was not sent. |
+| Concurrent activities | The selected context remains available while the patient changes category, uses a suggested question, or reviews earlier demo submissions. |
+| Finishing state | The context remains attached until removal, replacement, logout, or tab-session end. Demo submission shows a pending item and states that no answer was generated. |
+
+### SCN-03 — Doctor reviews a queue item and patient thread
+
+| Scenario element | Description |
+|---|---|
+| Starting situation | An authenticated doctor opens `/doctor/dashboard`; the queue is loading from the live endpoint or fictional demo records. |
+| Normal flow | The doctor reviews counts; searches, filters, or sorts the queue; opens a patient; the route carries the patient identifier; the thread page selects that patient; messages are sorted chronologically; the doctor switches between conversation and record-preview tabs. |
+| What can go wrong | A `501` response produces an unavailable state; a network/server failure produces an error and retry action; an empty response produces an empty state; a requested patient not in the queue falls back to an available thread. |
+| Concurrent activities | Queue and thread pages may render loading states while requests are pending. Demo clinical-note drafts remain isolated by selected patient. |
+| Finishing state | One patient context is visible, messages remain read-only, and any record/note data is clearly fictional and session-only. |
+
+### SCN-04 — Patient changes preferences and consent
+
+| Scenario element | Description |
+|---|---|
+| Starting situation | An authenticated patient opens Settings and selects Account, Preferences, Privacy & consent, or Access history. |
+| Normal flow | The patient saves device-local profile/preferences; compact layout updates immediately; the patient opens Privacy & consent; existing categories load; the patient changes one category; the control becomes pending; a successful response/demo update changes the displayed value and shows confirmation. |
+| What can go wrong | A blocked local-storage write produces a warning and leaves the change temporary. A consent request failure shows an error and retains the previous value. A live `501` response produces an unavailable state. Account deletion remains disabled. |
+| Concurrent activities | Consent and access-history states load independently; tab navigation remains keyboard-operable. |
+| Finishing state | Successful preferences are device-local, a successful consent value matches the returned/demo state, and failed changes never appear saved. |
+
+### SCN-05 — Administrator reviews operational status
+
+| Scenario element | Description |
+|---|---|
+| Starting situation | An authenticated administrator opens the Operations page. |
+| Normal flow | The frontend starts queue, audit, and evaluation checks concurrently; each service card moves independently from checking to reachable, demo, unavailable, or error; the administrator opens Questions, Security, or Evaluation details. |
+| What can go wrong | One or more services may return `501`, fail, or return no records. The other settled results remain visible. Live user management, analytics, and settings remain unavailable rather than showing fictional success. |
+| Concurrent activities | All three status checks run at the same time; a refresh restarts the checks without inventing interim counts. |
+| Finishing state | The page reports only returned/demo data and preserves an explicit state for every service. Evaluation measures remain **Not run** without results. |
+
+### SCN-06 — User participates in the demo community
+
+| Scenario element | Description |
+|---|---|
+| Starting situation | A patient, doctor, or administrator opens the role's community route. |
+| Normal flow | With demo mode enabled, the user searches or filters topics, opens one, and creates a topic/reply or reports it. An administrator may hide or restore the selected topic. |
+| What can go wrong | Without demo mode, the complete community view is unavailable. Empty search results show an empty state. Closing the composer cancels the unsaved topic. |
+| Concurrent activities | Search/filter state and the selected discussion are maintained while the page is mounted. New replies and moderation changes affect only in-memory demo data. |
+| Finishing state | The interface confirms the action as session-only; no live forum or moderation record is claimed. |
+
+## 11.2 Use cases
+
+![MedAssist Phase 1 frontend use-case diagram](assets/medassist-use-cases.png)
+
+*Figure 7. High-level use-case diagram. The detailed status of demo-only and unavailable actions is governed by Sections 3.4 and 5–7.*
+
+### UC-01 — Access account and manage session
+
+| Field | Specification |
+|---|---|
+| Primary actors | Visitor; Patient; Doctor; Administrator |
+| Goal | Create an allowed account, authenticate, restore a valid session, or end the active session. |
+| Preconditions | A public route is reachable. Signup is limited to Patient and Doctor. Demo entry is available only when explicitly enabled. |
+| Trigger | The actor submits signup/login, opens the app with a stored credential, selects an enabled demo role, or chooses Logout. |
+| Main success flow | 1. Validate the submitted fields and role. 2. Authenticate or restore the identity. 3. Determine the permitted role destination. 4. Render the matching workspace and identity. 5. On Logout, remove active session context and return to sign-in. |
+| Postconditions | At most one frontend identity is active; the actor is in the matching role workspace, or no identity remains after logout. |
+| Alternate and exception flows | Administrator signup is rejected; invalid credentials remain on login with an error; an expired restored credential is discarded; network/server failures remain visible; recovery and verification show unavailable without claiming email delivery. |
+| Related requirements | FUR-03, FUR-04, FUR-05A–D, FUR-06–08; SR-11–17, SR-13A–B |
+
+### UC-02 — Complete and attach body-map context
+
+| Field | Specification |
+|---|---|
+| Primary actor | Patient |
+| Goal | Create a validated multi-region context and attach it to question preparation without clinical interpretation. |
+| Preconditions | A Patient identity is active and the body-map route is open. |
+| Trigger | The patient starts onboarding, reopens the body map, or edits the currently attached context. |
+| Main success flow | 1. Select one or more regions. 2. Enter independent pain type, severity, and duration values. 3. Review the complete selection. 4. Choose **Attach to chatbot**. 5. Display the context in patient chat until removal or replacement. |
+| Postconditions | Patient chat contains one validated, patient-provided context; no diagnosis, urgency, treatment, or live report delivery is claimed. |
+| Alternate and exception flows | Missing type or duration blocks completion and focuses the first error; invalid restored areas are discarded; blocked storage uses temporary transfer; **Send to doctor** creates a labelled demo preview or a live not-sent state. |
+| Related requirements | FUR-10–12, FUR-13A–D, FUR-14–15, FUR-16A–D; SR-19–25A |
+
+### UC-03 — Prepare a question and review answer evidence
+
+| Field | Specification |
+|---|---|
+| Primary actor | Patient |
+| Goal | Prepare a bounded categorized question and inspect clearly fictional answer, source, feedback, and history states. |
+| Preconditions | A Patient identity is active; body-map context is optional; live RAG submission is unavailable in Phase 1. |
+| Trigger | The patient opens chat, selects a suggestion/history item, or submits the question form. |
+| Main success flow | 1. Read the emergency and educational boundary. 2. Select a category and enter up to 1,200 characters. 3. Include or remove body context. 4. In demo mode, add a pending question and no-answer-generated notice. 5. Review sample content, time, grounding, sources, and disclaimer. 6. Use feedback/history controls. |
+| Postconditions | Demo/session state reflects the interaction; the interface never claims that a live question, feedback event, retry, or generated answer was persisted. |
+| Alternate and exception flows | Blank or oversized text is rejected; live submission/history is unavailable; unsafe citation schemes are not linked; unavailable feedback/retry actions show no success state. |
+| Related requirements | FUR-17–19, FUR-20A–D, FUR-21–22; SR-26–28C |
+
+### UC-04 — Manage preferences, consent, and account states
+
+| Field | Specification |
+|---|---|
+| Primary actor | Patient |
+| Goal | Manage device preferences and inspect or request changes to privacy-related states. |
+| Preconditions | A Patient identity is active and Settings is open. |
+| Trigger | The patient selects Account, Preferences, Privacy & consent, or Access history. |
+| Main success flow | 1. Edit and save device-local preferences. 2. Load consent categories. 3. Request one consent change. 4. Update the displayed value only after success. 5. Review the available access-history state. |
+| Postconditions | Saved preferences apply to the current user/device; successful consent matches the returned/demo value; no account deletion occurs. |
+| Alternate and exception flows | Blocked storage leaves a visible temporary-state warning; consent failure retains the old value; `501` produces unavailable; access history is fictional only in demo; deletion remains disabled after confirmation review. |
+| Related requirements | FUR-23–26; SR-29–31 |
+
+### UC-05 — Review triage queue and patient record
+
+| Field | Specification |
+|---|---|
+| Primary actor | Doctor |
+| Goal | Find one queue item, review its patient thread chronologically, and inspect the available record preview. |
+| Preconditions | A Doctor identity is active; queue data is returned live or explicitly fictional in demo mode. |
+| Trigger | The doctor opens the dashboard or selects a queue/patient item. |
+| Main success flow | 1. Review totals and service state. 2. Search, filter, or sort the queue. 3. Open one patient context. 4. Review escaped messages in chronological order. 5. Switch between conversation and record preview. 6. Optionally retain a session-only note draft. |
+| Postconditions | Exactly one patient context remains selected; messages remain read-only; record and note data retain explicit demo/session provenance. |
+| Alternate and exception flows | `501` produces unavailable; network/server failure produces error and retry; no records produces empty; an unknown patient selection falls back safely; live urgency controls and live record editing are absent. |
+| Related requirements | FUR-28–32; SR-32–35 |
+
+### UC-06 — Review administration and evaluation status
+
+| Field | Specification |
+|---|---|
+| Primary actor | Administrator |
+| Goal | Review operational, user, question, analytics, settings, security, and evaluation states without invented live results. |
+| Preconditions | An Administrator identity is active. Demo-only controls require explicit demo mode. |
+| Trigger | The administrator opens Operations or one of its detail pages. |
+| Main success flow | 1. Start queue, audit, and evaluation checks independently. 2. Display each settled service state. 3. Review returned/demo questions. 4. Search user or audit data where available. 5. Inspect analytics/settings only with demo provenance. 6. Review evaluation definitions and availability. |
+| Postconditions | Every service and page reports its actual provenance/state; demo mutations are session-only; verification and metric results are not invented. |
+| Alternate and exception flows | One failed service does not hide the others; live user/settings/analytics controls remain unavailable; audit verification states **Unavailable**; every evaluation metric remains **Not run** without a real result. |
+| Related requirements | FUR-34–39, FUR-41A–D; SR-37–41A |
+
+### UC-07 — Use the demo community
+
+| Field | Specification |
+|---|---|
+| Primary actors | Patient; Doctor; Administrator |
+| Goal | Browse discussions and perform only the role-appropriate fictional community actions. |
+| Preconditions | A supported role identity is active and demo mode is enabled. |
+| Trigger | The actor opens the role's community route. |
+| Main success flow | 1. Browse, search, or filter topics. 2. Open one topic. 3. Patient/Doctor may create a topic, reply, or report. 4. Administrator may hide or restore a topic. 5. Confirm that the change is session-only. |
+| Postconditions | The in-memory discussion state reflects the action for the current session; no durable forum or moderation record is claimed. |
+| Alternate and exception flows | Without demo mode the complete community view is unavailable; empty search shows an empty state; closing a composer discards unsaved input; unsupported role actions are not offered. |
+| Related requirements | FUR-27, FUR-33, FUR-40; SR-36 |
+
+## 11.3 Form-based and tabular specification
+
+The following structured forms use the fields required by the course requirements-engineering guidance: function, inputs, outputs, required information, action, preconditions, postconditions, and side effects.
+
+### FS-01 — Authenticate and route a user
+
+| Field | Specification |
+|---|---|
+| Function | Authenticate a live user or start an explicitly selected demo identity and route to the permitted workspace. |
+| Inputs and sources | Email/password from the login form; live token/user from `/api/auth/login`; optional demo role from the demo buttons; originally requested protected route from history state. |
+| Outputs and destinations | Access token to local storage; demo user to session storage when applicable; current identity to application state; navigation to onboarding, requested role route, or role home. |
+| Requires | API base configuration; role value; browser history; body-map onboarding marker for patient destination selection. |
+| Action | Validate form, submit/authenticate, store identity, compute role-safe destination, navigate, and show success. |
+| Preconditions | No active signed-in identity; login route is open; demo identity may start only when demo mode is enabled. |
+| Postconditions | The user is authenticated in the frontend and sees only the matching role workspace; or remains on login with a visible failure. |
+| Side effects | Writes the token and possibly demo identity; a patient may be redirected to one-time body-map onboarding. |
+| Rationale | Central role routing prevents accidental cross-workspace navigation while the server remains responsible for authorization. |
+
+### FS-02 — Complete and attach body-map context
+
+| Field | Specification |
+|---|---|
+| Function | Create a validated multi-region pain-context object for the patient chatbot. |
+| Inputs and sources | Selected stable region IDs from SVG/shortcut controls; pain type, severity 1–10, and duration from the details form. |
+| Outputs and destinations | `{createdAt, areas[]}` context to navigation state and, when available, session storage; visual summary on `/patient/chat`. |
+| Requires | Authenticated patient; at least one selected region; valid metadata for every region. |
+| Action | Maintain independent region records, validate all required values, show review, serialize context, and navigate to chat. |
+| Preconditions | Patient route access; body-map page mounted; no clinical interpretation is requested. |
+| Postconditions | Valid context is visible in chat and can be removed or replaced; invalid context remains on the form with the first error focused. |
+| Side effects | Marks onboarding as seen and may write session/local onboarding/context keys. No pain report or diagnosis is created. |
+| Rationale | Structured context improves question preparation without claiming persistence or medical analysis. |
+
+### FS-03 — Select live, demo, or unavailable data state
+
+| Field | Specification |
+|---|---|
+| Function | Choose an honest data source/state for queue, memory, consent, audit, evaluation, forum, and administration views. |
+| Inputs and sources | Exact demo environment flag; API response or error; static fictional records; page/role capability rules. |
+| Outputs and destinations | Loading, ready, empty, error, unavailable, or demo UI state in the current page. |
+| Requires | Central API error classification; persistent demo label; page-specific capability definition. |
+| Action | Choose demo data before a live request when enabled; otherwise call the live endpoint and classify its result. Never replace a failed live response with demo data. |
+| Preconditions | Authenticated role route and a mounted data-driven page. |
+| Postconditions | Every page reports the provenance and outcome of its data; unsupported workflows do not display false success. |
+| Side effects | Demo mutations may alter in-memory/session state only; live reads may trigger session expiry on `401`. |
+| Rationale | Clinical and administrative trust depends on distinguishing real, failed, unavailable, and fictional information. |
+
+### Table 1 — Role-route decision specification
+
+| Condition | Action |
+|---|---|
+| Public route and no identity | Render the requested public page. |
+| Login/signup route and identity exists | Redirect to patient onboarding or the role home. |
+| Protected route and no identity | Redirect to `/login`, retaining the requested route. |
+| Protected route and identity role matches | Render the authenticated shell and requested page. |
+| Protected route and identity role differs | Redirect to the role home and show a workspace-unavailable notice. |
+| Unknown route | Redirect to the landing page or signed-in role home. |
+
+### Table 2 — Data-source and failure decision specification
+
+| Demo flag | Live request outcome | Page capability | Required action |
+|---|---|---|---|
+| Enabled | Not attempted | Demo supported | Load fictional data and show persistent demo indicator. |
+| Disabled | Success with records | Live read supported | Render returned records as live data. |
+| Disabled | Success with no records | Live read supported | Render the page-specific empty state. |
+| Disabled | `501` | Live integration exists | Render the page-specific unavailable state. |
+| Disabled | Network or server failure | Live integration exists | Render error plus safe retry where implemented. |
+| Disabled | Any | Capability intentionally absent (for example forum) | Render unavailable; do not make a request or synthesize data. |
+| Disabled | Failure | Any | Never activate demo data as a fallback. |
+
+### Table 3 — Body-map completion decision specification
+
+| Selection/details condition | Completion choice | Mode | Required action |
+|---|---|---|---|
+| No selected region | Any | Any | Keep completion unavailable; request a body selection. |
+| Any selected region lacks pain type or duration | Any | Any | Block completion, expose validation messages, and focus the first invalid field. |
+| All regions valid | Attach to chatbot | Live or demo | Store/pass context and navigate to patient chat. |
+| All regions valid | Send report to doctor | Demo | Show a labelled report preview and return to chat with the context. |
+| All regions valid | Send report to doctor | Live | Do not send; show the patient-profile integration limitation. |
+
+# 12. Phase 1 acceptance summary
+
+The Phase 1 frontend is acceptable when:
+
+1. all listed routes render and role redirects behave as specified;
+2. live signup, login, identity restoration, expiry handling, and logout operate against the configured API;
+3. the body map supports keyboard/pointer multi-region entry and validated attachment;
+4. demo workflows appear only under the explicit flag and remain visibly labelled and non-durable;
+5. unsupported live workflows show unavailable/error states and never report false success;
+6. the interface remains usable at the defined mobile, tablet, and desktop widths;
+7. keyboard, focus, dialog, tab, and reduced-motion behaviors meet this SRS;
+8. the implemented interface remains handwritten HTML, CSS, and JavaScript, with no design platform or UI framework;
+9. the required sections, passing frontend build, and matching Version 1.0 artifacts are verified.

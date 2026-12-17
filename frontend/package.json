@@ -5,20 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit -p tsconfig.app.json && vite build",
-    "lint": "tsc --noEmit -p tsconfig.app.json"
+    "build": "npm run lint && vite build",
+    "lint": "node scripts/check.js",
+    "test": "node --test tests/view*.test.js"
   },
   "dependencies": {
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "react-router-dom": "6.28.0"
+    "body-muscles": "^1.0.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/node": "22.10.1",
-    "@types/react": "18.3.12",
-    "@types/react-dom": "18.3.1",
-    "@vitejs/plugin-react": "4.3.4",
-    "typescript": "5.6.3",
     "vite": "^6.4.3"
   }
 }

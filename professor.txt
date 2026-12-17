@@ -1,0 +1,75 @@
+doctors requirements for everythang: "Medical Question Answering System
+
+Description:
+
+Develop a medical question answering system that leverages natural language processing (NLP) and machine
+
+learning to provide accurate and timely answers to medical queries from healthcare professionals and
+
+patients. This system aims to enhance knowledge sharing and support clinical decision-making by offering
+
+reliable information sourced from medical literature and databases.
+
+Key Features:
+
+1. User Registration & Authentication:
+
+o Users can sign up as healthcare providers, patients, or admins.
+
+o Implement secure access with email verification and password reset functionalities.
+
+2\. Admin Dashboard:
+
+o Admins can manage users (healthcare providers and patients), oversee question submissions, and
+
+configure system settings.
+
+o View analytics on user engagement, question response accuracy, and system usage patterns.
+
+3\. Question Submission and Management:
+
+o Users can submit medical questions through an intuitive interface, specifying relevant details to help
+
+the system generate precise answers.
+
+o The system allows for tracking of submitted questions and their status (e.g., answered, pending).
+
+4\. NLP-Based Answer Generation:
+
+o The platform employs advanced NLP algorithms to analyze submitted questions and retrieve accurate
+
+answers from a vast database of medical literature, guidelines, and clinical studies.
+
+o The system can provide contextually relevant responses, including explanations and references.
+
+5\. Customization and Filtering Options:
+
+o Users can customize the type of information they seek, filtering responses by categories such as
+
+symptoms, treatments, drug interactions, and preventive care.
+
+o The system can suggest related questions based on user interests and past queries.
+
+6\. Integration with Clinical Workflows:
+
+o The medical question answering system integrates seamlessly with existing electronic health record
+
+(EHR) systems, allowing healthcare providers to access answers during patient consultations.
+
+o Clinicians can document insights directly within patient records for future reference.
+
+7\. Discussion Forum:
+
+o A forum allows users to discuss medical questions, share insights, and collaborate on finding solutions
+
+to complex clinical scenarios.
+
+o Admins can moderate discussions to ensure informative exchanges and maintain quality standards.
+
+8\. Feedback Mechanism:
+
+o Users can provide feedback on the accuracy and usefulness of the answers received, helping to refine
+
+algorithms and improve overall performance.
+
+o Admins can utilize this feedback to enhance the knowledge base and answer generation models."

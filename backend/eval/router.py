@@ -1,11 +1,16 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from typing import Annotated
+
+from fastapi import APIRouter, Depends
 
 from backend.auth.dependencies import require_roles
-from shared.python.schemas import UserRole
+from backend.models import UserModel
+from shared.python.schemas import EvaluationStatus, UserRole
 
 router = APIRouter(prefix="/api/eval", tags=["evaluation"])
 
 
-@router.get("/status", responses={501: {"description": "Feature stub"}})
-def evaluation_status(_user=Depends(require_roles(UserRole.doctor, UserRole.admin))):
-    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="evaluation harness is owned by feature/swe-lead")
+@router.get("/status")
+def evaluation_status(
+    _user: Annotated[UserModel, Depends(require_roles(UserRole.admin))],
+) -> EvaluationStatus:
+    return EvaluationStatus(run=None)

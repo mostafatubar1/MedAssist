@@ -1,1 +1,1 @@
-from .schemas import *  # noqa: F401,F403
+"""MedAssist's shared API schemas live in schemas.py."""

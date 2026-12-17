@@ -14,3 +14,15 @@ frontend/dist/
 backend/eval/results/*
 !backend/eval/results/.gitkeep
 .DS_Store
+*.db-*
+*.sqlite*
+/kb/
+/.model-cache/
+
+/var/auth-mailbox/
+
+# Local course materials and generated review or submission files
+/requirements(IMPORTANT)/
+/rag_review/
+/docs/MedAssist_SRS.docx
+/docs/MedAssist_SRS.pdf

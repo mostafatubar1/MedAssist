@@ -1,37 +1,54 @@
-import re
-from pathlib import Path
+from uuid import uuid4
 
-from backend import models
-from shared.python import schemas
+import pytest
+from pydantic import ValidationError
 
-
-CORE = [
-    "User", "Patient", "Question", "Answer", "PainReport",
-    "ConversationMemory", "AuditLogEntry", "ConsentSetting",
-]
-
-ORM = {
-    "User": models.UserModel,
-    "Patient": models.PatientModel,
-    "Question": models.QuestionModel,
-    "Answer": models.AnswerModel,
-    "PainReport": models.PainReportModel,
-    "ConversationMemory": models.ConversationMemoryModel,
-    "AuditLogEntry": models.AuditLogEntryModel,
-    "ConsentSetting": models.ConsentSettingModel,
-}
+from shared.python.schemas import AdminQueueItem, BodyMapContext, QuestionCreate
 
 
-def _ts_fields(interface_name: str) -> set[str]:
-    source = Path("shared/types/index.ts").read_text(encoding="utf-8")
-    match = re.search(rf"export interface {interface_name} \{{(.*?)\n\}}", source, re.S)
-    assert match, f"Missing TypeScript interface: {interface_name}"
-    return set(re.findall(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\??:", match.group(1), re.M))
+def question_payload(**fields):
+    return {
+        "request_id": str(uuid4()), "text": " A general question ", "category": "Preventive care",
+        "external_ok": True, **fields,
+    }
 
 
-def test_core_sqlalchemy_pydantic_and_typescript_contract_fields_match():
-    for name in CORE:
-        python_fields = set(getattr(schemas, name).model_fields)
-        sqlalchemy_fields = set(ORM[name].__table__.columns.keys())
-        typescript_fields = _ts_fields(name)
-        assert python_fields == sqlalchemy_fields == typescript_fields, f"Contract drift in {name}"
+def test_question_contract_uses_auth_identity_and_bounds_text():
+    assert QuestionCreate.model_validate(question_payload()).text == "A general question"
+    for fields in [
+        {"patient_id": str(uuid4())},
+        {"text": " "},
+        {"text": "a" * 1201},
+        {"category": "Unknown"},
+        {"external_ok": "yes"},
+    ]:
+        with pytest.raises(ValidationError):
+            QuestionCreate.model_validate(question_payload(**fields))
+
+
+def test_body_map_has_distinct_areas_and_strict_severity():
+    area = {"id": "area", "region": "Area", "pain_type": "Other", "severity": 1, "duration": " Today "}
+    data = {"created_at": "2026-01-01T00:00:00Z", "areas": [area]}
+    assert BodyMapContext.model_validate(data).areas[0].duration == "Today"
+    for areas in ([area, area], [{**area, "severity": 2.0}], [{**area, "severity": "2"}], [{**area, "duration": " "}]):
+        with pytest.raises(ValidationError):
+            BodyMapContext.model_validate({**data, "areas": areas})
+
+
+def test_admin_projection_only_serializes_metadata():
+    row = AdminQueueItem.model_validate({
+        "id": uuid4(), "status": "answered", "created_at": "2026-01-01T00:00:00",
+        "patient_id": uuid4(), "text": "Not approved for admins",
+    })
+    data = row.model_dump(mode="json")
+    assert set(data) == {"id", "status", "created_at"}
+    assert data["created_at"].endswith("Z")
+
+
+def test_validation_errors_do_not_echo_input(client):
+    response = client.post("/api/auth/signup", json={
+        "email": "private-address", "password": "secret1", "private-key": "private-value",
+    })
+    assert response.status_code == 422
+    for value in ("private-address", "secret1", "private-key", "private-value", '"input"'):
+        assert value not in response.text

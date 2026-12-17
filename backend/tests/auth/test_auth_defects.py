@@ -1,7 +1,10 @@
+from backend.tests.conftest import register_verified
+
+
 def test_duplicate_signup_and_wrong_password_are_rejected(client):
     payload = {"email": "doctor@example.com", "password": "strong-password", "role": "doctor"}
     first = client.post("/api/auth/signup", json=payload)
-    assert first.status_code == 201
+    assert first.status_code == 202
 
     duplicate = client.post("/api/auth/signup", json=payload)
     assert duplicate.status_code == 409
@@ -11,7 +14,7 @@ def test_duplicate_signup_and_wrong_password_are_rejected(client):
 
 
 def test_role_protection_blocks_patient_from_doctor_dashboard(client):
-    signup = client.post("/api/auth/signup", json={
+    signup = register_verified(client, {
         "email": "patient2@example.com",
         "password": "strong-password",
         "role": "patient",

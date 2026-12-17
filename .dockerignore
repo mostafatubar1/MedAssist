@@ -10,3 +10,7 @@ frontend/dist
 .env.*
 !.env.example
 *.db
+*.db-*
+*.sqlite*
+kb
+.model-cache

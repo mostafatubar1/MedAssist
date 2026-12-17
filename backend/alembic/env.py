@@ -1,32 +1,43 @@
 from logging.config import fileConfig
-import os
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import create_engine, pool
 
-from backend.database import Base
 from backend import models  # noqa: F401
+from backend.config import DATABASE_URL
+from backend.database import Base
+from backend.forum import models as forum_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-config.set_main_option("sqlalchemy.url", os.getenv("DATABASE_URL", config.get_main_option("sqlalchemy.url")))
+database_url = config.attributes.get("database_url", DATABASE_URL)
 target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
-    context.configure(url=config.get_main_option("sqlalchemy.url"), target_metadata=target_metadata, literal_binds=True)
+    context.configure(url=database_url, target_metadata=target_metadata, literal_binds=True)
     with context.begin_transaction():
         context.run_migrations()
 
 
 def run_migrations_online() -> None:
-    connectable = engine_from_config(config.get_section(config.config_ini_section, {}), prefix="sqlalchemy.", poolclass=pool.NullPool)
-    with connectable.connect() as connection:
+    connectable = create_engine(database_url, poolclass=pool.NullPool)
+    with connectable.begin() as connection:
+        sqlite = connection.dialect.name == "sqlite"
+        if sqlite:
+            # Batch recreation needs FK enforcement disabled on this migration connection only.
+            # Start a real transaction so a failed batch also rolls back changes to the schema.
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+            if connection.exec_driver_sql("PRAGMA foreign_key_check").first():
+                raise RuntimeError("Database contains invalid foreign keys. Repair the database before upgrading.")
         context.configure(connection=connection, target_metadata=target_metadata)
         with context.begin_transaction():
             context.run_migrations()
+        if sqlite and connection.exec_driver_sql("PRAGMA foreign_key_check").first():
+            raise RuntimeError("Migration failed its foreign-key integrity check.")
+    connectable.dispose()
 
 
 if context.is_offline_mode():

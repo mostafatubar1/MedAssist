@@ -1,150 +1,210 @@
-# MedAssist — Software Engineering Course Scaffold
+# MedAssist
 
-MedAssist is a **university Software Engineering coursework scaffold** for a secure, agentic RAG-based medical Q&A platform. The repository intentionally contains contracts, stubs, interfaces, auth, routing, test patterns, and documentation/deployment scaffolding — **not** the graded feature implementations.
+MedAssist is a university Software Engineering project for role-based educational questions and controlled review. The responsive interface uses handwritten HTML, CSS and JavaScript modules. A FastAPI application serves the API, SQLAlchemy maps records to SQLite, and Alembic manages the database schema.
 
-## Milestones
+Use fictional, non-identifying input. MedAssist provides educational information and links to source excerpts. Contact local emergency services for emergencies.
 
-- **Phase 1 — Week 6:** SRS + working system prototype
-- **Phase 2 — Week 15:** SRS + SDD + Testing Document + complete system
+## Team ownership
 
-## Team ownership and branches
-
-| Owner | Branch | Full-stack ownership |
+| Owner | Branch | Domain |
 |---|---|---|
-| Mostafa | `feature/rag-core` | Agentic RAG pipeline contracts and minimal RAG-facing UI |
-| Adham | `feature/body-map` | Interactive body map + pain-data-to-query adapter |
-| Omar | `feature/patient-memory` | Patient conversation memory + doctor thread/reference UI |
-| Ziad | `feature/security-consent` | Security/RBAC/rate-limit hooks + Consent & Trust Center |
-| Nour | `feature/swe-lead` | Architecture, deployment, triage dashboard, evaluation harness |
+| Mostafa Wael | `feature/rag-core` | Team leadership, evidence retrieval, answer generation, citations, and integration |
+| Ziyad Mohamed | `feature/security-consent` | Authentication, consent, audit, security, and account trust |
+| Adham Ahmed | `feature/body-map` | Interactive body map, pain reports, and question-context adapter |
+| Omar Yassen | `feature/patient-memory` | Conversation memory, doctor patient threads, and clinical-workflow handoff |
+| Noureldin Ahmed | `feature/swe-lead` | Dashboards, administration, forum, evaluation, and quality coordination |
 
-## Repository map
+See the [Phase I specification](docs/SRS.md) and the [Phase II implementation](docs/PHASE-II.md).
+
+## Repository structure
 
 ```text
-backend/
-  auth/ security/ rag_core/ body_map/ patient_memory/ dashboard/ eval/
-frontend/
-  auth/ security/ rag_core/ body_map/ patient_memory/ dashboard/
-shared/
-  python/schemas.py
-  types/index.ts
-docs/
-deploy/
-.github/workflows/
+backend/          FastAPI controllers, SQLAlchemy models and evidence retrieval
+frontend/         HTML/CSS/JavaScript views and browser API client
+shared/           Pydantic request and response schemas
+docs/             Master SRS, prototype figures, and internal team handoffs
+deploy/           Container and nginx configuration
+professor.txt     Project requirements
 ```
 
-`/shared/python/schemas.py` and `/shared/types/index.ts` are the cross-team API contracts and should be changed together in the same PR. SQLAlchemy persistence models live in `backend/models.py` and intentionally mirror those contracts.
-
-## Local setup without Docker
-
-### Backend
-
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
-pip install -r backend/requirements-dev.txt
-cp .env.example .env
-uvicorn backend.main:app --reload
-```
-
-Backend API: `http://localhost:8000`  
-Swagger/OpenAPI: `http://localhost:8000/docs`
-
-The backend defaults to SQLite if `DATABASE_URL` is not set, which is convenient for coursework smoke-testing. Docker Compose config uses PostgreSQL.
-
-### Frontend
+## Run the frontend
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Frontend: `http://localhost:5173`
+Open `http://localhost:5173`.
 
-## Local setup with Docker Compose
+To use the fictional prototype records and role shortcuts:
 
 ```bash
-cp .env.example .env
-docker compose up --build
+cd frontend
+VITE_ENABLE_DEMO_DATA=true npm run dev
 ```
 
-Services:
+Demo mode is visibly labelled. Live requests show their actual failures. Set
+`VITE_API_BASE_URL` in the invoking shell or `frontend/.env.local` when the
+API runs on another origin.
 
-- PostgreSQL: `localhost:5432`
-- FastAPI: `localhost:8000`
-- React/Vite: `localhost:5173`
+## Run the backend
 
-## Auth flow
+Use Python 3.12. If your Python installation is managed by uv, use
+`uv venv --seed --python 3.12 .venv` in place of the first command.
 
-1. `POST /api/auth/signup` creates a patient/doctor user and returns a JWT; admin self-registration is blocked.
-2. `POST /api/auth/login` verifies credentials and returns a JWT.
-3. The frontend stores the token in `localStorage` for this prototype and sends it as `Authorization: Bearer <token>`.
-4. `JWTIdentityMiddleware` decodes an optional bearer token into request state.
-5. `require_roles(...)` dependencies enforce role access on protected routes.
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements-dev.txt
+test -e .env || cp .env.example .env
+python -c 'import secrets; print(secrets.token_urlsafe(32))'
+```
 
-> Coursework note: localStorage is convenient for the prototype but production systems should prefer a hardened token/session design (for example, secure HttpOnly cookies) and stronger account lifecycle controls.
-
-## Shared-contract rule
-
-Before merging any API-shape change:
-
-1. Update `shared/python/schemas.py`.
-2. Update `shared/types/index.ts` field-for-field.
-3. Update `backend/models.py` if persistence changes.
-4. Update/add tests.
-5. Review OpenAPI at `/docs` and update `docs/SDD.md` API summary if needed.
-
-## Database migrations
+Put the generated secret in `JWT_SECRET` in `.env`. From the repository root,
+apply the migrations and start the API. The API, Alembic, and account CLI load
+`.env` automatically. Exported variables take precedence.
 
 ```bash
 alembic -c backend/alembic.ini upgrade head
+uvicorn backend.main:app --no-access-log
 ```
 
-For the prototype, `backend.main` also calls `Base.metadata.create_all()` at startup so a fresh SQLite run works immediately. For shared/staging/prod databases, use Alembic migrations as the source of schema evolution.
+The API is available at `http://localhost:8000` and Swagger at `http://localhost:8000/docs`.
+Check the database and migration revision with `curl -fsS http://localhost:8000/ready`.
+Vite uses port 5173 by default. If you select another port, add its exact origin
+to `CORS_ORIGINS` and update `AUTH_PUBLIC_ORIGIN`.
+Keep one API worker for the local database and in-process request limits.
 
-## Tests
-
-The test naming convention follows Sommerville's distinction:
-
-- `*_validation.py`: are we building the system users/specification require?
-- `*_defects.py`: does implementation behavior contain faults/edge-case failures?
-
-Run:
+Create an administrator from the local terminal. The command prompts for a password.
 
 ```bash
-pytest backend/tests
+python -m backend.auth.setup create-admin admin@example.com
 ```
 
-Example pair:
+Open **Users** in the admin dashboard to invite another administrator, doctor
+or patient. Public patient and doctor signups require email verification.
+Existing migrated accounts retain access. To try signup or reset locally, open
+the newest matching `.eml` in `var/auth-mailbox` and follow its one-time link.
+Use `AUTH_EMAIL_MODE=smtp` with the `AUTH_SMTP_*` settings in
+[`.env.example`](.env.example) for actual email delivery.
 
-- `backend/tests/auth/test_auth_validation.py`
-- `backend/tests/auth/test_auth_defects.py`
+In **Users**, assign the patient's doctor. A patient opts into **Conversation
+history** to share questions submitted after assignment, and **Consultation
+notes** to allow the assigned doctor to save notes. The doctor opens **Patient
+threads → Patient record** for the note form.
 
-## Feature implementation boundaries
+### Connect an existing FHIR R4 chart
 
-This scaffold deliberately does **not** implement:
+Configure `FHIR_BASE_URL` for the trusted server and `FHIR_BEARER_TOKEN` if it
+requires a server credential. The endpoint must support reading `Patient`,
+reading `DocumentReference`, and conditional creation of `DocumentReference`
+by identifier. The operator maps each MedAssist **patient profile ID** to its
+verified FHIR patient ID using `FHIR_PATIENT_MAP`, for example
 
-- retrieval, sufficiency judging, query reformulation, or answer generation;
-- clickable body-map behavior or medical interpretation;
-- memory/reference-detection logic;
-- encryption-at-rest implementation or real hash-chain verification;
-- live dashboard analytics/urgency logic.
+```dotenv
+FHIR_PATIENT_MAP='{"LOCAL-PATIENT-PROFILE-UUID":"FHIR-PATIENT-ID"}'
+```
 
-Those belong to the named feature branches.
+The clinician can verify the linked chart and explicitly send a saved note.
+Only the note text is exported. Delivery is confirmed after reading back the
+document and matching the chart, note identifier and text. A repeated export
+uses the same identifier. See [Phase II implementation](docs/PHASE-II.md) for
+the verified workflow and requirements.
 
-## Design-pattern scaffolds
+### Upgrade an existing database
 
-See `docs/SDD.md` and domain `patterns.py` files. Interfaces are provided only:
+Stop the app and make a verified SQLite backup before upgrading the database
+identified by `DATABASE_URL`. A versioned database can run the same Alembic
+upgrade command. For an old SQLite database created without Alembic, run the
+read-only schema check against the backup first. If it succeeds, run it again
+against the database selected for upgrade, then stamp and upgrade that database.
 
-- RAG Core: **Strategy**
-- Body Map: **Adapter**
-- Patient Memory: **Repository** + event publisher contract
-- Security: **Chain of Responsibility**
-- Dashboard: **Observer**
-- Evaluation: **Strategy**
+```bash
+python -m backend.alembic.verify_legacy
+alembic -c backend/alembic.ini stamp 0001_initial
+alembic -c backend/alembic.ini upgrade head
+```
 
-## Production deployment scaffold
+If a schema or conflicting consent check fails, resolve it on a disposable copy
+before retrying. Use the verified backup for rollback.
 
-`deploy/backend.Dockerfile` and `deploy/frontend.Dockerfile` are production-oriented and separate from `backend/Dockerfile.dev` and `frontend/Dockerfile.dev` used by local Compose.
+## Prepare a local evidence index
 
-CI runs lint/tests/build checks on pull requests. A deploy-on-main workflow is included as a placeholder for Nour/team to connect to the final registry/host.
+The knowledge-base owner supplies the text files and chooses the retrieval
+cutoff. To prepare the pinned CPU encoder, run this once from the repository
+root with the project environment loaded.
+
+```bash
+python - <<'PY'
+import os
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="Qdrant/bge-small-en-v1.5-onnx-Q",
+    revision="aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+    cache_dir=os.getenv("RAG_MODEL_CACHE", ".model-cache"),
+    allow_patterns=[
+        "model_optimized.onnx", "tokenizer.json", "tokenizer_config.json",
+        "config.json", "special_tokens_map.json",
+    ],
+    token=False,
+)
+PY
+```
+
+Use one UTF-8 `.txt` file per source under `RAG_DOCUMENTS_DIR` (default
+`kb/documents`). Give each file a stable name. Put the title on line one,
+the absolute HTTP(S) source URL on line two, a blank line, and one or more
+standalone paragraphs separated by blank lines. Use public reference material
+free of personal information. The URL is stored as attribution.
+
+```bash
+python -m backend.rag_core.index build
+python -m backend.rag_core.index inspect
+```
+
+The build uses the cached encoder and writes `RAG_INDEX_PATH` atomically.
+Inspect reads one question from standard input and shows local scores and
+excerpts. Use the owner's calibration examples to choose `RAG_MIN_SCORE`.
+Set `GROQ_API_KEY` in the API environment when approved educational questions
+may be sent to Groq. Restart the API after rebuilding the index or changing
+its settings. Missing evidence or a missing cutoff causes an abstention.
+One explicitly approved, supported question can use one completion with
+`openai/gpt-oss-120b`. The browser displays verified source excerpts and marks
+live answers unscored.
+
+## Validation
+
+Frontend:
+
+```bash
+cd frontend
+npm run lint
+node --test
+npm run build
+VITE_ENABLE_DEMO_DATA=true npm run build
+```
+
+Backend and shared contracts:
+
+```bash
+ruff check backend shared/python
+pytest -q backend/tests
+```
+
+## Integration rules
+
+1. Pydantic schemas in `shared/python/schemas.py` generate the runtime OpenAPI contract.
+2. `frontend/api/client.js` handles browser requests and response errors.
+3. Resolve patient profiles through `patients.user_id`. Use the separate profile ID for patient records.
+4. Enable fictional demo data with `VITE_ENABLE_DEMO_DATA=true`. Show real failures in the live workspace.
+
+## Current routes
+
+- Public: `/`, `/login`, `/signup`, `/forgot-password`, `/verify-email`
+- Patient: `/patient/chat`, `/patient/body-map`, `/patient/consent`, `/patient/forum`
+- Doctor: `/doctor/dashboard`, `/doctor/chat`, `/doctor/forum`
+- Administrator: `/admin/dashboard`, `/admin/security`, `/admin/forum`, `/admin/evaluation`
+
+Administrator accounts require controlled provisioning. Evaluation is an administrator navigation item in Phase 1, not a doctor-facing workflow.

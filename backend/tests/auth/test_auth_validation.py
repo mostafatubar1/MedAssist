@@ -1,10 +1,13 @@
+from backend.tests.conftest import register_verified
+
+
 def test_patient_can_signup_login_and_read_profile(client):
-    signup = client.post("/api/auth/signup", json={
+    signup = register_verified(client, {
         "email": "patient@example.com",
         "password": "correct-horse-battery",
         "role": "patient",
     })
-    assert signup.status_code == 201
+    assert signup.status_code == 200
     token = signup.json()["access_token"]
     assert signup.json()["user"]["role"] == "patient"
 

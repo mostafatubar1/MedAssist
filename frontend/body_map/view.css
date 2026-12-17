@@ -1,0 +1,94 @@
+.body-map-page {
+  --map-bg: #12191b;
+  --map-panel: #192224;
+  --map-line: #334346;
+  --map-text: #f3f5f1;
+  --map-muted: #b2c0be;
+  --map-teal: #79c9bd;
+}
+
+.body-map-page .page-header { border-bottom: 1px solid var(--map-line); padding-bottom: 1rem; }
+.body-map-page .page-header h1 { color: var(--map-text); }
+.body-map-page .page-header p { color: var(--map-muted); }
+.body-map-page .body-map-layout { align-items: start; gap: 1rem; }
+.body-map-page .body-map-stage,
+.body-map-page .pain-details {
+  border-color: var(--map-line);
+  border-radius: 14px;
+  background: var(--map-panel);
+  box-shadow: 0 18px 46px rgb(0 0 0 / 18%);
+  color: var(--map-text);
+}
+.body-map-page .body-map-title { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: .75rem; border-color: var(--map-line); }
+.body-map-page .body-map-title h2,
+.body-map-page .pain-details h2 { color: var(--map-text); }
+.body-map-page .body-map-title p,
+.body-map-page .pain-details > p,
+.body-map-page .pain-details .field__hint { color: var(--map-muted); }
+.body-map-view-controls,
+.anatomy-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.body-map-view-button,
+.anatomy-controls button {
+  min-height: 36px;
+  border: 1px solid var(--map-line);
+  border-radius: 8px;
+  padding: .45rem .68rem;
+  background: #111819;
+  color: var(--map-muted);
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.body-map-view-button:hover,
+.anatomy-controls button:hover { border-color: var(--map-teal); color: var(--map-text); }
+.body-map-view-button.is-active,
+.anatomy-controls button[aria-pressed="true"] { border-color: var(--map-teal); background: #213c3b; color: #dcfaf4; }
+.body-map-view-button:focus-visible,
+.anatomy-controls button:focus-visible { outline: 2px solid var(--map-teal); outline-offset: 2px; }
+.anatomy-viewer-host { position: relative; height: clamp(420px, 55vh, 550px); }
+.anatomy-controls { justify-content: center; padding: .65rem .8rem 0; }
+.anatomy-controls > div { display: flex; gap: .35rem; }
+.anatomy-view-note { margin: .5rem .8rem .8rem; color: var(--map-muted); font-size: .68rem; text-align: center; }
+.anatomy-status { margin: .5rem 0; border-left: 2px solid var(--map-teal); padding: .5rem .65rem; color: var(--map-muted); font-size: .76rem; }
+.body-map-page .body-figure { border-color: #35494a; background-color: #182223; background-image: linear-gradient(rgb(121 201 189 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(121 201 189 / 4%) 1px, transparent 1px); }
+.body-map-page .body-figure::after { background: rgb(0 0 0 / 28%); }
+.body-map-page .body-figure figcaption strong { color: #e7efec; }
+.body-map-page .anatomy-base path { fill: #d1dcda; stroke: #758985; }
+.body-map-page .body-diagram--anatomy .body-region__shape { fill: #78908b; stroke: #a9c2bc; }
+.body-map-page .body-diagram--anatomy .body-region:hover .body-region__shape { fill: #90b5ad; stroke: #d2fff6; }
+.body-map-page .body-region.is-active .body-region__shape { stroke: #a6e4d8; }
+.body-map-page .head-silhouette,
+.body-map-page .extremity-silhouette { fill: #d0dad7; }
+.body-map-page .body-map-title .text-button { color: var(--map-teal); }
+.body-map-page .body-part-shortcuts button { border-color: var(--map-line); background: #131a1c; color: var(--map-muted); }
+.body-map-page .body-part-shortcuts button:hover,
+.body-map-page .body-part-shortcuts button.is-selected { border-color: var(--map-teal); background: #203836; color: #e1f8f3; }
+.body-map-page .body-part-shortcuts button.is-active { outline-color: var(--map-teal); }
+.body-map-page .selected-regions { border-color: var(--map-line); color: var(--map-muted); }
+.body-map-page .region-chip-item { box-shadow: 0 0 0 1px #764b43; }
+.body-map-page .region-chip-item.is-active { box-shadow: 0 0 0 2px var(--map-teal); }
+.body-map-page .region-chip { background: #332522; color: #ffe3d2; }
+.body-map-page .region-chip small { color: #ffceb5; }
+.body-map-page .region-chip-remove { border-color: #765148; background: #2d211f; color: #ffe3d2; }
+.body-map-page .pain-details .field label,
+.body-map-page .pain-details legend { color: #e5ece9; }
+.body-map-page .pain-details select,
+.body-map-page .pain-details input:not([type="range"]) { border-color: var(--map-line); background: #111819; color: var(--map-text); }
+.body-map-page .pain-details .severity-field { border-color: var(--map-line); }
+.body-map-page .emergency-note { border-color: #735b39; color: #f0d6a4; }
+.body-map-page .state-block--empty { border-color: var(--map-line); background: #141c1e; color: var(--map-muted); }
+
+@media (max-width: 620px) {
+  .body-map-page .page-header { display: flex; align-items: center; gap: .65rem; }
+  .body-map-page .page-header__actions { width: auto; }
+  .body-map-page .page-header__actions .button { padding-inline: .65rem; font-size: .78rem; }
+  .body-map-page .body-map-title { align-items: flex-start; flex-direction: column; }
+  .body-map-view-controls { width: 100%; }
+  .body-map-view-button { flex: 1; min-height: 40px; }
+  .anatomy-viewer-host { height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body-map-page *, .body-map-page *::before, .body-map-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

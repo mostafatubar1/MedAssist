@@ -30,8 +30,12 @@ jobs:
         with:
           node-version: "22"
       - working-directory: frontend
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - working-directory: frontend
         run: npm run lint
       - working-directory: frontend
+        run: node --test
+      - working-directory: frontend
         run: npm run build
+      - working-directory: frontend
+        run: VITE_ENABLE_DEMO_DATA=true npm run build

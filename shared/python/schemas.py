@@ -1,133 +1,124 @@
 from __future__ import annotations
 
-from datetime import datetime
-from enum import Enum
-from typing import Literal
+from datetime import UTC, date, datetime
+from enum import StrEnum
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import (
+    AfterValidator,
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    StrictBool,
+    StringConstraints,
+    field_validator,
+)
 
 
-class UserRole(str, Enum):
+def utc_timestamp(value: datetime) -> datetime:
+    # SQLite returns naive values even when the table column is timezone-aware.
+    return value.astimezone(UTC) if value.tzinfo else value.replace(tzinfo=UTC)
+
+
+UtcTimestamp = Annotated[datetime, AfterValidator(utc_timestamp)]
+RequiredLabel = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+MapDuration = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+Severity = Annotated[int, Field(strict=True, ge=1, le=10)]
+
+
+class UserRole(StrEnum):
     patient = "patient"
     doctor = "doctor"
     admin = "admin"
 
 
-class QuestionStatus(str, Enum):
+class QuestionStatus(StrEnum):
     pending = "pending"
     answered = "answered"
+    abstained = "abstained"
+    failed = "failed"
 
 
-class MessageRole(str, Enum):
+class QuestionCategory(StrEnum):
+    symptoms = "Symptoms"
+    treatments = "Treatments"
+    interactions = "Drug interactions"
+    prevention = "Preventive care"
+
+
+class FeedbackRating(StrEnum):
+    helpful = "helpful"
+    not_helpful = "not-helpful"
+    accuracy_concern = "accuracy-concern"
+
+
+class ConsentCategory(StrEnum):
+    conversation = "Conversation history"
+    body_map = "Body map reports"
+    profile = "Profile information"
+    consultation = "Consultation notes"
+
+
+class PainType(StrEnum):
+    aching = "Aching"
+    burning = "Burning"
+    cramping = "Cramping"
+    pressure = "Pressure"
+    sharp = "Sharp"
+    tingling = "Tingling"
+    other = "Other"
+
+
+class MessageRole(StrEnum):
     patient = "patient"
     doctor = "doctor"
     assistant = "assistant"
     system = "system"
 
 
-class Citation(BaseModel):
-    title: str
-    url: str
-    snippet: str | None = None
+class RequestBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
 
-class ConversationMessage(BaseModel):
-    role: MessageRole
-    content: str
-    timestamp: datetime
-
-
-class User(BaseModel):
+class Record(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
+
+class MenuItem(Record):
+    id: str
+    parent_id: str | None = None
+    role: UserRole
+    path: str
+    label: str
+    icon: str
+    position: int
+
+
+class User(Record):
     id: UUID
     email: str
     role: UserRole
-    created_at: datetime
+    created_at: UtcTimestamp
+    patient_id: UUID | None = None
+    menu: list[MenuItem] = Field(default_factory=list)
 
 
-class Patient(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    user_id: UUID
-    profile: dict[str, str | None] = Field(default_factory=dict)
-    created_at: datetime
-
-
-class Question(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    patient_id: UUID
-    doctor_id: UUID | None = None
-    text: str
-    status: QuestionStatus
-    created_at: datetime
-
-
-class Answer(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    question_id: UUID
-    text: str
-    sources: list[Citation] = Field(default_factory=list)
-    grounding_confidence: float
-    created_at: datetime
-
-
-class PainReport(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    patient_id: UUID
-    body_region: str
-    pain_type: str
-    severity: int = Field(ge=0, le=10)
-    duration: str
-    created_at: datetime
-
-
-class ConversationMemory(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    patient_id: UUID
-    doctor_id: UUID
-    messages: list[ConversationMessage] = Field(default_factory=list)
-    updated_at: datetime
-
-
-class AuditLogEntry(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    actor_id: UUID
-    action: str
-    target_id: UUID | None = None
-    timestamp: datetime
-    prev_hash: str | None = None
-    hash: str
-
-
-class ConsentSetting(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    patient_id: UUID
-    data_category: str
-    shared: bool
-
-
-class SignupRequest(BaseModel):
-    email: str
-    password: str = Field(min_length=8)
+class SignupRequest(RequestBody):
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=1024)
     role: UserRole = UserRole.patient
 
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
 
-class LoginRequest(BaseModel):
+
+class LoginRequest(RequestBody):
+    # Existing accounts may use addresses accepted before signup validation.
     email: str
     password: str
 
@@ -138,25 +129,159 @@ class AuthToken(BaseModel):
     user: User
 
 
-class QuestionCreate(BaseModel):
-    patient_id: UUID
+class BodyMapArea(RequestBody):
+    id: RequiredLabel
+    region: RequiredLabel
+    pain_type: PainType
+    severity: Severity
+    duration: MapDuration
+
+
+class BodyMapContext(RequestBody):
+    created_at: AwareDatetime
+    areas: list[BodyMapArea] = Field(min_length=1, max_length=256)
+
+    @field_validator("areas")
+    @classmethod
+    def unique_area_ids(cls, areas: list[BodyMapArea]) -> list[BodyMapArea]:
+        if len({area.id for area in areas}) != len(areas):
+            raise ValueError("Each body-map area must have a distinct ID")
+        return areas
+
+
+class QuestionCreate(RequestBody):
+    request_id: UUID
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
+    category: QuestionCategory
+    body_map: BodyMapContext | None = None
+    external_ok: StrictBool
+
+
+class Question(Record):
+    id: UUID
+    patient_id: UUID | None
     doctor_id: UUID | None = None
-    text: str = Field(min_length=1)
+    text: str
+    category: QuestionCategory | None = None
+    status: QuestionStatus
+    created_at: UtcTimestamp
 
 
-class PainReportCreate(BaseModel):
+class Citation(BaseModel):
+    # Legacy rows can contain sources saved before chunk IDs were added.
+    chunk_id: str | None = None
+    title: str
+    url: str
+    snippet: str | None = None
+
+
+class Answer(Record):
+    id: UUID
+    question_id: UUID
+    text: str
+    sources: list[Citation] = Field(default_factory=list)
+    grounding_confidence: float | None = Field(default=None, ge=0, le=1)
+    created_at: UtcTimestamp
+    rating: FeedbackRating | None = None
+    accuracy_concern: bool = False
+
+
+class QuestionResult(BaseModel):
+    question: Question
+    answer: Answer | None = None
+    reason: str | None = None
+
+
+class FeedbackWrite(RequestBody):
+    rating: FeedbackRating
+    accuracy_concern: bool = False
+
+
+class Feedback(Record):
+    answer_id: UUID
+    rating: FeedbackRating
+    accuracy_concern: bool = False
+
+
+class PainReportCreate(RequestBody):
     patient_id: UUID
-    body_region: str
-    pain_type: str
-    severity: int = Field(ge=0, le=10)
-    duration: str
+    body_region: RequiredLabel
+    pain_type: RequiredLabel
+    severity: Severity
+    duration: RequiredLabel
 
 
-class ConsentSettingUpdate(BaseModel):
+class PainReport(PainReportCreate):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    created_at: UtcTimestamp
+
+
+class ConsentSettingUpdate(RequestBody):
     patient_id: UUID
-    data_category: str
+    data_category: ConsentCategory
+    shared: StrictBool
+
+
+class ConsentSetting(Record):
+    id: UUID
+    patient_id: UUID
+    data_category: ConsentCategory
     shared: bool
 
 
-class ApiMessage(BaseModel):
-    message: str
+class AuditLogEntry(Record):
+    id: UUID
+    actor_id: UUID
+    action: str
+    target_id: UUID | None = None
+    timestamp: UtcTimestamp
+    prev_hash: str | None = None
+    hash: str
+
+
+class AdminQueueItem(Record):
+    id: UUID
+    status: QuestionStatus
+    created_at: UtcTimestamp
+
+
+class DoctorQueueItem(AdminQueueItem):
+    patient_id: UUID
+    patient_name: str | None = None
+    text: str
+
+
+class ConversationMessage(BaseModel):
+    role: MessageRole
+    content: str
+    timestamp: UtcTimestamp
+    has_reference: bool = False
+    answer_id: UUID | None = None
+
+
+class PatientThreadSummary(BaseModel):
+    patient_id: UUID
+    patient_name: str | None = None
+
+
+class PatientThread(BaseModel):
+    patient_id: UUID
+    doctor_id: UUID
+    updated_at: UtcTimestamp | None = None
+    messages: list[ConversationMessage] = Field(default_factory=list)
+
+
+class EvaluationRun(BaseModel):
+    date: date
+    index_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
+    n: int = Field(gt=0)
+    accuracy: float | None = Field(default=None, ge=0, le=1)
+    faithfulness: float | None = Field(default=None, ge=0, le=1)
+    retrieval_quality: float | None = Field(default=None, ge=0, le=1)
+    latency_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+
+
+class EvaluationStatus(BaseModel):
+    run: EvaluationRun | None = None
