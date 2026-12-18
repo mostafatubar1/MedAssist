@@ -8,6 +8,7 @@ jsonschema>=4.26,<5.0
 numpy>=1.26,<3.0
 PyJWT>=2.9,<3.0
 pydantic>=2.10,<3.0
+pytest>=8.0,<10.0
 pwdlib[argon2]>=0.2,<1.0
 python-dotenv>=1.0,<2.0
 sqlalchemy>=2.0,<3.0
