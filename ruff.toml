@@ -3,8 +3,3 @@ line-length = 120
 
 [lint]
 select = ["B", "E4", "E7", "E9", "F", "I", "UP"]
-
-[lint.per-file-ignores]
-# Keep the original migration immutable. Fixtures select a disposable database before importing the app.
-"backend/alembic/versions/0001_initial.py" = ["I001"]
-"backend/tests/conftest.py" = ["E402"]

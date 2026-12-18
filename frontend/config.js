@@ -1,6 +1,7 @@
 export const DEMO_DATA_ENABLED = import.meta.env?.VITE_ENABLE_DEMO_DATA === "true";
 
-const origin = globalThis.MEDASSIST_API_BASE_URL ?? import.meta.env?.VITE_API_BASE_URL ?? "http://localhost:8000";
+const defaultApiOrigin = import.meta.env?.DEV ? "" : "http://localhost:8000";
+const origin = globalThis.MEDASSIST_API_BASE_URL ?? import.meta.env?.VITE_API_BASE_URL ?? defaultApiOrigin;
 export const API_BASE_URL = origin.trim().replace(/\/+$/, "").replace(/\/api$/, "");
 
 export const BODY_MAP_CONTEXT_KEY = "medassist_body_map_context";

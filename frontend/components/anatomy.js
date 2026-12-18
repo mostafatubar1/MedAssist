@@ -152,6 +152,7 @@ export function mountAnatomy(host, { mode = "map", onPick = () => {}, onUnavaila
   let disposed = false, playing = landing && !reducedMotion, exploded = false, frame = 0, visible = true;
   let renderer, controls, scene, camera, anatomyRoot, markerRoot, THREE;
   let activeId = null, selectedIds = [], hoveredKey = null;
+  let assemblyTime = 0, lastFrameTime = 0, assemblyParts = [];
   const abortController = new AbortController();
   const pointerTap = new PointerTap();
   const cleanup = [];
@@ -159,16 +160,46 @@ export function mountAnatomy(host, { mode = "map", onPick = () => {}, onUnavaila
   observer.observe(shell);
   const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) invalidate(); else if (frame) { cancelAnimationFrame(frame); frame = 0; } });
   intersection.observe(shell);
-  const pageVisibility = () => { if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; } else invalidate(); };
+  const pageVisibility = () => { lastFrameTime = 0; if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; } else invalidate(); };
   document.addEventListener("visibilitychange", pageVisibility);
   cleanup.push(() => document.removeEventListener("visibilitychange", pageVisibility));
 
   const invalidate = () => {
     if (disposed || !renderer || !visible || document.hidden || frame) return;
-    frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame((now) => {
       frame = 0;
       if (disposed || !renderer || !visible || document.hidden) return;
-      if (playing && landing && anatomyRoot) anatomyRoot.rotation.y += .0018;
+      if (playing && landing && anatomyRoot) {
+        const delta = lastFrameTime ? (now - lastFrameTime) / 1000 : 0;
+        lastFrameTime = now; assemblyTime += delta;
+        const cycle = assemblyTime % 24;
+        const ease = (value) => { const t = Math.max(0, Math.min(1, value)); return t * t * (3 - 2 * t); };
+        const amount = cycle < 5 ? 1 - ease(cycle / 5) : cycle < 15 ? 0 : cycle < 20 ? ease((cycle - 15) / 5) : 1;
+        for (const part of assemblyParts) {
+          const name = part.userData.assetName.toLowerCase();
+          part.position.copy(part.userData.basePosition);
+          if (name.startsWith("skin-group-")) {
+            if (name.endsWith("head")) part.position.y += .105 * amount;
+            if (name.endsWith("pelvis")) part.position.y -= .055 * amount;
+            if (name.endsWith("left-arm")) part.position.x += .15 * amount;
+            if (name.endsWith("right-arm")) part.position.x -= .15 * amount;
+            if (name.endsWith("left-leg")) { part.position.x += .075 * amount; part.position.y -= .045 * amount; }
+            if (name.endsWith("right-leg")) { part.position.x -= .075 * amount; part.position.y -= .045 * amount; }
+            part.traverse((patch) => {
+              if (!patch.userData.pickTag || !patch.material) return;
+              patch.material.transparent = amount > .01;
+              patch.material.opacity = .98 - .75 * amount;
+              patch.material.depthWrite = amount < .01;
+            });
+          } else if (name.startsWith("superficial-muscle-")) {
+            part.visible = amount > .01;
+            part.material.transparent = true; part.material.opacity = amount * .85; part.material.depthWrite = false;
+            const side = name.includes("right") ? -1 : name.includes("left") ? 1 : 0;
+            part.position.x += side * .055 * amount; part.position.z += .12 * amount;
+          }
+        }
+        anatomyRoot.rotation.y += delta * .06;
+      }
       controls?.update();
       renderer.render(scene, camera);
       if (playing && landing) invalidate();
@@ -355,8 +386,10 @@ export function mountAnatomy(host, { mode = "map", onPick = () => {}, onUnavaila
         if (name.startsWith("skin-group-")) splitPickableMesh(object, name, THREE);
       });
       originalMaterials.forEach((material) => material.dispose());
+      if (landing) anatomyRoot.traverse((part) => { if (part.userData.basePosition && part.userData.assetName) assemblyParts.push(part); });
       shell.classList.add("is-ready");
       applyExploded(exploded);
+      if (landing) assemblyParts.filter((part) => part.userData.assetName.toLowerCase().startsWith("superficial-muscle-")).forEach((part) => part.material.color.set(0xb27468));
       if (mode === "map") setSelection(selectedIds, activeId);
       resize(); invalidate();
     } catch (error) {
@@ -384,6 +417,6 @@ export function mountAnatomy(host, { mode = "map", onPick = () => {}, onUnavaila
     setView,
     setSelection,
     setExploded: applyExploded,
-    setPlaying(next) { playing = Boolean(next) && landing && !reducedMotion; const button = shell.querySelector('[data-action="play"]'); if (button) { button.setAttribute("aria-pressed", String(playing)); button.textContent = playing ? "Pause" : "Play"; button.setAttribute("aria-label", playing ? "Pause anatomy rotation" : "Play anatomy rotation"); } invalidate(); },
+    setPlaying(next) { lastFrameTime = 0; playing = Boolean(next) && landing && !reducedMotion; const button = shell.querySelector('[data-action="play"]'); if (button) { button.setAttribute("aria-pressed", String(playing)); button.textContent = playing ? "Pause" : "Play"; button.setAttribute("aria-label", playing ? "Pause anatomy rotation" : "Play anatomy rotation"); } invalidate(); },
   };
 }

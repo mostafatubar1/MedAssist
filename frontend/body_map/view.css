@@ -93,3 +93,60 @@
 @media (prefers-reduced-motion: reduce) {
   .body-map-page *, .body-map-page *::before, .body-map-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* One working surface: anatomy on the left, selection and details on the right. */
+.body-map-page {
+  --map-bg: var(--canvas);
+  --map-panel: var(--surface);
+  --map-line: var(--line);
+  --map-text: var(--ink-strong);
+  --map-muted: var(--muted);
+  --map-teal: var(--teal);
+  width: min(100%, 1240px);
+  padding-top: clamp(1.3rem, 3vh, 2.35rem);
+}
+.body-map-page .page-header { margin-bottom: 0; }
+.body-map-page .page-header h1 { font-size: 1.55rem; letter-spacing: -.035em; }
+.body-map-page .body-map-layout {
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr);
+  gap: clamp(1rem, 3vw, 2.6rem);
+}
+.body-map-page .body-map-stage,
+.body-map-page .pain-details {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1rem 0;
+}
+.body-map-page .pain-details {
+  border-left: 1px solid var(--map-line);
+  padding-inline-start: clamp(.9rem, 2vw, 2rem);
+}
+.body-map-page .body-map-title { min-height: 2.9rem; padding: 0; }
+.body-map-page .body-map-title h2,
+.body-map-page .pain-details h2 { font-size: 1.04rem; margin: 0; }
+.body-map-page .map-muted { color: var(--map-muted); font-size: .82rem; margin: .35rem 0 .8rem; }
+.body-map-page .body-map-title .text-button { font-size: .74rem; min-height: 1.8rem; }
+.body-map-page .selected-regions {
+  margin: 0 0 .85rem;
+  padding: 0 0 .75rem;
+  border: 0;
+  border-bottom: 1px solid var(--map-line);
+}
+.body-map-page .region-chip-item { border-radius: .5rem; box-shadow: none; border: 1px solid var(--map-line); }
+.body-map-page .region-chip-item.is-active { box-shadow: none; border-color: var(--map-teal); }
+.body-map-page .region-chip, .body-map-page .region-chip-remove { background: var(--surface-soft); color: var(--ink); }
+.body-map-page .region-chip small { color: var(--muted); }
+.body-map-page .pain-details .severity-field {
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  padding-inline: 0;
+}
+.body-map-page .emergency-note { color: var(--amber); margin: .7rem 0 0; background: transparent; border: 0; padding: 0; font-size: .73rem; }
+.body-map-page .anatomy-view-note { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .body-map-page .body-map-layout { grid-template-columns: minmax(0, 1fr); }
+  .body-map-page .pain-details { border-left: 0; border-top: 1px solid var(--map-line); padding-inline-start: 0; }
+}

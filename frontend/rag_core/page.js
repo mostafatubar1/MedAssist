@@ -1,406 +1,471 @@
-import { badge, emptyState, escapeHtml, pageHeader, statusBanner } from "../components/ui.js";
+import "./view.css";
+import { escapeHtml } from "../components/ui.js";
 import { citationsMarkup } from "../components/citations.js";
 import { icon } from "../components/icons.js";
 import { DEMO_DATA_ENABLED } from "../config.js";
-import { demoPatientMessages, demoQuestionHistory, demoRelatedQuestions } from "../demo/data.js";
+import { demoPatientMessages, demoQuestionHistory } from "../demo/data.js";
 import { formatDateTime, relativeTime, titleCase } from "../utils/format.js";
-import { bodyMapSummaryIcon, BODY_MAP_REGION_CATALOG } from "../body_map/page.js";
-import { readBodyMapContext, clearBodyMapContext } from "../body_map/storage.js";
+import { BODY_MAP_REGION_CATALOG } from "../body_map/page.js";
+import { bodyMapOnboardingPath, readBodyMapContext, clearBodyMapContext } from "../body_map/storage.js";
 import { api, describeApiError } from "../api/client.js";
+import { inferQuestionCategory, QUESTION_CATEGORIES } from "./categories.js";
 
 const MAX_QUESTION_MAP_AREAS = 24;
 const returningDrafts = new WeakMap();
-
-const CATEGORIES = ["Symptoms", "Treatments", "Drug interactions", "Preventive care"];
-const FEEDBACK_OPTIONS = [
+const RATINGS = [
   ["helpful", "Helpful", "thumb"],
   ["not-helpful", "Not helpful", "thumb"],
   ["accuracy-concern", "Accuracy concern", "flag"],
 ];
 const STARTERS = {
-  Symptoms: "Why do different conditions sometimes cause the same symptoms?",
-  Treatments: "How are the benefits and risks of a treatment compared?",
-  "Drug interactions": "What information helps a pharmacist check for drug interactions?",
-  "Preventive care": "What is the difference between screening and diagnostic testing?",
+  patient: {
+    Symptoms: "What details belong in a headache diary before a doctor's visit?",
+    "Drug interactions": "Why can grapefruit interact with some medicines?",
+    "Preventive care": "Why is blood pressure screening useful even when there are no symptoms?",
+    Treatments: "What is the difference between asthma relief and controller medicines?",
+  },
+  doctor: {
+    Symptoms: "What symptoms are common in orthostatic hypotension?",
+    Treatments: "How do rescue and controller medications differ in asthma care?",
+    "Preventive care": "Which risk factors affect colorectal cancer screening recommendations?",
+    "Drug interactions": "Why can NSAIDs interact with anticoagulants?",
+  },
 };
+const COMMON_WORDS = new Set([
+  "about", "between", "could", "difference", "does", "from", "have", "should", "that",
+  "their", "these", "this", "what", "when", "where", "which", "with", "would",
+]);
 
-function relatedQuestions(history, category, draft) {
-  const seen = new Set([draft.trim().toLowerCase()]);
-  const words = new Set(draft.toLowerCase().match(/[a-z]{4,}/g) || []);
-  const related = (history || []).flatMap((item) => {
+function topicWords(text) {
+  return new Set((text.toLowerCase().match(/[a-z]{4,}/g) || []).filter((word) => !COMMON_WORDS.has(word)));
+}
+
+function relatedQuestions(history, role, draft) {
+  const starters = STARTERS[role];
+  const text = draft.trim().toLowerCase();
+  if (!text) return Object.values(starters).slice(0, 3);
+  const category = inferQuestionCategory(draft);
+  const seen = new Set([text]);
+  const words = topicWords(draft);
+  const related = history.flatMap((item) => {
     const key = item.text.toLowerCase();
     if (seen.has(key)) return [];
     seen.add(key);
-    const overlap = [...new Set(key.match(/[a-z]{4,}/g) || [])].filter((word) => words.has(word)).length;
-    const score = (item.category === category ? 3 : 0) + overlap;
-    return score ? [{ text: item.text, score }] : [];
-  }).sort((a, b) => b.score - a.score).slice(0, 3).map(({ text }) => text);
-  return related.length ? related : (seen.has(STARTERS[category].toLowerCase()) ? [] : [STARTERS[category]]);
+    const overlap = [...topicWords(key)].filter((word) => words.has(word)).length;
+    if (!overlap) return [];
+    return [{ text: item.text, score: overlap * 2 + Number(item.category === category) }];
+  }).sort((a, b) => b.score - a.score).slice(0, 3).map((item) => item.text);
+  if (related.length) return related;
+  const starter = starters[category];
+  return starter.toLowerCase() === text ? [] : [starter];
 }
 
-function confidenceDetails(value) {
-  const safe = Math.min(1, Math.max(0, Number(value) || 0));
-  if (safe >= .8) return [safe, "Strong grounding", "green"];
-  if (safe >= .55) return [safe, "Moderate grounding", "amber"];
-  return [safe, "Limited grounding", "red"];
-}
-
-function answerDetailsMarkup(answer) {
-  const scored = Number.isFinite(answer.grounding_confidence);
-  const [value, label, tone] = scored ? confidenceDetails(answer.grounding_confidence) : [0, "Grounding unscored", "neutral"];
+function answerMarkup(answer, notice, { inHistory = false } = {}) {
   const sources = Array.isArray(answer.sources) ? answer.sources : [];
   const paragraphs = answer.text.split(/\n[ \t]*\n/).map((text) => `<p>${escapeHtml(text)}</p>`).join("");
-  return `<div class="answer-details">
-    <div class="answer-text">${paragraphs}</div>
-    ${citationsMarkup(sources)}
-    <div class="confidence">
-      ${badge(scored ? `${label} · ${Math.round(value * 100)}%` : label, tone)}
-      <small>Source grounding is not medical certainty.</small>
+  const scored = Number.isFinite(answer.grounding_confidence);
+  const score = scored ? Math.min(1, Math.max(0, answer.grounding_confidence)) : null;
+  return `<article class="qa-answer" data-answer-id="${escapeHtml(answer.id || "")}">
+    ${inHistory ? "" : `<div class="qa-assistant-mark" aria-label="MedAssist">${icon("activity", 20)}</div>`}
+    <div class="qa-answer-content">
+      <div class="qa-answer-text">${paragraphs}</div>
+      ${sources.length ? `<details class="qa-sources"><summary>${icon("audit", 15)} Sources <span>${sources.length}</span></summary>
+        ${citationsMarkup(sources, { heading: false })}
+        ${scored ? `<p class="qa-grounding">Source grounding ${Math.round(score * 100)}% · ${score >= .8 ? "Strong" : score >= .55 ? "Moderate" : "Limited"}</p>` : ""}
+        <p class="qa-grounding">Source grounding is not medical certainty.</p>
+      </details>` : ""}
+      <div class="qa-answer-tools" role="group" aria-label="Answer actions">
+        ${RATINGS.map(([rating, label, symbol]) => {
+          const pressed = rating === answer.rating || (rating === "accuracy-concern" && Boolean(answer.accuracy_concern));
+          return `<button type="button" class="qa-icon-button qa-rating-${rating}" data-feedback="${rating}"
+            aria-label="${label}" title="${label}" aria-pressed="${pressed}">${icon(symbol, 17)}</button>`;
+        }).join("")}
+        <button class="qa-icon-button" type="button" data-action="retry" aria-label="Reuse question" title="Reuse question">${icon("refresh", 17)}</button>
+        ${notice?.answerId === answer.id ? `<span class="qa-feedback${notice.error ? " qa-feedback--error" : ""}" role="${notice.error ? "alert" : "status"}">${escapeHtml(notice.text)}</span>` : ""}
+      </div>
     </div>
-  </div>`;
-}
-
-function feedbackMarkup(answer, { history = false, demoRating = "", notice } = {}) {
-  const attribute = history ? "data-history-feedback" : "data-answer-feedback";
-  return `<fieldset class="feedback-control" ${history ? `data-history-answer="${escapeHtml(answer.id)}"` : ""}>
-    <legend>Rate this answer</legend>
-    <div class="feedback-control__choices">
-      ${FEEDBACK_OPTIONS.map(([rating, label, symbol]) => {
-        const pressed = rating === answer.rating || rating === demoRating
-          || (rating === "accuracy-concern" && Boolean(answer.accuracy_concern));
-        return `<button type="button" class="feedback-choice feedback-choice--${rating}" ${attribute}="${rating}" aria-pressed="${pressed}">
-          ${icon(symbol, 16)}<span>${label}</span>
-        </button>`;
-      }).join("")}
-    </div>
-    ${notice?.answerId && notice.answerId === answer.id ? `<p class="feedback-message feedback-message--${notice.tone}" role="${notice.tone === "error" ? "alert" : "status"}">
-      <strong>${escapeHtml(notice.title)}</strong>${notice.body ? ` <span>${escapeHtml(notice.body)}</span>` : ""}
-    </p>` : ""}
-  </fieldset>`;
-}
-
-function answerMarkup(answer, responseFeedback, notice) {
-  const feedbackLabel = FEEDBACK_OPTIONS.find(([rating]) => rating === responseFeedback)?.[1];
-  return `<article class="chat-message chat-message--assistant" data-answer-id="${escapeHtml(answer.id || "")}">
-    <header class="answer-header">
-      <span class="chat-message__avatar">${icon("spark", 18)}</span>
-      <strong>MedAssist</strong>
-      <time datetime="${escapeHtml(answer.created_at)}">${escapeHtml(formatDateTime(answer.created_at))}</time>
-    </header>
-    ${answerDetailsMarkup(answer)}
-    <footer class="answer-actions">
-      ${feedbackMarkup(answer, { demoRating: responseFeedback, notice })}
-      <button class="answer-retry" type="button" data-action="retry-answer">
-        ${icon("refresh", 15)}<span>Retry response</span>
-      </button>
-      ${feedbackLabel ? `<p class="feedback-confirmation" role="status">Feedback saved for this session · ${feedbackLabel}</p>` : ""}
-    </footer>
   </article>`;
 }
 
 export function mountPatientChat(container, context) {
-  const isDemo = Boolean(DEMO_DATA_ENABLED && context.isDemo);
-  const isPatient = context.user.role !== "doctor";
-  let messages = isDemo && isPatient ? structuredClone(demoPatientMessages) : [];
-  let history = isDemo && isPatient ? structuredClone(demoQuestionHistory) : [];
-  let bodyMapContext = isPatient ? readBodyMapContext(context.user.id, BODY_MAP_REGION_CATALOG) : null;
-  let tab = "ask";
   const account = context.user;
+  const isDemo = Boolean(DEMO_DATA_ENABLED && context.isDemo);
+  const isPatient = account.role === "patient";
   const restored = returningDrafts.get(account);
   returningDrafts.delete(account);
-  let category = restored?.category || "Symptoms";
-  let responseFeedback = "";
-  let draftText = restored?.text || "";
-  let excludeMap = false;
-  let historySearch = "";
-  let historyStatus = "all";
-  let historyCategory = "all";
-  let feedback = null;
-  let busy = false;
   const routeRequests = new AbortController();
-
-  function tabsMarkup() {
-    return `<div class="view-tabs" role="tablist" aria-label="Question workspace"><button type="button" role="tab" data-tab="ask" aria-selected="${tab === "ask"}" tabindex="${tab === "ask" ? "0" : "-1"}" class="${tab === "ask" ? "is-active" : ""}">Ask a question</button><button type="button" role="tab" data-tab="history" aria-selected="${tab === "history"}" tabindex="${tab === "history" ? "0" : "-1"}" class="${tab === "history" ? "is-active" : ""}">My submissions <span>${history?.length || 0}</span></button></div>`;
-  }
+  const title = "My questions";
+  let draft = restored?.draft ?? "";
+  let messages = restored?.messages ?? (isDemo && isPatient ? structuredClone(demoPatientMessages) : []);
+  let history = isDemo && isPatient ? structuredClone(demoQuestionHistory) : [];
+  let bodyMap = isPatient ? readBodyMapContext(account.id, BODY_MAP_REGION_CATALOG) : null;
+  let excludeMap = context.navigationState?.bodyMapAttached ? false : (restored?.excludeMap ?? false);
+  let busy = false;
+  let submitted = null;
+  let loadingHistory = !isDemo;
+  let historyError = "";
+  let view = "conversation";
+  let notice = null;
+  let mapDetailsOpen = false;
+  let historyQuery = "";
+  let historyStatus = "";
+  let historyCategory = "";
+  const openRows = new Set();
+  const openSources = new Set();
+  let savingRating = false;
 
   function relatedMarkup() {
-    const questions = isDemo
-      ? (demoRelatedQuestions[category] || []).filter((question) => question.toLowerCase() !== draftText.trim().toLowerCase())
-      : relatedQuestions(history, category, draftText);
-    return questions.length ? `<section class="related-questions" aria-labelledby="related-title">
-      <h2 id="related-title">Related questions</h2><div>${questions.map((question) => `<button type="button" data-related-question="${escapeHtml(question)}">${escapeHtml(question)}<span aria-hidden="true">→</span></button>`).join("")}</div>
-    </section>` : "";
+    const questions = relatedQuestions(history, isPatient ? "patient" : "doctor", draft);
+    return questions.map((question) => `<button type="button" data-related-question="${escapeHtml(question)}"><span>${escapeHtml(question)}</span>${icon("arrow-up-right", 14)}</button>`).join("");
   }
 
-  function refreshRelatedQuestions() {
-    const historyCount = container.querySelector('[data-tab="history"] span');
-    if (historyCount) historyCount.textContent = String(history?.length || 0);
-    const related = container.querySelector("#related-questions");
-    if (related) related.innerHTML = relatedMarkup();
+  function attachmentMarkup() {
+    if (!isPatient) return "";
+    if (!bodyMap) return `<button type="button" class="qa-attach" data-action="open-body-map" title="Attach body map" aria-label="Attach body map"${busy ? " disabled" : ""}>${icon("paperclip", 17)}<span>Body map</span></button>`;
+    const count = bodyMap.areas.length;
+    return `<details class="qa-attachment"${mapDetailsOpen ? " open" : ""}>
+      <summary>${icon("body", 17)} Body map <span>${excludeMap ? "Excluded" : `${count} area${count === 1 ? "" : "s"}`}</span></summary>
+      <div class="qa-attachment-details">
+        <p>Attached until removed or replaced.</p>
+        <ul>${bodyMap.areas.map((area) => `<li><strong>${escapeHtml(area.region)}</strong><span>${escapeHtml(area.painType)} · ${area.severity}/10 · ${escapeHtml(area.duration)}</span></li>`).join("")}</ul>
+        <label class="qa-include"><input id="exclude-body-map" type="checkbox"${excludeMap ? " checked" : ""}${busy ? " disabled" : ""}> Exclude from this question</label>
+        <div class="qa-attachment-actions"><button type="button" data-action="open-body-map"${busy ? " disabled" : ""}>Edit map</button><button type="button" data-action="remove-body-map"${busy ? " disabled" : ""}>Remove</button></div>
+      </div>
+    </details>`;
   }
 
-  function bodyMapContextMarkup() {
-    if (!bodyMapContext) return "";
-    return `<section class="chat-body-context" aria-labelledby="body-context-title"><header><span class="chat-body-context__icon" aria-hidden="true">${icon("body", 20)}</span><div><p class="step-label">Attached</p><h2 id="body-context-title">Body map</h2><span>${bodyMapContext.areas.length} area${bodyMapContext.areas.length === 1 ? "" : "s"} · ${escapeHtml(relativeTime(bodyMapContext.createdAt))}</span></div><button class="text-button" type="button" data-action="remove-body-context">Remove</button></header><div class="chat-body-context__areas">${bodyMapContext.areas.map((area) => `<article><div><strong>${escapeHtml(area.region)}</strong><span>${escapeHtml(area.painType)} · ${escapeHtml(area.duration)}</span></div>${badge(`${area.severity}/10`, area.severity >= 8 ? "red" : area.severity >= 5 ? "amber" : "teal")}</article>`).join("")}</div><footer>${icon("activity", 15)}<span>Stays attached for subsequent questions until removed or replaced.</span></footer></section>`;
+  function questionMarkup(question) {
+    return `<div class="qa-question"><p>${escapeHtml(question.text)}</p>
+      ${question.bodyMapAreas ? `<small>${icon("body", 14)} Body map · ${question.bodyMapAreas} area${question.bodyMapAreas === 1 ? "" : "s"}</small>` : ""}
+    </div>`;
   }
 
-  function patientQuestionMarkup(message) {
-    return `<article class="chat-message chat-message--patient"><div class="chat-message__content"><div class="message-meta"><strong>You</strong><span>${escapeHtml(formatDateTime(message.created_at))}</span></div><p>${escapeHtml(message.text)}</p>${message.bodyMapAreas ? `<div class="message-attachment">${icon("body", 15)}<span>Body map attached · ${message.bodyMapAreas} area${message.bodyMapAreas === 1 ? "" : "s"}</span></div>` : ""}</div></article>`;
-  }
-
-  function askMarkup() {
-    const conversation = messages.map((message) => {
-      if (message.kind === "answer") return answerMarkup(message.answer, isDemo ? responseFeedback : "", feedback);
-      if (message.kind === "notice") return `<div class="chat-system-note">${icon("activity", 18)}<span>${escapeHtml(message.text)}</span></div>`;
-      return patientQuestionMarkup(message);
+  function conversationMarkup() {
+    const transcript = messages.map((message) => {
+      if (message.kind === "answer") return answerMarkup(message.answer, notice);
+      if (message.kind === "notice") return `<p class="qa-outcome">${escapeHtml(message.text)}</p>`;
+      return questionMarkup(message);
     }).join("");
-    return `
-      <aside class="chat-safety" aria-label="Medical safety">
-        ${icon("shield", 19)}
-        <p><strong>Educational information only.</strong> Answers do not provide diagnosis or personal treatment advice.
-          For severe, life-threatening, or rapidly worsening symptoms, contact local emergency services.</p>
-      </aside>
-      ${feedback && !feedback.answerId ? statusBanner({ ...feedback, transient: feedback.tone === "info" || feedback.tone === "success" }) : ""}
-      ${bodyMapContextMarkup()}
-      ${conversation || busy ? `<section class="conversation" aria-label="Question and answer conversation" aria-live="polite">
-        ${conversation}
-        ${busy ? '<div class="chat-typing" role="status"><span class="spinner"></span><span>Checking local evidence…</span></div>' : ""}
-      </section>` : ""}
-      <form class="composer" id="question-form">
-        <div class="composer__header">
-          <label for="patient-question">Your question</label>
-          <label class="composer-category" for="question-category">
-            <span>Category</span>
-            <select id="question-category">${CATEGORIES.map((item) => `<option${category === item ? " selected" : ""}>${item}</option>`).join("")}</select>
-          </label>
-        </div>
-        <textarea id="patient-question" rows="3" placeholder="${bodyMapContext ? "What would you like to understand about these details?" : "Ask a general health question"}" maxlength="1200"${busy ? " disabled" : ""}>${escapeHtml(draftText)}</textarea>
-        ${bodyMapContext ? `<label class="permission-check">
-          <input id="exclude-body-map" type="checkbox"${excludeMap ? " checked" : ""}>
-          <span><strong>Exclude the body map from this question</strong>
-            <span>${bodyMapContext.areas.length > MAX_QUESTION_MAP_AREAS
-              ? `A question can include up to ${MAX_QUESTION_MAP_AREAS} areas. Edit the map to include it.`
-              : `${bodyMapContext.areas.length} selected area${bodyMapContext.areas.length === 1 ? "" : "s"}`}</span></span>
-        </label>` : ""}
-        ${isDemo ? "" : `<label class="permission-check">
-          <input id="external-approval" type="checkbox" aria-labelledby="approval-label" aria-describedby="approval-detail">
-          <span>
-            <strong id="approval-label">Allow one request to Groq</strong>
-            <span id="approval-detail">Send this general, non-identifying question and limited local evidence for one answer. Your identity, body map, history, and notes stay in MedAssist.</span>
-          </span>
-        </label>`}
-        <div class="composer__footer">
-          <div class="composer__meta">
-            <span id="question-count">${draftText.length}/1200</span>
-            <span class="composer__shortcut">Shift + Enter for a new line</span>
+    return `<div class="qa-column${transcript || busy ? " qa-column--active" : ""}">
+      ${transcript || busy ? `<section class="qa-transcript" aria-label="Conversation" aria-live="polite">${transcript}
+        ${submitted ? questionMarkup(submitted) : ""}${busy ? '<p class="qa-outcome" role="status"><span class="qa-progress"></span> Checking local evidence…</p>' : ""}
+      </section>` : `<div class="qa-welcome"><h2>What would you like to understand?</h2></div>`}
+      <div class="qa-composer-dock">
+        ${notice && !notice.answerId ? `<p class="qa-notice" role="${notice.error ? "alert" : "status"}">${escapeHtml(notice.text)}</p>` : ""}
+        <form id="question-form" class="qa-composer" aria-describedby="question-safety">
+          <label class="sr-only" for="patient-question">Your question</label>
+          <textarea id="patient-question" rows="2" maxlength="1200" placeholder="Ask a general health question"${busy ? " disabled" : ""}>${escapeHtml(draft)}</textarea>
+          <div class="qa-composer-tools">${attachmentMarkup()}
+            ${transcript && !busy ? `<details class="qa-quick-prompts"><summary class="qa-icon-button" aria-label="Suggested questions" title="Suggested questions">${icon("spark", 17)}</summary><div class="qa-related" id="qa-related">${relatedMarkup()}</div></details>` : ""}
+            <span class="qa-limit" id="question-count"${draft.length < 1050 ? " hidden" : ""}>${draft.length}/1200</span>
+            <button class="qa-send" type="submit" aria-label="Send question" title="Send question"${!draft.trim() || busy ? " disabled" : ""}>${icon("arrow-up", 22)}</button>
           </div>
-          <button class="button button--primary" type="submit"${!draftText.trim() || busy ? " disabled" : ""}>
-            <span>${busy ? "Checking…" : "Ask MedAssist"}</span><span aria-hidden="true">↑</span>
-          </button>
-        </div>
-      </form>
-      <div id="related-questions">${relatedMarkup()}</div>`;
+        </form>
+        <p class="qa-safety" id="question-safety"><strong>Educational only.</strong> No diagnosis or personal treatment advice. For severe or rapidly worsening symptoms, contact local emergency services.</p>
+      </div>
+      ${!transcript && !busy ? `<div class="qa-related" id="qa-related" aria-label="Suggested questions">${relatedMarkup()}</div>` : ""}
+    </div>`;
+  }
+
+  function historyRows() {
+    if (loadingHistory) return '<p class="qa-empty" role="status">Loading questions…</p>';
+    if (historyError) return `<p class="qa-empty" role="alert">${escapeHtml(historyError)}</p><button class="qa-text-button" data-action="reload-history" type="button">Try again</button>`;
+    const search = historyQuery.trim().toLowerCase();
+    const matching = history.filter((item) => (!search || item.text.toLowerCase().includes(search)) &&
+      (!historyStatus || item.status === historyStatus) && (!historyCategory || item.category === historyCategory));
+    if (!matching.length) return `<p class="qa-empty">${history.length ? "No matching questions." : "No questions yet."}</p>`;
+    return matching.map((item) => `<details class="qa-history-row" data-history-row="${escapeHtml(item.id)}"${openRows.has(item.id) ? " open" : ""}>
+      <summary><span class="qa-history-question">${escapeHtml(item.text)}</span>
+        <time datetime="${escapeHtml(item.created_at)}" title="${escapeHtml(formatDateTime(item.created_at))}">${escapeHtml(relativeTime(item.created_at))}</time>
+        ${icon("chevron", 15)}
+      </summary>
+      <div class="qa-history-detail"><p class="qa-history-meta">${escapeHtml(item.category || "General")} · <span>${escapeHtml(titleCase(item.status))}</span></p>
+        ${item.reason ? `<p class="qa-outcome">${escapeHtml(item.reason)}</p>` : ""}
+        ${item.answer ? answerMarkup(item.answer, notice, { inHistory: true }) : `<button class="qa-text-button" type="button" data-reuse-id="${escapeHtml(item.id)}">Reuse question</button>`}
+      </div>
+    </details>`).join("");
   }
 
   function historyMarkup() {
-    if (!isDemo && history === null) return `${statusBanner({ title: "Submission history unavailable", body: "Check the service and reload." })}${emptyState("History could not be loaded", "Check the connection and try reloading this page.")}`;
-    if (!isDemo && Array.isArray(history) && history.length === 0) return emptyState("No submission history", "Your submitted questions will appear here.");
-    const query = historySearch.trim().toLowerCase();
-    const filtered = history.filter((item) => (historyStatus === "all" || item.status === historyStatus) && (historyCategory === "all" || item.category === historyCategory) && (!query || item.text.toLowerCase().includes(query)));
-    const cards = filtered.map((item) => {
-      const { answer } = item;
-      return `<article>
-        <div class="submission-meta">
-          <span class="status-dot status-dot--${item.status}"><span aria-hidden="true"></span>${escapeHtml(titleCase(item.status))}</span>
-          ${badge(item.category || "General", "neutral")}
-          ${item.bodyMapAreas ? badge(`Body map · ${item.bodyMapAreas}`, "teal") : ""}
-        </div>
-        <h3>${escapeHtml(item.text)}</h3>
-        <time datetime="${escapeHtml(item.created_at)}">${escapeHtml(relativeTime(item.created_at))}</time>
-        ${item.reason ? `<p>${escapeHtml(item.reason)}</p>` : ""}
-        ${answer ? `<div class="submission-answer">
-          ${answerDetailsMarkup(answer)}
-          <div class="answer-actions">${feedbackMarkup(answer, { history: true, notice: feedback })}</div>
-        </div>` : ""}
-      </article>`;
-    }).join("");
-    const list = cards ? `<div class="submission-list">${cards}</div>`
-      : emptyState("No matching submissions", "Try a different search, status, or category.");
-    return `${feedback && !feedback.answerId ? statusBanner({ ...feedback, transient: feedback.tone === "success" }) : ""}<section class="content-section submission-history"><div class="section-heading"><div><h2>My submissions</h2><p>${filtered.length} of ${history.length} shown</p></div></div><div class="toolbar"><label class="search-field">${icon("search")}<span class="sr-only">Search submissions</span><input id="history-search" type="search" value="${escapeHtml(historySearch)}" placeholder="Search questions"></label><label class="filter-field"><span>Status</span><select id="history-status"><option value="all">All statuses</option><option value="pending"${historyStatus === "pending" ? " selected" : ""}>Pending</option>${["answered", "abstained", "failed"].map((status) => `<option value="${status}"${historyStatus === status ? " selected" : ""}>${titleCase(status)}</option>`).join("")}</select></label><label class="filter-field"><span>Category</span><select id="history-category"><option value="all">All categories</option>${CATEGORIES.map((item) => `<option value="${item}"${historyCategory === item ? " selected" : ""}>${item}</option>`).join("")}</select></label></div><div id="history-results">${list}</div></section>`;
+    return `<section class="qa-history" aria-label="Question history">
+      <div class="qa-history-filters">
+        <label class="qa-search">${icon("search", 17)}<span class="sr-only">Search question history</span><input type="search" id="history-search" placeholder="Search questions" value="${escapeHtml(historyQuery)}"></label>
+        <label><span class="sr-only">Category</span><select id="history-category"><option value="">All categories</option>${QUESTION_CATEGORIES.map((name) => `<option${name === historyCategory ? " selected" : ""}>${name}</option>`).join("")}</select></label>
+        <label><span class="sr-only">Status</span><select id="history-status"><option value="">All statuses</option>${["pending", "answered", "abstained", "failed"].map((status) => `<option value="${status}"${status === historyStatus ? " selected" : ""}>${titleCase(status)}</option>`).join("")}</select></label>
+      </div>
+      <div id="qa-history-results">${historyRows()}</div>
+    </section>`;
   }
 
-  function render() {
-    const count = bodyMapContext?.areas.length || 0;
-    const mapLabel = count ? `Edit body map, ${count} selected area${count === 1 ? "" : "s"}` : "Open body map";
-    const headerActions = `<button class="button button--secondary body-map-launcher${count ? " has-selection" : ""}" type="button"${busy ? " disabled" : ""} data-action="open-body-map" aria-label="${mapLabel}">${bodyMapSummaryIcon(bodyMapContext)}<span>Body map</span>${count ? `<strong>${count}</strong>` : ""}</button>`;
-    container.innerHTML = `<div class="content-page chat-page">${pageHeader({ title: isPatient ? "Chatbot" : "My questions", actions: isPatient ? headerActions : "" })}${tabsMarkup()}${tab === "ask" ? askMarkup() : historyMarkup()}</div>`;
-    bind();
+  function render({ focus = false, scroll = false } = {}) {
+    container.innerHTML = `<div class="qa-workspace">
+      <header class="qa-topbar"><h1>${title}</h1>
+        <button class="qa-history-toggle" type="button" data-action="toggle-history">${icon(view === "history" ? "chat" : "audit", 18)}${view === "history" ? "Conversation" : "History"}</button>
+      </header>
+      ${view === "history" ? historyMarkup() : conversationMarkup()}
+      ${isDemo ? "" : `<dialog id="question-permission" class="qa-permission" aria-labelledby="qa-permission-title" aria-describedby="qa-permission-detail">
+        <form method="dialog">
+          <h2 id="qa-permission-title">Send this question?</h2>
+          <p id="qa-permission-detail">Groq receives this question and limited local evidence for one answer. Keep personal identifiers out. Your identity, body map, history and notes stay in MedAssist.</p>
+          <div><button value="cancel" class="qa-cancel" autofocus>Cancel</button><button value="send" class="qa-confirm">Allow and send</button></div>
+        </form>
+      </dialog>`}
+    </div>`;
+    synchronizeDetails();
+    if (focus) container.querySelector("#patient-question")?.focus({ preventScroll: true });
+    if (scroll) container.querySelector(".qa-transcript")?.lastElementChild?.scrollIntoView({ block: "nearest" });
   }
 
-  function bind() {
-    container.querySelector('[data-action="open-body-map"]')?.addEventListener("click", () => {
-      returningDrafts.set(account, { text: draftText, category });
-      context.navigate("/patient/body-map?return=chat");
+  function synchronizeDetails() {
+    container.querySelectorAll("[data-answer-id]").forEach((answer) => {
+      const sources = answer.querySelector(".qa-sources");
+      if (sources) sources.open = openSources.has(answer.dataset.answerId);
     });
-    container.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => { tab = button.dataset.tab; feedback = null; render(); }));
-    const input = container.querySelector("#patient-question");
-    const form = container.querySelector("#question-form");
-    input?.addEventListener("input", () => {
-      draftText = input.value;
-      container.querySelector("#question-count").textContent = `${draftText.length}/1200`;
-      form.querySelector('button[type="submit"]').disabled = !draftText.trim() || busy;
-      const approval = container.querySelector("#external-approval");
-      if (approval) approval.checked = false;
-      refreshRelatedQuestions();
-    });
-    input?.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
-    container.querySelector("#exclude-body-map")?.addEventListener("change", (event) => {
-      excludeMap = event.target.checked;
-      const approval = container.querySelector("#external-approval");
-      if (approval) approval.checked = false;
-    });
-    form?.addEventListener("submit", (event) => submit(event, input.value.trim()));
-    container.querySelector("#question-category")?.addEventListener("change", (event) => { category = event.target.value; render(); requestAnimationFrame(() => container.querySelector("#patient-question")?.focus()); });
-    container.querySelector('[data-action="remove-body-context"]')?.addEventListener("click", () => {
-      bodyMapContext = null;
-      clearBodyMapContext(context.user.id);
-      feedback = { tone: "info", title: "Body map removed", body: "New questions will no longer include the body-map details." };
-      render();
-    });
-    container.querySelector("#related-questions")?.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-related-question]");
-      if (!button) return;
-      input.value = button.dataset.relatedQuestion;
-      input.dispatchEvent(new Event("input"));
-      input.focus();
-    });
-    container.querySelector("#history-search")?.addEventListener("input", (event) => { historySearch = event.target.value; render(); requestAnimationFrame(() => { const searchInput = container.querySelector("#history-search"); searchInput?.focus(); searchInput?.setSelectionRange(historySearch.length, historySearch.length); }); });
-    container.querySelector("#history-status")?.addEventListener("change", (event) => { historyStatus = event.target.value; render(); });
-    container.querySelector("#history-category")?.addEventListener("change", (event) => { historyCategory = event.target.value; render(); });
-    container.querySelectorAll("[data-answer-feedback]").forEach((button) => button.addEventListener("click", () => {
-      const card = button.closest("[data-answer-id]");
-      if (isDemo) { responseFeedback = button.dataset.answerFeedback; render(); return; }
-      if (card?.dataset.answerId) saveFeedback(card.dataset.answerId, button.dataset.answerFeedback, button);
-    }));
-    container.querySelectorAll("[data-history-feedback]").forEach((button) => button.addEventListener("click", () => {
-      const answerId = button.closest("[data-history-answer]")?.dataset.historyAnswer;
-      if (!answerId) return;
-      if (isDemo) { feedback = { answerId, tone: "success", title: "Feedback saved", body: "Demo feedback is kept for this session." }; return render(); }
-      saveFeedback(answerId, button.dataset.historyFeedback, button);
-    }));
-    container.querySelectorAll('[data-action="retry-answer"]').forEach((button) => button.addEventListener("click", () => {
-      const targetId = button.closest("[data-answer-id]")?.dataset.answerId;
-      const answer = messages.find((message) => message.kind === "answer" && message.answer.id === targetId)?.answer;
-      const previous = messages.find((message) => message.kind === "question" && message.id === answer?.question_id);
-      if (previous) draftText = previous.text;
-      tab = "ask"; feedback = { tone: "info", title: "Review before resubmitting", body: "The question is back in the composer. Submit it again only if you want a new request." };
-      render(); container.querySelector("#patient-question")?.focus();
-    }));
   }
 
-  async function submit(event, text) {
-    event.preventDefault();
+  function refreshHistoryRows() {
+    const target = container.querySelector("#qa-history-results");
+    if (!target) return;
+    target.innerHTML = historyRows();
+    synchronizeDetails();
+  }
+
+  function updateDraft(value) {
+    draft = value;
+    const composer = container.querySelector(".qa-composer");
+    if (!composer) return;
+    const count = composer.querySelector("#question-count");
+    count.hidden = draft.length < 1050;
+    count.textContent = `${draft.length}/1200`;
+    composer.querySelector(".qa-send").disabled = !draft.trim() || busy;
+    const suggestions = container.querySelector("#qa-related");
+    if (suggestions) suggestions.innerHTML = relatedMarkup();
+  }
+
+  function reuseQuestion(text) {
     if (!text || busy) return;
-    const includedMap = excludeMap ? null : bodyMapContext;
-    feedback = null;
-    if (includedMap?.areas.length > MAX_QUESTION_MAP_AREAS) {
-      feedback = { tone: "warning", title: "Too many attached areas", body: `Edit the map to at most ${MAX_QUESTION_MAP_AREAS} areas or exclude it for this question.` };
-      render();
-      container.querySelector("#exclude-body-map")?.focus();
-      return;
-    }
-    if (!isDemo && !container.querySelector("#external-approval")?.checked) {
-      feedback = { tone: "warning", title: "Permission required", body: "Confirm permission for this one submission before asking." }; render(); return;
-    }
-    if (isDemo) {
-      busy = true; render(); await delay(250);
-      const created_at = new Date().toISOString();
-      const bodyMapAreas = includedMap?.areas.length || 0;
-      messages.push({ id: `q-${Date.now()}`, kind: "question", text, created_at, bodyMapAreas }, { id: `n-${Date.now()}`, kind: "notice", text: "No answer was generated in demo mode.", created_at });
-      history.unshift({ id: `history-${Date.now()}`, category, text, status: "pending", created_at, helpful: null, bodyMapAreas });
-      draftText = ""; excludeMap = false; busy = false; render(); container.querySelector("#patient-question")?.focus(); return;
-    }
-    busy = true; render();
+    view = "conversation";
+    draft = text;
+    notice = null;
+    render({ focus: true });
+  }
+
+  async function ask() {
+    const text = draft.trim();
+    if (!text || busy) return;
+    const includedMap = excludeMap ? null : bodyMap;
+    const category = inferQuestionCategory(text);
+    const bodyMapAreas = includedMap?.areas.length ?? 0;
+    // A single explicit permission confirmation is consumed by this request.
+    busy = true;
+    notice = null;
+    submitted = { text, bodyMapAreas };
+    render({ scroll: true });
     try {
-      const mapPayload = includedMap ? {
-        created_at: includedMap.createdAt,
-        areas: includedMap.areas.map(({ id, region, painType, severity, duration }) => ({ id, region, pain_type: painType, severity, duration })),
-      } : undefined;
-      const result = await api.askQuestion({ request_id: crypto.randomUUID(), text, category, ...(mapPayload ? { body_map: mapPayload } : {}), external_ok: true });
-      if (routeRequests.signal.aborted) return;
-      const q = result.question;
-      messages.push({ id: q.id, kind: "question", text: q.text, created_at: q.created_at, bodyMapAreas: mapPayload?.areas.length || 0 });
-      if (result.answer) messages.push({ id: result.answer.id, kind: "answer", answer: result.answer });
-      else messages.push({ id: `n-${q.id}`, kind: "notice", text: result.reason || "No supported answer was available." });
-      history = [{ ...q, answer: result.answer, reason: result.reason, status: q.status }, ...(Array.isArray(history) ? history : [])];
-      draftText = ""; excludeMap = false; busy = false; tab = "ask"; feedback = result.answer ? null : { tone: "info", title: "No answer generated", body: result.reason || "The evidence did not support an answer." };
+      if (isDemo) {
+        const id = crypto.randomUUID();
+        const created_at = new Date().toISOString();
+        messages.push(
+          { id, kind: "question", text, created_at, bodyMapAreas },
+          { kind: "notice", text: "No answer was generated in demo mode." },
+        );
+        history.unshift({ id, text, category, status: "pending", created_at, bodyMapAreas });
+      } else {
+        const mapPayload = includedMap ? {
+          created_at: includedMap.createdAt,
+          areas: includedMap.areas.map(({ id, region, painType, severity, duration }) => ({ id, region, pain_type: painType, severity, duration })),
+        } : undefined;
+        const result = await api.askQuestion({
+          request_id: crypto.randomUUID(), text, category, external_ok: true,
+          ...(mapPayload ? { body_map: mapPayload } : {}),
+        });
+        if (routeRequests.signal.aborted) return;
+        const question = result.question;
+        messages.push({ ...question, kind: "question", bodyMapAreas });
+        if (result.answer) messages.push({ kind: "answer", answer: result.answer });
+        else messages.push({ kind: "notice", text: result.reason || "No supported answer was available." });
+        history = [{ ...question, answer: result.answer, reason: result.reason }, ...history.filter(({ id }) => id !== question.id)];
+      }
+      draft = "";
+      excludeMap = false;
     } catch (error) {
       if (routeRequests.signal.aborted) return;
-      await loadHistory().catch(() => {});
+      notice = { error: true, text: describeApiError(error) };
+      void loadHistory();
+    } finally {
+      submitted = null;
       busy = false;
-      feedback = { tone: "error", title: "Question could not be completed", body: describeApiError(error) };
-    }
-    if (!routeRequests.signal.aborted) {
-      render(); container.querySelector("#patient-question")?.focus({ preventScroll: true });
+      if (!routeRequests.signal.aborted) render({ focus: view === "conversation", scroll: true });
     }
   }
 
-  async function saveFeedback(answerId, clicked, button) {
-    if (busy) return;
-    const saved = history?.find((item) => item.answer?.id === answerId)?.answer;
-    const visible = messages.find((item) => item.kind === "answer" && item.answer.id === answerId)?.answer;
+  async function saveFeedback(answerId, rating) {
+    if (savingRating) return;
+    const saved = history.find((item) => item.answer?.id === answerId)?.answer;
+    const visible = messages.find((item) => item.answer?.id === answerId)?.answer;
     const current = saved || visible;
     if (!current) return;
     const usefulness = current.rating === "accuracy-concern" ? null : current.rating;
     const concern = Boolean(current.accuracy_concern || current.rating === "accuracy-concern");
-    const nextUsefulness = clicked === "accuracy-concern" ? usefulness : (usefulness === clicked ? null : clicked);
-    const nextConcern = clicked === "accuracy-concern" ? !concern : concern;
+    const nextUsefulness = rating === "accuracy-concern" ? usefulness : (usefulness === rating ? null : rating);
+    const nextConcern = rating === "accuracy-concern" ? !concern : concern;
     const body = { rating: nextUsefulness || (nextConcern ? "accuracy-concern" : null), accuracy_concern: nextConcern };
-    busy = true;
+    savingRating = true;
     try {
-      if (!body.rating) await api.deleteFeedback(answerId);
-      else if (current.rating) await api.updateFeedback(answerId, body);
-      else await api.createFeedback(answerId, body);
+      if (!isDemo) {
+        if (!body.rating) await api.deleteFeedback(answerId);
+        else if (current.rating) await api.updateFeedback(answerId, body);
+        else await api.createFeedback(answerId, body);
+      }
       if (saved) Object.assign(saved, body);
       if (visible) Object.assign(visible, body);
-      feedback = { answerId, tone: "success", title: "Feedback saved" };
+      notice = { answerId, text: isDemo ? "Saved for this session" : "Saved" };
     } catch (error) {
-      feedback = { answerId, tone: "error", title: "Feedback not saved", body: describeApiError(error) };
+      notice = { answerId, error: true, text: describeApiError(error) };
     } finally {
-      busy = false;
+      savingRating = false;
       if (!routeRequests.signal.aborted) {
-        const restoreFocus = document.activeElement === button;
+        const restore = document.activeElement?.dataset.feedback === rating;
         render();
-        if (restoreFocus) {
-          const id = CSS.escape(answerId);
-          const action = `[data-answer-id="${id}"] [data-answer-feedback="${clicked}"]`;
-          const historyAction = `[data-history-answer="${id}"] [data-history-feedback="${clicked}"]`;
-          container.querySelector(`${action}, ${historyAction}`)?.focus({ preventScroll: true });
-        }
+        if (restore) container.querySelector(`[data-answer-id="${CSS.escape(answerId)}"] [data-feedback="${rating}"]`)?.focus({ preventScroll: true });
       }
     }
   }
 
   async function loadHistory() {
-    const items = await api.getQuestions({ signal: routeRequests.signal });
-    history = items.map((item) => ({ ...item.question, answer: item.answer, reason: item.reason }));
+    loadingHistory = true;
+    historyError = "";
+    refreshHistoryRows();
+    try {
+      const items = await api.getQuestions({ signal: routeRequests.signal });
+      if (!routeRequests.signal.aborted) {
+        const latest = items.map((item) => ({ ...item.question, answer: item.answer, reason: item.reason }));
+        // A request can complete while the initial history read is in flight.
+        const present = new Set(latest.map(({ id }) => id));
+        history = [...history.filter(({ id }) => !present.has(id)), ...latest];
+      }
+    } catch (error) {
+      if (!routeRequests.signal.aborted) historyError = describeApiError(error);
+    } finally {
+      loadingHistory = false;
+      if (!routeRequests.signal.aborted) {
+        refreshHistoryRows();
+        const related = container.querySelector("#qa-related");
+        if (related) related.innerHTML = relatedMarkup();
+      }
+    }
   }
+
+  container.addEventListener("submit", (event) => {
+    if (event.target.id !== "question-form") return;
+    event.preventDefault();
+    if (!draft.trim() || busy) return;
+    if (!excludeMap && bodyMap?.areas.length > MAX_QUESTION_MAP_AREAS) {
+      notice = { error: true, text: `Attach up to ${MAX_QUESTION_MAP_AREAS} areas. Edit the map or exclude it from this question.` };
+      mapDetailsOpen = true;
+      render();
+      container.querySelector("#exclude-body-map")?.focus();
+      return;
+    }
+    if (isDemo) {
+      void ask();
+      return;
+    }
+    const dialog = container.querySelector("#question-permission");
+    if (dialog.open) return;
+    dialog.returnValue = "";
+    dialog.addEventListener("close", () => {
+      if (!routeRequests.signal.aborted && dialog.returnValue === "send") void ask();
+    }, { once: true });
+    dialog.showModal();
+  }, { signal: routeRequests.signal });
+  container.addEventListener("keydown", (event) => {
+    if (event.target.id === "patient-question" && event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      event.target.form.requestSubmit();
+    }
+  }, { signal: routeRequests.signal });
+  container.addEventListener("input", (event) => {
+    if (event.target.id === "patient-question") updateDraft(event.target.value);
+    if (event.target.id === "history-search") {
+      historyQuery = event.target.value;
+      refreshHistoryRows();
+    }
+  }, { signal: routeRequests.signal });
+  container.addEventListener("change", (event) => {
+    if (event.target.id === "history-status") {
+      historyStatus = event.target.value;
+      refreshHistoryRows();
+    } else if (event.target.id === "history-category") {
+      historyCategory = event.target.value;
+      refreshHistoryRows();
+    } else if (event.target.id === "exclude-body-map") {
+      excludeMap = event.target.checked;
+      const summary = container.querySelector(".qa-attachment summary span");
+      if (summary) summary.textContent = excludeMap ? "Excluded" : `${bodyMap.areas.length} area${bodyMap.areas.length === 1 ? "" : "s"}`;
+    }
+  }, { signal: routeRequests.signal });
+  container.addEventListener("toggle", (event) => {
+    const target = event.target;
+    if (target.dataset.historyRow) {
+      if (target.open) openRows.add(target.dataset.historyRow);
+      else openRows.delete(target.dataset.historyRow);
+    } else if (target.classList.contains("qa-attachment")) {
+      mapDetailsOpen = target.open;
+    } else if (target.classList.contains("qa-sources")) {
+      const answerId = target.closest("[data-answer-id]").dataset.answerId;
+      if (target.open) openSources.add(answerId);
+      else openSources.delete(answerId);
+    }
+  }, { capture: true, signal: routeRequests.signal });
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const action = button.dataset.action;
+    if (action === "toggle-history") {
+      view = view === "history" ? "conversation" : "history";
+      render();
+      container.querySelector(view === "history" ? "#history-search" : ".qa-history-toggle")?.focus();
+    } else if (action === "open-body-map") {
+      returningDrafts.set(account, { draft, messages, excludeMap });
+      context.navigate(bodyMapOnboardingPath(account) ? "/patient/body-map?onboarding=1&return=chat" : "/patient/body-map?return=chat");
+    } else if (action === "remove-body-map") {
+      bodyMap = null;
+      excludeMap = false;
+      mapDetailsOpen = false;
+      clearBodyMapContext(account.id);
+      render({ focus: true });
+    } else if (action === "reload-history") {
+      void loadHistory();
+    } else if (button.dataset.relatedQuestion) {
+      const input = container.querySelector("#patient-question");
+      input.value = button.dataset.relatedQuestion;
+      updateDraft(input.value);
+      const prompts = container.querySelector(".qa-quick-prompts");
+      if (prompts) prompts.open = false;
+      input.focus();
+    } else if (button.dataset.reuseId) {
+      reuseQuestion(history.find((item) => item.id === button.dataset.reuseId)?.text);
+    } else if (action === "retry" || button.dataset.feedback) {
+      const answerId = button.closest("[data-answer-id]").dataset.answerId;
+      if (button.dataset.feedback) void saveFeedback(answerId, button.dataset.feedback);
+      else {
+        const item = history.find((entry) => entry.answer?.id === answerId);
+        const answer = messages.find((message) => message.answer?.id === answerId)?.answer;
+        reuseQuestion(item?.text || messages.find((message) => message.id === answer?.question_id)?.text);
+      }
+    }
+  }, { signal: routeRequests.signal });
 
   render();
   if (restored) requestAnimationFrame(() => requestAnimationFrame(() => {
     if (!routeRequests.signal.aborted) container.querySelector("#patient-question")?.focus({ preventScroll: true });
   }));
-  if (!isDemo) loadHistory().then(() => {
-    if (routeRequests.signal.aborted) return;
-    if (tab === "history") render();
-    else refreshRelatedQuestions();
-  }).catch((error) => {
-    if (routeRequests.signal.aborted) return;
-    history = null;
-    feedback = { tone: "warning", title: "History unavailable", body: describeApiError(error) };
-    if (!busy) render();
-  });
-  return () => routeRequests.abort();
+  if (!isDemo) void loadHistory();
+  return () => {
+    if (isPatient && location.pathname === "/patient/body-map") {
+      returningDrafts.set(account, { draft, messages, excludeMap });
+    }
+    routeRequests.abort();
+  };
 }
-
-function delay(ms) { return new Promise((resolve) => window.setTimeout(resolve, ms)); }

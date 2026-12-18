@@ -1,5 +1,6 @@
 import { ApiError, api, describeApiError } from "../api/client.js";
-import { badge, escapeHtml, loadingState, pageHeader, sectionHeading, statusBanner } from "../components/ui.js";
+import { escapeHtml, loadingState, pageHeader, statusBanner } from "../components/ui.js";
+import "../dashboard/operations.css";
 
 const measures = [
   ["Answer accuracy", "Matches the reference answer", "accuracy"],
@@ -20,25 +21,21 @@ export function mountEvaluation(container, { isDemo }) {
 
   function render() {
     const retry = '<button class="button button--secondary button--small" data-action="retry" type="button">Retry</button>';
-    const status = state === "loading" ? loadingState("Checking evaluation status")
-      : state === "reachable" ? statusBanner(run
-        ? { title: "Reviewed Plain RAG results", body: `Date: ${run.date} · Sample: ${run.sample_id} · Cases: ${run.n}${run.accuracy_reviewed ? ` · Accuracy: ${run.accuracy_correct} of ${run.accuracy_reviewed} reviewed` : ""} · Index digest: ${run.index_digest}` }
-        : { title: "No results yet", body: "No reviewed evaluation summary is available." })
+    const notice = state === "loading" ? loadingState("Checking evaluation status")
+      : state === "reachable" && !run ? statusBanner({ title: "No reviewed results", body: "The evaluation service is reachable. No reviewed Plain RAG sample is available yet." })
       : state === "unavailable" ? statusBanner({ title: "Evaluation unavailable", body: detail, action: retry })
-      : statusBanner({ tone: "error", title: "Could not check evaluation status", body: detail,
-        action: retry });
-    container.innerHTML = `<div class="content-page content-page--wide">
-      ${pageHeader({ title: "RAG evaluation", actions: badge(state === "loading" ? "Checking" : state !== "reachable" ? "Unavailable" : run ? "Reviewed results" : "Not run") })}
-      ${status}
-      <section class="content-section">${sectionHeading("Approaches")}
-        <div class="comparison-grid"><article><div class="comparison-grid__heading"><span>Baseline</span>${badge("Plain RAG")}</div><h3>Single retrieval pass</h3><ol><li><span>1</span>Receive the question</li><li><span>2</span>Retrieve matching context</li><li><span>3</span>Generate an answer</li></ol></article>
-        <div class="comparison-vs" aria-hidden="true">vs</div>
-        <article><div class="comparison-grid__heading"><span>Outside current scope</span>${badge("Agentic RAG", "teal")}</div><h3>Corrective retrieval</h3><ol><li><span>1</span>Retrieve and check context</li><li><span>2</span>Reformulate when needed</li><li><span>3</span>Retry and generate an answer</li></ol></article></div>
+      : state === "error" ? statusBanner({ tone: "error", title: "Could not check evaluation status", body: detail, action: retry }) : "";
+    const metadata = run ? `<dl class="eval-evidence-meta"><div><dt>Run date</dt><dd>${escapeHtml(run.date)}</dd></div><div><dt>Sample</dt><dd class="mono">${escapeHtml(run.sample_id)}</dd></div><div><dt>Cases</dt><dd>${escapeHtml(String(run.n))}</dd></div><div><dt>Index digest</dt><dd class="mono" title="${escapeHtml(run.index_digest)}">${escapeHtml(run.index_digest)}</dd></div>${run.accuracy_reviewed ? `<div><dt>Accuracy review</dt><dd>${escapeHtml(String(run.accuracy_correct))} of ${escapeHtml(String(run.accuracy_reviewed))}</dd></div>` : ""}</dl>` : "";
+    container.innerHTML = `<div class="content-page content-page--wide ops-evaluation">
+      ${pageHeader({ eyebrow: "Administration", title: "RAG evaluation" })}
+      ${notice}
+      ${metadata}
+      <section class="content-section eval-evidence-section" aria-label="Evaluation evidence">
+        <div class="measure-table-wrap"><table class="measure-table"><caption>Evaluation measures · Plain RAG results are shown only when supplied by the reviewed sample.</caption><thead><tr><th scope="col">Measure</th><th scope="col">Definition</th><th scope="col">Plain RAG</th><th scope="col">Agentic RAG</th></tr></thead>
+        <tbody>${measures.map(([label, definition, key]) => `<tr><th scope="row">${label}</th><td>${definition}</td><td>${escapeHtml(state === "reachable" ? measureValue(run, key) : state === "loading" ? "Checking" : "Not run")}</td><td>Not run</td></tr>`).join("")}</tbody></table></div>
       </section>
-      <section class="content-section">${sectionHeading("Measures")}
-        <div class="measure-table-wrap"><table class="measure-table"><thead><tr><th>Measure</th><th>Definition</th><th>Plain RAG</th><th>Agentic RAG</th></tr></thead>
-        <tbody>${measures.map(([label, definition, key]) => `<tr><th scope="row">${label}</th><td>${definition}</td><td>${escapeHtml(state === "reachable" ? measureValue(run, key) : "—")}</td><td>Not run</td></tr>`).join("")}</tbody></table></div>
-      </section></div>`;
+      <details class="eval-approach-disclosure"><summary>Comparison approaches</summary><div><p><strong>Plain RAG:</strong> retrieve matching local context once, then generate an answer.</p><p><strong>Agentic RAG:</strong> may check context quality and repeat retrieval before generating an answer. It is outside current scope; no results are available.</p></div></details>
+    </div>`;
     container.querySelector('[data-action="retry"]')?.addEventListener("click", load);
   }
 

@@ -13,11 +13,12 @@ export function mountPublicHome(root) {
   root.innerHTML = `<main class="public-home" id="main-content">
     <a class="public-home__skip" href="#public-actions">Skip to account actions</a>
     <div class="public-home__frame">
+      <div class="public-home__masthead"><span>MEDASSIST</span></div>
       ${DEMO_DATA_ENABLED ? '<div class="public-home__demo"><i></i>Demo data enabled</div>' : ""}
       <div class="public-home__figure" aria-hidden="true"><img class="public-home__poster" src="/anatomy/poster.webp" alt="" fetchpriority="high"><div class="public-home__viewer" data-public-anatomy></div><div class="public-home__light"></div></div>
       <section class="public-home__content" aria-labelledby="public-title">
-        <h1 id="public-title">MedAssist</h1>
-        <p class="public-home__purpose">Health education with context for patients, doctors, and administrators.</p>
+        <h1 id="public-title">Understand<br>more.</h1>
+        <p class="public-home__purpose">Explore health education with context, built for patients and care teams.</p>
         <p class="public-home__safety">For education only. Not a diagnosis or emergency service. In an emergency, contact local emergency services.</p>
         <nav class="public-home__actions" id="public-actions" tabindex="-1" aria-label="Account actions"><a class="public-home__create" href="/signup" data-link>Create account <span aria-hidden="true">↗</span></a><a class="public-home__signin" href="/login" data-link>Sign in</a></nav>
       </section>

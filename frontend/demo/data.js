@@ -26,13 +26,6 @@ export const demoQuestionHistory = [
   { id: "history-2", category: "Preventive care", text: "How should I prepare questions for an annual checkup?", status: "pending", created_at: iso(-3 * 60 * 60_000), helpful: null },
 ];
 
-export const demoRelatedQuestions = {
-  Symptoms: ["What symptom details are useful to record?", "When should a change in symptoms be discussed with a clinician?", "How can I prepare a symptom timeline?"],
-  Treatments: ["What questions should I ask before starting a treatment?", "How can I keep track of treatment effects?", "What should I bring to a treatment follow-up?"],
-  "Drug interactions": ["What information should I share about medicines and supplements?", "Where can I find reliable medicine safety information?", "What should I ask a pharmacist about interactions?"],
-  "Preventive care": ["How can I prepare for a routine health visit?", "What preventive-care records should I keep?", "How often should I review screening recommendations?"],
-};
-
 export const demoConsents = [
   { id: "consent-1", patient_id: DEMO_PATIENT_ID, data_category: "Conversation history", shared: true },
   { id: "consent-2", patient_id: DEMO_PATIENT_ID, data_category: "Body map reports", shared: false },

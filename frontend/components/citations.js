@@ -1,7 +1,7 @@
 import { escapeHtml, safeUrl } from "./ui.js";
 import { icon } from "./icons.js";
 
-export function citationsMarkup(sources) {
+export function citationsMarkup(sources, { heading = true } = {}) {
   const entries = sources.map((source, index) => {
     const url = safeUrl(source.url);
     const title = escapeHtml(source.title);
@@ -16,7 +16,7 @@ export function citationsMarkup(sources) {
     </li>`;
   }).join("");
   return `<section class="citations" aria-label="Sources">
-    <div class="citations__heading"><strong>Sources</strong><span>${sources.length} reference${sources.length === 1 ? "" : "s"}</span></div>
+    ${heading ? `<div class="citations__heading"><strong>Sources</strong><span>${sources.length} reference${sources.length === 1 ? "" : "s"}</span></div>` : ""}
     ${entries ? `<ol>${entries}</ol>` : '<p class="muted">No sources were included.</p>'}
   </section>`;
 }

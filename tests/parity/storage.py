@@ -4,22 +4,19 @@ import json
 import os
 import sqlite3
 import subprocess
+import sys
 import tempfile
 from contextlib import closing
 from pathlib import Path
 
-from alembic import command
-from alembic.config import Config
-from sqlalchemy import create_engine
-
-from backend.tests.test_migrations import legacy_data
-from deploy.sqlite_handoff import backup, read_only, upgrade, verify
+from baseline import ROOT, extract_legacy_source
 
 LEDGERS = {"alembic_version", "doctrine_migration_versions", "consultation_export_charts"}
-ROOT = Path(__file__).resolve().parents[2]
 
 
 def app_data(path):
+    from deploy.sqlite_handoff import read_only, verify
+
     with read_only(path) as connection:
         verify(connection)
         tables = [
@@ -41,12 +38,18 @@ def php(path, action, expect=0):
     assert result.returncode == expect, (action, result.returncode, result.stdout, result.stderr)
 
 
-def compare_populated(directory, revision):
+def compare_populated(directory, revision, legacy_source):
+    from alembic import command
+    from alembic.config import Config
+    from backend.tests.test_migrations import legacy_data
+    from deploy.sqlite_handoff import backup, read_only, upgrade
+    from sqlalchemy import create_engine
+
     source = directory / f"{revision}.db"
     saved = directory / f"{revision}-backup.db"
     candidate = directory / f"{revision}-candidate.db"
     url = f"sqlite:///{source}"
-    config = Config("backend/alembic.ini")
+    config = Config(str(legacy_source / "backend/alembic.ini"))
     config.attributes["database_url"] = url
     command.upgrade(config, "0001_initial")
     engine = create_engine(url)
@@ -92,6 +95,14 @@ def compare_populated(directory, revision):
 def main():
     with tempfile.TemporaryDirectory(prefix="medassist-storage-") as temporary:
         directory = Path(temporary)
+        legacy_source = directory / "legacy-source"
+        legacy_source.mkdir()
+        extract_legacy_source(legacy_source)
+        sys.path.insert(0, str(legacy_source))
+        os.chdir(legacy_source)
+
+        from deploy.sqlite_handoff import backup, read_only, verify
+
         fresh = directory / "fresh.db"
         php(fresh, "adopt", expect=1)
         assert not fresh.exists()
@@ -101,7 +112,7 @@ def main():
             verify(connection)
             assert connection.execute("SELECT 1 FROM sqlite_schema WHERE name = 'alembic_version'").fetchone() is None
         for revision in ["0002_functional", "0005_directory", "0006_feedback_triage"]:
-            candidate = compare_populated(directory, revision)
+            candidate = compare_populated(directory, revision, legacy_source)
         divergent = directory / "divergent.db"
         backup(candidate, divergent)
         with closing(sqlite3.connect(divergent)) as connection, connection:

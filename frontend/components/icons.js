@@ -1,5 +1,8 @@
 const PATHS = {
   activity: '<path d="M3 12h4l2.2-6 4.2 12 2.2-6H21"/>',
+  "arrow-up": '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+  "arrow-up-right": '<path d="M7 17 17 7M7 7h10v10"/>',
+  paperclip: '<path d="m9 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l8-8"/>',
   audit: '<path d="M9 5h8a2 2 0 0 1 2 2v12H7V7a2 2 0 0 1 2-2Z"/><path d="M11 5V3h4v2M10 10h6M10 14h6"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/>',
   body: '<circle cx="12" cy="4.5" r="2.2"/><path d="M8.5 10c.8-1.5 2-2.2 3.5-2.2s2.7.7 3.5 2.2M12 8v6m-3.8-2.5L12 14l3.8-2.5M12 14l-3 6m3-6 3 6"/>',

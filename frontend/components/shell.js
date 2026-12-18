@@ -6,7 +6,9 @@ function navigationItems(tree, path, mobile = false) {
   return tree.map((item) => {
     const active = path === item.path || item.children.some((child) => child.path === path);
     const klass = mobile ? "mobile-nav__link" : "nav-link";
-    return `<div class="nav-item"><a href="${escapeHtml(item.path)}" data-link class="${klass}${active ? " is-active" : ""}"${active ? ' aria-current="page"' : ""}>${icon(item.icon, mobile ? 19 : 20)}<span>${escapeHtml(item.label)}</span></a></div>`;
+    const current = path === item.path || (mobile && active);
+    const children = !mobile && item.children.length ? `<div class="nav-children">${item.children.map((child) => `<a href="${escapeHtml(child.path)}" data-link class="nav-child${path === child.path ? " is-active" : ""}"${path === child.path ? ' aria-current="page"' : ""}>${escapeHtml(child.label)}</a>`).join("")}</div>` : "";
+    return `<div class="nav-item"><a href="${escapeHtml(item.path)}" data-link class="${klass}${active ? " is-active" : ""}"${current ? ' aria-current="page"' : ""}>${icon(item.icon, mobile ? 19 : 20)}<span>${escapeHtml(item.label)}</span></a>${children}</div>`;
   }).join("");
 }
 

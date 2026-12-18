@@ -18,6 +18,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 import httpx
+from baseline import extract_legacy_source
 from compare import FIXTURE, PATHS, Journey, compare_steps
 
 
@@ -27,10 +28,10 @@ def port():
         return server.getsockname()[1]
 
 
-def start(stack, command, env, port_number, probe, headers=None, label=None):
+def start(stack, command, env, port_number, probe, headers=None, label=None, cwd=None):
     begin = time.monotonic()
     process = subprocess.Popen(
-        command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True
+        command, env=env, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True
     )
 
     def stop():
@@ -159,18 +160,23 @@ def main():
     with ExitStack() as stack:
         directory = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="medassist-parity-")))
         legacy, web = directory / "legacy", directory / "web"
+        legacy_source = directory / "legacy-source"
+        legacy_source.mkdir()
+        extract_legacy_source(legacy_source)
         web.mkdir()
         pyroot = str(Path.cwd())
+        legacy_root = str(legacy_source)
         system = {key: value for key, value in os.environ.items() if key in {"PATH", "LANG", "LC_ALL", "HOME"}}
         test_env = {
             **system,
-            "PYTHONPATH": pyroot,
+            "PYTHONPATH": f"{legacy_root}:{pyroot}",
             "MEDASSIST_CACHE_DIR": str(web / "cache"),
         }
-        fixture = [sys.executable, "tests/parity/legacy_fixture.py", str(legacy)]
-        subprocess.run([*fixture, "build"], env=test_env, check=True)
+        fixture_script = str(Path("tests/parity/legacy_fixture.py").resolve())
+        fixture = [sys.executable, fixture_script, str(legacy)]
+        subprocess.run([*fixture, "build"], env=test_env, cwd=legacy_source, check=True)
         legacy_port, web_port, worker_port = [port() for _ in range(3)]
-        start(stack, [*fixture, "serve", str(legacy_port)], test_env, legacy_port, "/ready", label="Legacy public API")
+        start(stack, [*fixture, "serve", str(legacy_port)], test_env, legacy_port, "/ready", label="Legacy public API", cwd=legacy_source)
         legacy_journey = Journey(f"http://127.0.0.1:{legacy_port}", legacy / "mailbox")
         existing_link = legacy_journey.client.post(
             "/api/auth/signup",
@@ -267,9 +273,9 @@ def main():
             # Stop PHP writers, then point the previous runtime at the post-PHP SQLite store.
             stop_web()
             rollback_port = port()
-            rollback_fixture = [sys.executable, "tests/parity/legacy_fixture.py", str(web)]
+            rollback_fixture = [sys.executable, fixture_script, str(web)]
             with ExitStack() as rollback:
-                start(rollback, [*rollback_fixture, "serve", str(rollback_port)], test_env, rollback_port, "/ready")
+                start(rollback, [*rollback_fixture, "serve", str(rollback_port)], test_env, rollback_port, "/ready", cwd=legacy_source)
                 php_bearer = {"Authorization": "Bearer " + php_journey.tokens["patient"]}
                 response = client.get(f"http://127.0.0.1:{rollback_port}/api/rag/questions", headers=php_bearer)
                 assert response.status_code == 200 and len(response.json()) == 3

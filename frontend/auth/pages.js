@@ -3,17 +3,16 @@ import { DEMO_DATA_ENABLED } from "../config.js";
 import { brand, statusBanner } from "../components/ui.js";
 import { icon } from "../components/icons.js";
 import { roleHome } from "../utils/format.js";
-import { bodyMapOnboardingPath } from "../body_map/storage.js";
 
 let verificationAddress = "";
 
 const resendLink = '<p class="auth-switch"><a href="/verify-email" data-link>Resend verification email</a></p>';
 
 function signedInDestination(user, requested) {
-  return bodyMapOnboardingPath(user) || (requested?.startsWith(`/${user.role}/`) ? requested : roleHome(user.role));
+  return requested?.startsWith(`/${user.role}/`) ? requested : roleHome(user.role);
 }
 
-function authHomeLink() { return `<div class="auth-home-link">${brand()}</div>`; }
+function authHomeLink() { return `<div class="auth-home-link">${brand()}</div><div class="auth-atmosphere" aria-hidden="true"><img src="/anatomy/poster.webp" alt=""></div>`; }
 
 function demoIndicator() {
   return DEMO_DATA_ENABLED ? '<span class="demo-pill"><span></span>Demo data enabled</span>' : "";
@@ -21,7 +20,7 @@ function demoIndicator() {
 
 function passwordField(id, autocomplete, confirm = false, requireEight = true) {
   const hint = confirm ? "Enter the same password again." : requireEight ? "Use at least 8 characters." : "Enter the password for your account.";
-  const description = confirm || requireEight ? ` aria-describedby="${id}-description"` : "";
+  const description = !confirm && requireEight ? ` aria-describedby="${id}-description"` : "";
   return `<div class="field"><label for="${id}">${confirm ? "Confirm password" : "Password"} <span aria-hidden="true">*</span></label><div class="password-field"><input id="${id}" name="${id}" type="password" autocomplete="${autocomplete}"${description}${requireEight && !confirm ? " minlength=\"8\"" : ""} required><button type="button" data-action="toggle-password" aria-label="Show password">${icon("eye")}</button></div>${description ? `<p id="${id}-description" class="field__hint">${hint}</p>` : ""}</div>`;
 }
 
@@ -47,7 +46,7 @@ export function mountLogin(container, context) {
       context.setUser(result.user);
       const from = context.navigationState?.from;
       const destination = signedInDestination(result.user, from);
-      context.navigate(destination, { replace: true, state: { flash: "Signed in successfully." } });
+      context.navigate(destination, { replace: true });
     } catch (error) {
       if (!form.isConnected) return;
       const unverified = error instanceof ApiError && error.status === 403 && error.message === "Verify your email before signing in.";
@@ -62,7 +61,7 @@ export function mountLogin(container, context) {
 export function mountSignup(container, context) {
   const inviteToken = new URLSearchParams(globalThis.location?.search ?? "").get("invite");
   const action = inviteToken ? "Accept invitation" : "Create account";
-  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="signup-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><p class="eyebrow">Create account</p><h1 id="signup-title">Create your account</h1><p>${inviteToken ? "Use the email address that received your invitation." : "Choose your account type and enter your details."}</p></div><div id="auth-feedback"></div><form class="auth-form" id="signup-form">${inviteToken ? "" : `<fieldset class="role-choice"><legend>Account type</legend><label class="is-selected"><input type="radio" name="role" value="patient" checked><span><strong>Patient</strong><small>Questions and sharing</small></span></label><label><input type="radio" name="role" value="doctor"><span><strong>Doctor</strong><small>Clinical workspace</small></span></label></fieldset>`}<div class="field"><label for="signup-email">Email address <span aria-hidden="true">*</span></label><input id="signup-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></div>${passwordField("signup-password", "new-password")}${passwordField("signup-confirm", "new-password", true)}<button class="button button--primary button--wide" type="submit">${inviteToken ? "Accept invitation" : "Create account"}</button></form><p class="auth-switch">Already registered? <a href="/login" data-link>Sign in</a> · <a href="/verify-email" data-link>Resend verification email</a></p></div></section></main>`;
+  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="signup-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><h1 id="signup-title">Create your account</h1><p id="signup-instructions"${inviteToken ? "" : " hidden"}>${inviteToken ? "Use the email address that received your invitation." : ""}</p></div><div id="auth-feedback"></div><form class="auth-form" id="signup-form">${inviteToken ? "" : `<fieldset class="role-choice"><legend>Account type</legend><label class="is-selected"><input type="radio" name="role" value="patient" checked><span><strong>Patient</strong><small>Questions and sharing</small></span></label><label><input type="radio" name="role" value="doctor"><span><strong>Doctor</strong><small>Clinical workspace</small></span></label></fieldset>`}<div class="field"><label for="signup-email">Email address <span aria-hidden="true">*</span></label><input id="signup-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></div>${passwordField("signup-password", "new-password")}${passwordField("signup-confirm", "new-password", true)}<button class="button button--primary button--wide" type="submit">${inviteToken ? "Accept invitation" : "Create account"}</button></form><p class="auth-switch">Already registered? <a href="/login" data-link>Sign in</a> · <a href="/verify-email" data-link>Resend verification email</a></p></div></section></main>`;
   const form = container.querySelector("#signup-form");
   const feedback = container.querySelector("#auth-feedback");
   bindPasswordToggle(container);
@@ -109,7 +108,9 @@ export function mountSignup(container, context) {
         verificationAddress = email;
         const heading = container.querySelector("#signup-title");
         heading.textContent = "Check your email";
-        heading.nextElementSibling.textContent = "Open the verification link we sent before signing in.";
+        const instructions = container.querySelector("#signup-instructions");
+        instructions.hidden = false;
+        instructions.textContent = "Open the verification link we sent before signing in.";
         form.remove();
         heading.focus({ preventScroll: true });
         return;
@@ -140,7 +141,7 @@ function startDemoSession(role, email, context, flash) {
 
 export function mountForgotPassword(container) {
   const token = new URLSearchParams(globalThis.location?.search ?? "").get("token");
-  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="reset-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><p class="eyebrow">Account recovery</p><h1 id="reset-title">${token ? "Choose a new password" : "Reset your password"}</h1><p>${token ? "Set a new password for your account." : "Enter the email address associated with your MedAssist account."}</p></div><div id="auth-feedback"></div><form class="auth-form" id="reset-form">${token ? `${passwordField("reset-password", "new-password")}${passwordField("reset-confirm", "new-password", true)}` : `<div class="field"><label for="reset-email">Email address <span aria-hidden="true">*</span></label><input id="reset-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>`}<button class="button button--primary button--wide" type="submit">${token ? "Save new password" : "Send reset link"}</button></form><p class="auth-switch"><a href="/login" data-link>Return to sign in</a></p></div></section></main>`;
+  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="reset-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><h1 id="reset-title">${token ? "Choose a new password" : "Reset your password"}</h1>${token ? "" : "<p>We’ll email a reset link.</p>"}</div><div id="auth-feedback"></div><form class="auth-form" id="reset-form">${token ? `${passwordField("reset-password", "new-password")}${passwordField("reset-confirm", "new-password", true)}` : `<div class="field"><label for="reset-email">Email address <span aria-hidden="true">*</span></label><input id="reset-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>`}<button class="button button--primary button--wide" type="submit">${token ? "Save new password" : "Send reset link"}</button></form><p class="auth-switch"><a href="/login" data-link>Return to sign in</a></p></div></section></main>`;
   const form = container.querySelector("#reset-form");
   const feedback = container.querySelector("#auth-feedback");
   bindPasswordToggle(container);
@@ -174,7 +175,7 @@ export function mountForgotPassword(container) {
 export function mountVerifyEmail(container) {
   const params = new URLSearchParams(globalThis.location?.search ?? "");
   const token = params.get("token");
-  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="verify-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><p class="eyebrow">Email verification</p><h1 id="verify-title">Verify your email address</h1><p>${token ? "Confirm the address used to create your account." : "Verification helps protect your account."}</p></div><div id="verify-feedback"></div>${token ? "" : `<form class="auth-form" id="resend-form"><div class="field"><label for="verify-email">Email address <span aria-hidden="true">*</span></label><input id="verify-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div><button class="button button--secondary button--wide" type="submit">Resend verification email</button></form>`}<p class="auth-switch"><a href="/login" data-link>Return to sign in</a></p></div></section></main>`;
+  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="verify-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><h1 id="verify-title">Verify your email address</h1></div><div id="verify-feedback"></div>${token ? "" : `<form class="auth-form" id="resend-form"><div class="field"><label for="verify-email">Email address <span aria-hidden="true">*</span></label><input id="verify-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div><button class="button button--secondary button--wide" type="submit">Resend verification email</button></form>`}<p class="auth-switch"><a href="/login" data-link>Return to sign in</a></p></div></section></main>`;
   const feedback = container.querySelector("#verify-feedback");
   const resendForm = container.querySelector("#resend-form");
   if (resendForm) resendForm.elements[0].value = verificationAddress;

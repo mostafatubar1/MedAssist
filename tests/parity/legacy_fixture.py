@@ -29,7 +29,6 @@ os.environ.update(
 
 from alembic import command
 from alembic.config import Config
-
 from backend.auth.security import hash_password
 from backend.database import SessionLocal
 from backend.main import app

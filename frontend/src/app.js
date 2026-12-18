@@ -10,7 +10,6 @@ import { mountThreads } from "../patient_memory/page.js";
 import { mountDashboard } from "../dashboard/page.js";
 import { mountEvaluation } from "../eval/page.js";
 import { mountForum } from "../forum/page.js";
-import { bodyMapOnboardingPath } from "../body_map/storage.js";
 import { allowedMenuPaths, isPathAllowed, menuForUser, menuHome } from "../components/navigation.js";
 import { installKeyboardHelpers, noticeController } from "../components/ui.js";
 
@@ -78,7 +77,7 @@ export async function startApp(root) {
   };
   const context = Object.freeze({ get user() { return user; }, get isDemo() { return isDemoUser(user); }, get sessionNotice() { return sessionNotice; }, get navigationState() { return navigationState; }, session: Object.freeze({ end: endSession }), setUser, navigate });
   const roleMenu = (account) => menuForUser(account, ROUTES, { demo: isDemoUser(account) });
-  const landingPath = (account) => bodyMapOnboardingPath(account) || menuHome(roleMenu(account), account.role);
+  const landingPath = (account) => menuHome(roleMenu(account), account.role);
 
   async function render() {
     const currentRender = ++renderVersion;
@@ -102,8 +101,6 @@ export async function startApp(root) {
     const menu = roleMenu(user);
     if (user.role !== route[0]) { navigate(menuHome(menu, user.role), { replace: true, state: { flash: "That workspace is not available for your account role." } }); return; }
     if (currentRender !== renderVersion || liveSessionBlocked) return;
-    const onboardingPath = bodyMapOnboardingPath(user);
-    if (onboardingPath && path !== "/patient/body-map") { navigate(onboardingPath, { replace: true }); return; }
     const flash = navigationState?.flash || "";
     root.innerHTML = shell(user, path, flash, menu);
     const outlet = root.querySelector("#route-outlet");
@@ -114,7 +111,20 @@ export async function startApp(root) {
 
   root.addEventListener("click", (event) => {
     const link = event.target.closest("a[data-link]");
-    if (link && link.origin === location.origin) { event.preventDefault(); navigate(`${link.pathname}${link.search}${link.hash}`); return; }
+    if (link && link.origin === location.origin && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      const target = `${link.pathname}${link.search}${link.hash}`;
+      const accountPages = ["/login", "/signup"];
+      const fromLanding = location.pathname === "/" && accountPages.includes(link.pathname);
+      const toLanding = accountPages.includes(location.pathname) && link.pathname === "/";
+      if ((fromLanding || toLanding) && document.startViewTransition
+          && window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)").matches) {
+        document.startViewTransition(() => navigate(target));
+      } else {
+        navigate(target);
+      }
+      return;
+    }
     const action = event.target.closest("[data-action]")?.dataset.action;
     if (action === "logout") {
       endSession("You have been signed out.");

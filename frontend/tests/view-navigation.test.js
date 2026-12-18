@@ -40,14 +40,15 @@ test("live shell has no fictional-data badge and demo shell labels both desktop 
   assert.match(demo, /<span class="demo-pill"><span><\/span>Demo<\/span>/);
 });
 
-test("nested Body map route keeps Chatbot current and uses the existing launcher", () => {
+test("nested Body map route exposes the current child on desktop and highlights the parent on mobile", () => {
   const user = { id: "demo-patient", role: "patient", email: "patient@demo.medassist.test" };
   const menu = menuForUser(user, routes, { demo: true });
   const html = shell(user, "/patient/body-map", "", menu);
   assert.equal((html.match(/aria-current="page"/g) || []).length, 2); // desktop and mobile shells
   assert.equal((html.match(/class="nav-link is-active"/g) || []).length, 1);
   assert.equal((html.match(/class="mobile-nav__link is-active"/g) || []).length, 1);
-  assert.doesNotMatch(html, /nav-child/);
+  assert.match(html, /href="\/patient\/body-map" data-link class="nav-child is-active" aria-current="page"/);
+  assert.doesNotMatch(html, /href="\/patient\/chat" data-link class="nav-link is-active" aria-current="page"/);
 });
 
 test("dynamic text is escaped and citation links accept only HTTP(S)", () => {

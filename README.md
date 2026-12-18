@@ -1,223 +1,101 @@
 # MedAssist
 
-MedAssist is a university Software Engineering project for role-based educational questions and controlled review. The responsive interface uses handwritten HTML, CSS and JavaScript modules. Symfony serves the public API and owns SQLite through Doctrine DBAL and Doctrine Migrations. A private Python worker handles evidence retrieval, generation and reviewed evaluation.
+MedAssist is a PHP web application for exploring health topics through cited educational answers and managing what a patient shares with an assigned clinician. It provides separate workspaces for patients, doctors, and administrators.
 
-Use fictional, non-identifying input. MedAssist provides educational information and links to source excerpts. Contact local emergency services for emergencies.
+MedAssist is intended for education and demonstration. Use fictional, non-identifying data. For personal medical decisions, consult a qualified clinician. In an emergency, contact local emergency services.
 
-## Team ownership
+![MedAssist home page with the interactive anatomy illustration](docs/screenshots/medassist-landing.webp)
 
-| Owner | Branch | Domain |
-|---|---|---|
-| Mostafa Wael | `feature/rag-core` | Team leadership, evidence retrieval, answer generation, citations, and integration |
-| Ziyad Mohamed | `feature/security-consent` | Authentication, consent, audit, security, and account trust |
-| Adham Ahmed | `feature/body-map` | Interactive body map, pain reports, and question-context adapter |
-| Omar Yassen | `feature/patient-memory` | Conversation memory, doctor patient threads, and clinical-workflow handoff |
-| Noureldin Ahmed | `feature/swe-lead` | Dashboards, administration, forum, evaluation, and quality coordination |
+## What you can do
 
-See the [Phase I specification](docs/SRS.md) and the [Phase II implementation](docs/PHASE-II.md).
+- **Patients** can explore an interactive 3D body map with a keyboard-accessible 2D view, attach region context to a question draft, browse and rate past answers, and manage sharing permissions.
+- **Doctors** can ask their own educational questions and review patient threads when assignment and patient consent permit. Separate consent controls consultation notes. An optional FHIR R4 integration supports explicit export of clinician-written notes to a linked chart.
+- **Administrators** can manage invitations, users, and doctor assignments, set registration and posting policies, moderate community discussions, and review question activity without seeing private question text.
+- **Patients and doctors** can participate in moderated community discussions and inspect source excerpts alongside supported answers.
 
-## Repository structure
+| Patient body map | Cited answer |
+| --- | --- |
+| ![Patient workspace showing the selectable 3D body map](docs/screenshots/patient-body-map.webp) | ![Patient question workspace showing a sample answer and its source list](docs/screenshots/patient-cited-answer.webp) |
 
-```text
-web/              Symfony public API, SQLite storage and operational commands
-ai/               Private evidence retrieval, Groq Adapter and evaluation checks
-frontend/         HTML/CSS/JavaScript views and browser API client
-contracts/        Public OpenAPI 3.1 specification
-backend/, shared/ Legacy FastAPI and Alembic rollback and parity sources
-docs/, deploy/    Specifications, release procedure and host configuration
-professor.txt     Project requirements
-```
+The patient screenshots show the running application with its built-in fictional demo data.
 
-## Run the frontend
+## Architecture
 
-```bash
-cd frontend
-npm ci
-npm run dev
-```
+The browser views use HTML, CSS, and JavaScript modules, with Vite for development and static builds. Symfony 7.4 on PHP 8.5 serves the [public JSON API](contracts/public.openapi.json), enforces roles and consent, and owns SQLite through Doctrine DBAL and Doctrine Migrations.
 
-Open `http://localhost:5173`.
+A private Python service searches an operator-provided evidence index. With explicit permission and sufficient local evidence, it makes at most one Groq request using `openai/gpt-oss-120b` and checks returned citations against the retrieved passages. Groq receives the non-identifying educational question, its category, and a bounded set of excerpts. Account data, conversation history, consultation notes, and the body map stay out of provider requests. Insufficient evidence returns an abstention. Citations document the evidence used for an answer. Clinical accuracy remains unmeasured without an operator-reviewed evaluation. [Evidence and worker setup](ai/README.md)
 
-To use the fictional prototype records and role shortcuts:
+## Run locally
 
-```bash
-cd frontend
-VITE_ENABLE_DEMO_DATA=true npm run dev
-```
+Use a Linux or macOS shell, PHP 8.5 with PDO SQLite, cURL, mbstring and Argon2id support, Composer 2, Python 3.12 with `venv`, and Node.js 22 with npm. The PHP development dependencies also require the XML extensions used by PHPUnit.
 
-Demo mode is visibly labelled. Live requests show their actual failures. Set
-`VITE_API_BASE_URL` in the invoking shell or `frontend/.env.local` when the
-API runs on another origin.
+### Install and configure
 
-## Run the PHP API and private worker
-
-Use PHP 8.5 with PDO SQLite, Curl, mbstring and Argon2id, Composer 2, Python 3.12 and Node.js. From the repository root:
-
-```bash
+```sh
+git clone https://github.com/mostafatubar1/MedAssist.git
+cd MedAssist
 composer install --working-dir=web
 python3.12 -m venv .venv-ai
 .venv-ai/bin/python -m pip install -r ai/requirements.txt
-test -e .env || cp .env.example .env
+npm --prefix frontend ci
+(umask 077 && cp -i .env.example .env)
 ```
 
-Set `JWT_SECRET` and `AI_SERVICE_TOKEN` to two distinct random values of at least 32 bytes. Generate each with `openssl rand -hex 32`. Keep the existing JWT secret when adopting an existing database. Set `DATABASE_URL` to the selected SQLite path, for example `sqlite:////absolute/path/medassist.db`. The launcher loads root `.env` with process overrides and passes each runtime its own settings.
+Generate two values with `openssl rand -hex 32`. Set the first as `JWT_SECRET` and the second as `AI_SERVICE_TOKEN` in the root `.env`. The launcher reads that file and lets environment variables override it. The default SQLite database is `medassist.db` at the repository root.
 
-For a **new** SQLite file, run the fresh command once. Use the [adoption procedure](docs/PHP-MIGRATION-RELEASE.md) for a legacy file.
+Initialize a fresh database and start the PHP API from the repository root.
 
-```bash
+```sh
 .venv-ai/bin/python deploy/medassist console medassist:database fresh
 .venv-ai/bin/python deploy/medassist php
 ```
 
-Check the PHP service with `curl -fsS http://localhost:8000/ready`. Start the worker in another terminal:
+From a second terminal, check readiness and start the frontend.
 
-```bash
-.venv-ai/bin/python deploy/medassist ai
+```sh
+curl -fsS http://127.0.0.1:8000/ready
+npm --prefix frontend run dev -- --host 127.0.0.1
 ```
 
-Open the Vite frontend on port 5173. The API contract is available from `/openapi.json`. Login and saved history work during worker downtime. For a production host, use [PHP-FPM and Apache](deploy/README.md).
+Open <http://localhost:5173>. Vite forwards API calls to PHP on port 8000. The [deployment guide](deploy/README.md) covers HTTPS, database upgrades and hosting the built frontend.
 
-### Accounts and consultation notes
+### Accounts and answers
 
-Create an administrator from the local terminal. The command prompts for a password.
+Register a patient or doctor from the sign-up page. In the default local mail mode, open the matching `.eml` file in `var/auth-mailbox` and follow the verification link. Password reset uses the same outbox. To bootstrap the first administrator, run the interactive command below. Further administrators join by invitation.
 
-```bash
+```sh
 .venv-ai/bin/python deploy/medassist console medassist:admin:create admin@example.com
 ```
 
-Open **Users** in the admin dashboard to invite another administrator, doctor
-or patient. Public patient and doctor signups require email verification.
-Existing migrated accounts retain access. To try signup or reset locally, open
-the newest matching `.eml` in `var/auth-mailbox` and follow its one-time link.
-If you set `AUTH_MAILBOX_DIR`, use a directory restricted to the account running MedAssist.
-Use `AUTH_EMAIL_MODE=smtp` with the `AUTH_SMTP_*` settings in
-[`.env.example`](.env.example) for actual email delivery.
+Account, community and workspace features run with the PHP API alone. For educational answers, [prepare the local evidence index and configure Groq](ai/README.md), then start the worker in a third terminal.
 
-In **Users**, assign the patient's doctor. A patient opts into **Conversation
-history** to share questions submitted after assignment, and **Consultation
-notes** to allow the assigned doctor to save notes. The doctor opens **Patient
-threads → Patient record** for the note form.
-
-### Connect an existing FHIR R4 chart
-
-Configure `FHIR_BASE_URL` for the trusted server and `FHIR_BEARER_TOKEN` if it
-requires a server credential. The endpoint must support reading `Patient`,
-reading `DocumentReference`, and conditional creation of `DocumentReference`
-by identifier. The operator maps each MedAssist **patient profile ID** to its
-verified FHIR patient ID using `FHIR_PATIENT_MAP`, for example
-
-```dotenv
-FHIR_PATIENT_MAP='{"LOCAL-PATIENT-PROFILE-UUID":"FHIR-PATIENT-ID"}'
+```sh
+.venv-ai/bin/python deploy/medassist ai
 ```
 
-The clinician can verify the linked chart and explicitly send a saved note.
-Only the note text is exported. Delivery is confirmed after reading back the
-document and matching the chart, note identifier and text. A repeated export
-uses the same identifier. See [Phase II implementation](docs/PHASE-II.md) for
-the verified workflow and requirements.
+The worker listens on `127.0.0.1:8010`. [`.env.example`](.env.example) lists the SMTP, FHIR, and worker settings.
 
-### Adopt an existing SQLite database
+### Try demo mode
 
-Follow the [backup, candidate preparation and cutover procedure](docs/PHP-MIGRATION-RELEASE.md). A fresh database and a legacy adoption are separate operations. Keep the original path, secret bytes and verified backup for rollback.
+After installing frontend dependencies, run the command below and choose a demo role on the sign-in page. Demo mode is visibly labeled and runs with fictional records without PHP, Python, or a Groq key.
 
-## Prepare a local evidence index
-
-The knowledge-base owner supplies the text files and chooses the retrieval
-cutoff. An owner-supplied index and matching encoder cache can be placed at
-`kb/index.npz` and `.model-cache/`. Set the approved `RAG_MIN_SCORE` in `.env`
-to enable retrieval from the supplied index.
-
-The bundled sources are MedlinePlus health-topic summaries and DailyMed drug
-label material. Each source file records its title and original URL. The bundle
-also includes the candidate cutoff and retrieval review in `rag_review/`.
-
-To prepare the pinned CPU encoder for a fresh index, run this once from the repository
-root with the project environment loaded.
-
-```bash
-python - <<'PY'
-import os
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    repo_id="Qdrant/bge-small-en-v1.5-onnx-Q",
-    revision="aa8f8b060edb00e03bfdd08813a2949946c8ba55",
-    cache_dir=os.getenv("RAG_MODEL_CACHE", ".model-cache"),
-    allow_patterns=[
-        "model_optimized.onnx", "tokenizer.json", "tokenizer_config.json",
-        "config.json", "special_tokens_map.json",
-    ],
-    token=False,
-)
-PY
+```sh
+VITE_ENABLE_DEMO_DATA=true npm --prefix frontend run dev -- --host 127.0.0.1
 ```
 
-Use one UTF-8 `.txt` file per source under `RAG_DOCUMENTS_DIR` (default
-`kb/documents`). Give each file a stable name. Put the title on line one,
-the absolute HTTP(S) source URL on line two, a blank line, and one or more
-standalone paragraphs separated by blank lines. Use public reference material
-free of personal information. The URL is stored as attribution.
+## Development
 
-```bash
-.venv-ai/bin/python deploy/medassist index build
-.venv-ai/bin/python deploy/medassist index inspect
-```
-
-The build uses the cached encoder and writes `RAG_INDEX_PATH` atomically.
-Inspect reads one question from standard input and shows local scores and
-excerpts. Use the owner's calibration examples to choose `RAG_MIN_SCORE`.
-Set `GROQ_API_KEY` in the private worker environment when approved educational questions
-may be sent to Groq. Restart the worker after rebuilding the index or changing
-its settings. Missing evidence or a missing cutoff causes an abstention.
-One explicitly approved, supported question can use one completion with
-`openai/gpt-oss-120b`. The browser displays verified source excerpts and marks
-live answers unscored.
-
-## Show reviewed evaluation results
-
-Place a manually reviewed aggregate summary at `backend/eval/results/summary.json`.
-Provide `date` in ISO format, a public or synthetic case-set identifier as `sample_id`,
-`index_digest` as the SHA-256 of the configured NPZ archive, and `n` as the number of
-cases in the sample. For accuracy, include `accuracy_reviewed` and `accuracy_correct`
-and set `accuracy` to their ratio. Include measured `faithfulness` and `retrieval_quality`
-as fractions from 0 to 1 and `latency_ms` in milliseconds. Omit unmeasured fields or
-set them to `null`. The evaluation page shows the operator-supplied results after checking
-the index match. See the [feedback workflow](docs/AUDIT-IMPLEMENTATION.md#feedback-follow-through)
-for guidance on case provenance and privacy.
-
-## Validation
-
-Frontend:
-
-```bash
-cd frontend
-npm run lint
-node --test
-npm run build
-VITE_ENABLE_DEMO_DATA=true npm run build
-```
-
-PHP and private AI:
-
-```bash
-composer validate --strict --working-dir=web
+```sh
 (cd web && vendor/bin/phpunit)
 .venv-ai/bin/python -m pip install -r ai/requirements-dev.txt
 .venv-ai/bin/python -m pytest -q ai/tests
+npm --prefix frontend run lint
+npm --prefix frontend test
+VITE_API_BASE_URL=/ npm --prefix frontend run build
 ```
 
-## Integration rules
+See the [integration checks](tests/parity/README.md) for database adoption and API compatibility, and the [browser smoke test](tests/browser/README.md) for the patient question workflow.
 
-1. [Public OpenAPI](contracts/public.openapi.json) defines the browser contract. Pydantic defines the separate private worker contract.
-2. `frontend/api/client.js` handles browser requests and response errors.
-3. Resolve patient profiles through `patients.user_id`. Use the separate profile ID for patient records.
-4. Enable fictional demo data with `VITE_ENABLE_DEMO_DATA=true`. Show real failures in the live workspace.
+## Credits
 
-## Current routes
-
-- Public: `/`, `/login`, `/signup`, `/forgot-password`, `/verify-email`
-- Patient: `/patient/chat`, `/patient/body-map`, `/patient/consent`, `/patient/forum`
-- Doctor: `/doctor/dashboard`, `/doctor/questions`, `/doctor/chat`, `/doctor/forum`
-- Administrator: `/admin/dashboard`, `/admin/security`, `/admin/forum`, `/admin/evaluation`
-
-Administrator accounts require controlled provisioning. Evaluation is an administrator navigation item in Phase 1, not a doctor-facing workflow.
+MedAssist was developed by Mostafa Wael, Ziyad Mohamed, Adham Ahmed, Omar Yassen, and Noureldin Ahmed. [Third-party notices](frontend/THIRD_PARTY_NOTICES.md) cover the anatomy model, artwork, and frontend components.
