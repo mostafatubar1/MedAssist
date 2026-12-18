@@ -1,0 +1,6 @@
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[2]; x=json.loads((root/'tests/parity/scenarios/actors.json').read_text());out={};events=[]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium-browser',headless=True,args=['--no-sandbox']);a=b.new_page();a.on('response',lambda r: events.append(f'{r.status} {r.request.method} {r.url.split("?")[0]}') if '/forum' in r.url and ':18000' in r.url else None);a.goto('http://127.0.0.1:5173/login');a.locator('#login-email').fill(x['actors']['patient']['email']);a.locator('#login-password').fill(x['password']);a.get_by_role('button',name='Sign in').click();a.wait_for_timeout(500);a.goto('http://127.0.0.1:5173/patient/forum');a.get_by_role('button',name='Start a topic').click();a.locator('#topic-title').fill('Synthetic geometry discussion');a.locator('#topic-body').fill('Discuss general polygon examples.');a.get_by_role('button',name='Publish topic').click();a.wait_for_timeout(700);out['created']=a.locator('body').inner_text();out['network']=events;(Path(__file__).parent/'php-community-result.json').write_text(json.dumps(out,indent=2)+'\n');b.close()

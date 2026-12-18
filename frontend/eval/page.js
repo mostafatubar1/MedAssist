@@ -22,7 +22,7 @@ export function mountEvaluation(container, { isDemo }) {
     const retry = '<button class="button button--secondary button--small" data-action="retry" type="button">Retry</button>';
     const status = state === "loading" ? loadingState("Checking evaluation status")
       : state === "reachable" ? statusBanner(run
-        ? { title: "Reviewed Plain RAG results", body: `Date: ${run.date} · Sample size: ${run.n} · Index digest: ${run.index_digest}` }
+        ? { title: "Reviewed Plain RAG results", body: `Date: ${run.date} · Sample: ${run.sample_id} · Cases: ${run.n}${run.accuracy_reviewed ? ` · Accuracy: ${run.accuracy_correct} of ${run.accuracy_reviewed} reviewed` : ""} · Index digest: ${run.index_digest}` }
         : { title: "No results yet", body: "No reviewed evaluation summary is available." })
       : state === "unavailable" ? statusBanner({ title: "Evaluation unavailable", body: detail, action: retry })
       : statusBanner({ tone: "error", title: "Could not check evaluation status", body: detail,

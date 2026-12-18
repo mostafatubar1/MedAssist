@@ -1,24 +1,31 @@
-name: Deploy (placeholder)
+name: Prepare PHP deployment candidate
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    if: ${{ false }} # Remove after registry/host is chosen and secrets are configured.
     steps:
       - uses: actions/checkout@v4
-      - name: Build production images
-        run: |
-          docker build -f deploy/backend.Dockerfile -t medassist-backend:${{ github.sha }} .
-          docker build -f deploy/frontend.Dockerfile -t medassist-frontend:${{ github.sha }} .
-      - name: Push and deploy
-        run: |
-          echo "TODO: authenticate to registry"
-          echo "TODO: push images"
-          echo "TODO: deploy to selected host/platform"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: curl, intl, mbstring, pdo_sqlite, sodium
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: composer install --working-dir=web --no-dev --no-interaction --no-plugins --no-scripts
+      - run: composer check-platform-reqs --working-dir=web --no-dev
+      - run: composer audit --working-dir=web --locked --no-dev
+      - working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - working-directory: frontend
+        run: VITE_API_BASE_URL=/ VITE_ENABLE_DEMO_DATA=false npm run build
+      - name: Verify fresh production database
+        run: DATABASE_URL="sqlite:///${RUNNER_TEMP}/medassist.db" php web/bin/console medassist:database fresh

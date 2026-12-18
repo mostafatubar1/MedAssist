@@ -33,9 +33,9 @@ function mountDoctorDashboard(container, isDemo) {
     ).sort(queueSort[sort] ?? newest);
   }
   function results(){if(state==="loading")return loadingState("Loading triage queue");if(state==="unavailable")return statusBanner({title:"Triage queue unavailable",body:error});if(state==="error")return statusBanner({tone:"error",title:"Could not load the triage queue",body:error,action:'<button class="button button--secondary button--small" data-action="reload" type="button">Retry</button>'});if(state==="empty")return emptyState("The queue is clear","There are no patient questions right now.");const list=filtered();if(!list.length)return emptyState("No matching questions","Adjust the search or filters to see more of the queue.");return `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Patient</th><th>Question</th><th>Status</th>${isDemo ? "<th>Urgency</th>" : ""}<th>Received</th><th><span class="sr-only">Open</span></th></tr></thead><tbody>${list.map(rowTable).join("")}</tbody></table></div><div class="queue-cards">${list.map(rowCard).join("")}</div>`}
-  function rowName(row){return escapeHtml(row.patient_name||`Patient ${compactId(row.patient_id,4)}`)}
-  function rowTable(row){return `<tr><td><strong>${rowName(row)}</strong><span class="table-subline mono">${escapeHtml(compactId(row.patient_id))}</span></td><td class="question-cell">${escapeHtml(row.text)}</td><td>${statusDot(row.status)}</td>${isDemo ? `<td>${urgency(row.urgency)}</td>` : ""}<td><time datetime="${escapeHtml(row.created_at)}">${escapeHtml(relativeTime(row.created_at))}</time><span class="table-subline">${escapeHtml(formatDateTime(row.created_at))}</span></td><td><a class="row-link" href="/doctor/chat?patient=${encodeURIComponent(row.patient_id)}" data-link aria-label="Open thread for ${rowName(row)}">${icon("chevron",18)}</a></td></tr>`}
-  function rowCard(row){return `<article class="queue-card"><div class="queue-card__top"><div><strong>${rowName(row)}</strong><span>${escapeHtml(relativeTime(row.created_at))}</span></div>${statusDot(row.status)}</div><p>${escapeHtml(row.text)}</p><div class="queue-card__footer">${isDemo ? urgency(row.urgency) : ""}<a href="/doctor/chat?patient=${encodeURIComponent(row.patient_id)}" data-link>Open thread ${icon("chevron",15)}</a></div></article>`}
+  function rowName(row){return escapeHtml(row.patient_name||`Patient ${compactId(row.patient_id,8)}`)}
+  function rowTable(row){return `<tr><td><strong>${rowName(row)}</strong><span class="table-subline mono">${escapeHtml(row.patient_id)}</span></td><td class="question-cell">${escapeHtml(row.text)}</td><td>${statusDot(row.status)}</td>${isDemo ? `<td>${urgency(row.urgency)}</td>` : ""}<td><time datetime="${escapeHtml(row.created_at)}">${escapeHtml(relativeTime(row.created_at))}</time><span class="table-subline">${escapeHtml(formatDateTime(row.created_at))}</span></td><td><a class="row-link" href="/doctor/chat?patient=${encodeURIComponent(row.patient_id)}" data-link aria-label="Open thread for ${rowName(row)}">${icon("chevron",18)}</a></td></tr>`}
+  function rowCard(row){return `<article class="queue-card"><div class="queue-card__top"><div><strong>${rowName(row)}</strong><span>${escapeHtml(relativeTime(row.created_at))}</span><span class="table-subline mono">${escapeHtml(row.patient_id)}</span></div>${statusDot(row.status)}</div><p>${escapeHtml(row.text)}</p><div class="queue-card__footer">${isDemo ? urgency(row.urgency) : ""}<a href="/doctor/chat?patient=${encodeURIComponent(row.patient_id)}" data-link>Open thread ${icon("chevron",15)}</a></div></article>`}
   function render(){const pending=rows.filter((r)=>r.status==="pending").length,answered=rows.filter((r)=>r.status==="answered").length,patients=new Set(rows.map((r)=>r.patient_id)).size;container.innerHTML=`<div class="content-page content-page--wide">${pageHeader({eyebrow:"Clinical workspace",title:"Triage queue",description:"Review submitted questions and open patient conversations.",actions:'<a class="button button--primary" href="/doctor/chat" data-link>Open patient threads</a>'})}<section class="metric-strip" aria-label="Queue summary"><div><span>Total questions</span><strong>${rows.length}</strong></div><div><span>Awaiting review</span><strong>${pending}</strong></div><div><span>Answered</span><strong>${answered}</strong></div><div><span>Patients</span><strong>${patients}</strong></div></section><section class="content-section queue-section">${sectionHeading("Patient questions",state==="ready"?`${filtered().length} of ${rows.length} shown`:"Loading queue")}<div class="toolbar toolbar--queue"><label class="search-field">${icon("search")}<span class="sr-only">Search queue</span><input id="queue-search" type="search" value="${escapeHtml(search)}" placeholder="Search patient or question"></label><label class="filter-field"><span>Status</span><select id="queue-status"><option value="all">All statuses</option>${queueStatuses.map((value) => `<option value="${value}"${status === value ? " selected" : ""}>${titleCase(value)}</option>`).join("")}</select></label>${isDemo?`<label class="filter-field"><span>Urgency</span><select id="queue-urgency"><option value="all">All urgency</option>${["urgent","priority","routine"].map(v=>`<option value="${v}"${urgencyFilter===v?" selected":""}>${titleCase(v)}</option>`).join("")}</select></label>`:""}<label class="filter-field"><span>Sort</span><select id="queue-sort">${isDemo?`<option value="urgency"${sort==="urgency"?" selected":""}>Demo urgency</option>`:""}<option value="newest"${sort==="newest"?" selected":""}>Newest first</option><option value="oldest"${sort==="oldest"?" selected":""}>Oldest first</option><option value="status"${sort==="status"?" selected":""}>Status</option></select></label></div><div id="queue-results">${results()}</div></section></div>`;bind()}
   function update(){container.querySelector("#queue-results").innerHTML=results();container.querySelector(".section-heading p").textContent=`${filtered().length} of ${rows.length} shown`;container.querySelector('[data-action="reload"]')?.addEventListener("click",load)}
   function bind(){container.querySelector("#queue-search")?.addEventListener("input",e=>{search=e.target.value;update()});container.querySelector("#queue-status")?.addEventListener("change",e=>{status=e.target.value;update()});container.querySelector("#queue-urgency")?.addEventListener("change",e=>{urgencyFilter=e.target.value;update()});container.querySelector("#queue-sort")?.addEventListener("change",e=>{sort=e.target.value;update()});container.querySelector('[data-action="reload"]')?.addEventListener("click",load)}
@@ -72,6 +72,8 @@ function mountAdminDashboard(container, isDemo) {
   let analyticsState = "idle", analyticsError = "";
   let reviews = [], reviewsState = "idle", reviewsError = "";
   let adminAnalytics = null;
+  let evaluatedSample = null;
+  let reviewOffset = 0, reviewsHaveMore = false;
   let invitationBusy = false;
   let invitationError = "";
   let mutationBusy = false;
@@ -138,7 +140,7 @@ function mountAdminDashboard(container, isDemo) {
     if (!isDemo) {
       const data = adminAnalytics;
       const rate = data.questions ? Math.round(data.answered / data.questions * 100) : null;
-      const accuracy = data.reviewed ? Math.round(data.correct / data.reviewed * 100) : null;
+      const accuracy = evaluatedSample?.accuracy;
       const categories = new Map();
       for (const row of data.daily) categories.set(row.category, (categories.get(row.category) || 0) + row.count);
       const max = Math.max(1, ...categories.values());
@@ -148,7 +150,9 @@ function mountAdminDashboard(container, isDemo) {
       const concernList = (title, values = {}) => Object.keys(values).length
         ? `<div><h3>${title}</h3><ul>${Object.entries(values).map(([label, count]) => `<li>${escapeHtml(label)} · ${count}</li>`).join("")}</ul></div>`
         : "";
-      return `<section class="metric-strip" aria-label="Usage analytics"><div><span>Active submitters</span><strong>${data.active_submitters}</strong><small>${escapeHtml(formatDateTime(data.since))} – ${escapeHtml(formatDateTime(data.until))}</small></div><div><span>Questions</span><strong>${data.questions}</strong><small>Within this period</small></div><div><span>Answer rate</span><strong>${rate === null ? "—" : `${rate}%`}</strong><small>${data.answered} of ${data.questions} submitted</small></div><div><span>Accuracy</span><strong>${accuracy === null ? "Not measured" : `${accuracy}%`}</strong><small>${data.reviewed ? `${data.correct} correct of ${data.reviewed} reviewed` : "No answers reviewed"}</small></div></section><section class="content-section analytics-panel">${sectionHeading("Question categories", "Last 30 days")}${roleVolume ? `<p>${roleVolume}</p>` : ""}${categories.size ? `<div class="analytics-bars">${[...categories].map(([label, value]) => `<div><span>${escapeHtml(label)}</span><div aria-label="${escapeHtml(label)}: ${value} questions"><i style="width:${value / max * 100}%"></i></div><strong>${value}</strong></div>`).join("")}</div>` : emptyState("No questions in this period", "Category counts will appear after questions are submitted.")}</section><section class="content-section">${sectionHeading("Feedback concerns", "Counts from submitted feedback")}<div class="metric-strip"><div><span>Helpful</span><strong>${data.helpful}</strong></div><div><span>Not helpful</span><strong>${data.not_helpful}</strong></div><div><span>Accuracy concerns</span><strong>${data.accuracy_concerns}</strong></div><div><span>Answers reviewed</span><strong>${data.reviewed}</strong></div></div>
+      return `<section class="metric-strip" aria-label="Usage analytics"><div><span>Active submitters</span><strong>${data.active_submitters}</strong><small>${escapeHtml(formatDateTime(data.since))} – ${escapeHtml(formatDateTime(data.until))}</small></div><div><span>Questions</span><strong>${data.questions}</strong><small>Within this period</small></div><div><span>Answer rate</span><strong>${rate === null ? "—" : `${rate}%`}</strong><small>${data.answered} of ${data.questions} submitted</small></div><div><span>Accuracy</span><strong>${accuracy == null ? "Not measured" : `${(accuracy * 100).toFixed(1)}%`}</strong>
+      <small>${accuracy == null ? "No reviewed sample" : `${evaluatedSample.accuracy_correct} of ${evaluatedSample.accuracy_reviewed} reviewed · ${escapeHtml(evaluatedSample.date)}`}</small>
+      <a href="/admin/evaluation" data-link>Evaluation details</a></div></section><section class="content-section analytics-panel">${sectionHeading("Question categories", "Last 30 days")}${roleVolume ? `<p>${roleVolume}</p>` : ""}${categories.size ? `<div class="analytics-bars">${[...categories].map(([label, value]) => `<div><span>${escapeHtml(label)}</span><div aria-label="${escapeHtml(label)}: ${value} questions"><i style="width:${value / max * 100}%"></i></div><strong>${value}</strong></div>`).join("")}</div>` : emptyState("No questions in this period", "Category counts will appear after questions are submitted.")}</section><section class="content-section">${sectionHeading("Feedback concerns", "Counts from submitted feedback")}<div class="metric-strip"><div><span>Helpful</span><strong>${data.helpful}</strong></div><div><span>Not helpful</span><strong>${data.not_helpful}</strong></div><div><span>Accuracy concerns</span><strong>${data.accuracy_concerns}</strong></div></div>
       ${concernList("Concerns by category", data.concerns_by_category)}${concernList("Concerns by cited source", data.concerns_by_source)}</section>`;
     }
     const max = Math.max(...demoAnalytics.categories.map((item) => item.value));
@@ -166,8 +170,30 @@ function mountAdminDashboard(container, isDemo) {
     if (!isDemo && reviewsState === "loading") return loadingState("Loading answer review queue");
     if (!isDemo && reviewsState === "error") return statusBanner({ tone: "error", title: "Review queue unavailable", body: reviewsError, action: '<button class="button button--small button--secondary" type="button" data-action="reload-reviews">Retry</button>' });
     if (isDemo) return statusBanner({ tone: "warning", title: "Review queue is live only", body: "Demo sessions do not save assessment records." });
-    if (!reviews.length) return emptyState("No feedback to review", "Feedback concerns will appear here for an authorized reviewer.");
-    return `<section class="content-section admin-panel">${sectionHeading("Answer feedback review", `${reviews.length} item${reviews.length === 1 ? "" : "s"}`)}<p class="review-note">Record the reviewer’s assessment.</p><div class="user-list">${reviews.map((item) => `<article class="user-row"><span class="user-row__avatar" aria-hidden="true">${icon("chat", 17)}</span><div class="user-row__identity"><strong>${escapeHtml(item.category || "General question")}</strong><span>${item.sources.length ? escapeHtml(item.sources.join(" · ")) : "No source titles available"}</span><small>Answer ${escapeHtml(compactId(item.answer_id))} · ${escapeHtml(formatDateTime(item.created_at))}</small></div><div class="user-row__meta">${badge(titleCase(item.rating.replaceAll("-", " ")), item.rating === "helpful" ? "green" : "amber")}${item.accuracy_concern ? badge("Accuracy concern", "red") : ""}${badge(item.review ? titleCase(item.review) : "Not reviewed", item.review === "correct" ? "green" : item.review === "incorrect" ? "red" : "neutral")}</div><label class="filter-field"><span class="sr-only">Assessment for answer ${escapeHtml(compactId(item.answer_id))}</span><select data-review="${item.answer_id}"${mutationBusy ? " disabled" : ""}><option value="">Choose assessment</option><option value="correct"${item.review === "correct" ? " selected" : ""}>Correct</option><option value="incorrect"${item.review === "incorrect" ? " selected" : ""}>Incorrect</option><option value="follow-up"${item.review === "follow-up" ? " selected" : ""}>Needs follow-up</option></select></label></article>`).join("")}</div></section>`;
+    if (!reviews.length && !reviewOffset) return emptyState("No feedback to review", "Submitted feedback will appear here for triage.");
+    const actions = [[ "referred", "Refer for follow-up" ], [ "resolved", "Mark follow-up complete" ]];
+    return `<section class="content-section admin-panel">
+      ${sectionHeading("Answer feedback triage", reviews.length ? `Items ${reviewOffset + 1}–${reviewOffset + reviews.length}` : "No items on this page")}
+      <p class="review-note">Use the answer ID and public sources to refer a concern for independent review. Accuracy results come from the reviewed sample in <a href="/admin/evaluation" data-link>RAG evaluation</a>.</p>
+      <div class="user-list">${reviews.map((item) => `<article class="user-row">
+        <span class="user-row__avatar" aria-hidden="true">${icon("chat", 17)}</span>
+        <div class="user-row__identity"><strong>${escapeHtml(item.category || "General question")}</strong>
+          <span>${item.sources.length ? escapeHtml(item.sources.join(" · ")) : "No source titles available"}</span>
+          <small>Answer ${escapeHtml(item.answer_id)} · ${escapeHtml(formatDateTime(item.created_at))}</small>
+          ${item.passage_ids.length ? `<details><summary>Passage identifiers</summary>
+            <ul>${item.passage_ids.map((id) => `<li class="mono">${escapeHtml(id)}</li>`).join("")}</ul></details>` : ""}
+        </div>
+        <div class="user-row__meta">${badge(titleCase(item.rating.replaceAll("-", " ")), item.rating === "helpful" ? "green" : "amber")}
+          ${item.accuracy_concern ? badge("Accuracy concern", "red") : ""}${badge(item.status ? titleCase(item.status) : "Awaiting triage")}</div>
+        <label class="filter-field"><span class="sr-only">Triage for answer ${escapeHtml(item.answer_id)}</span>
+          <select data-review="${escapeHtml(item.answer_id)}"${mutationBusy ? " disabled" : ""}><option value="">Choose action</option>
+            ${actions.filter(([value]) => value !== item.status).map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
+          </select></label></article>`).join("")}</div>
+      <div class="form-actions">
+        <button class="button button--secondary" type="button" data-review-page="previous"${reviewOffset ? "" : " disabled"}>Previous page</button>
+        <button class="button button--secondary" type="button" data-review-page="next"${reviewsHaveMore ? "" : " disabled"}>Next page</button>
+      </div></section>`;
+
   }
 
   function currentPanel() {
@@ -264,25 +290,31 @@ function mountAdminDashboard(container, isDemo) {
         return;
       }
       void mutateAdmin(async () => {
-        settings = await api.updateAdminSettings({ registration_open: form.has("registrationOpen"), forum_posting: form.has("forumPosting") });
-        settings.registrationOpen = settings.registration_open;
+        const result = await api.updateAdminSettings({ registration_open: form.has("registrationOpen"), forum_posting: form.has("forumPosting") });
+        applyLiveSettings(result);
         notice = "System settings saved.";
         settingsState = "ready";
         render();
       });
     });
     container.querySelectorAll("[data-review]").forEach((select) => select.addEventListener("change", () => {
-      const assessment = select.value;
-      if (!assessment) return;
-      const answerId = select.dataset.review;
+      const status = select.value;
+      const item = reviews.find((entry) => entry.answer_id === select.dataset.review);
+      if (!status || !item) return;
       void mutateAdmin(async () => {
-        await api.reviewFeedback(answerId, { review: assessment });
-        const item = reviews.find((entry) => entry.answer_id === answerId);
-        if (item) item.review = assessment;
-        notice = "Manual answer assessment recorded.";
-        render();
+        await api.reviewFeedback(item.answer_id, { status, version: item.version });
+        await loadAdminSection("reviews", false);
+        notice = "Feedback triage updated.";
       });
     }));
+    container.querySelectorAll("[data-review-page]").forEach((button) => button.addEventListener("click", () => {
+      reviewOffset = Math.max(0, reviewOffset + (button.dataset.reviewPage === "next" ? 25 : -25));
+      loadAdminSection("reviews");
+    }));
+  }
+
+  function applyLiveSettings(result) {
+    settings = { ...settings, registrationOpen: result.registration_open, forumPosting: result.forum_posting };
   }
 
   async function mutateAdmin(work) {
@@ -313,11 +345,24 @@ function mountAdminDashboard(container, isDemo) {
       if (section === "users") { users = await api.getAdminUsers(options); usersState = "ready"; }
       if (section === "settings") {
         const result = await api.getAdminSettings(options);
-        settings = { ...settings, registrationOpen: result.registration_open, forumPosting: result.forum_posting };
+        applyLiveSettings(result);
         settingsState = "ready";
       }
-      if (section === "analytics") { adminAnalytics = await api.getAdminAnalytics(options); analyticsState = "ready"; }
-      if (section === "reviews") { reviews = await api.getFeedbackReviews(options); reviewsState = "ready"; }
+      if (section === "analytics") {
+        const [usage, evaluation] = await Promise.allSettled([api.getAdminAnalytics(options), api.getEvaluationStatus(options)]);
+        if (request.signal.aborted) return;
+        if (usage.status === "rejected") throw usage.reason;
+        adminAnalytics = usage.value;
+        evaluatedSample = evaluation.status === "fulfilled" ? evaluation.value.run : null;
+        analyticsState = "ready";
+      }
+      if (section === "reviews") {
+        const result = await api.getFeedbackReviews(reviewOffset, options);
+        if (request.signal.aborted) return;
+        reviews = result.items;
+        reviewsHaveMore = result.has_more;
+        reviewsState = "ready";
+      }
     } catch (error) {
       if (request.signal.aborted) return;
       if (section === "users") { usersState = "error"; usersError = describeApiError(error); }

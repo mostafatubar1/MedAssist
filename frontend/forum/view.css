@@ -1,0 +1,5 @@
+@media (min-width: 901px) and (max-width: 1200px) {
+  .forum-toolbar { grid-template-columns: 1fr; }
+}
+.forum-report-form { padding: 1rem; border-top: 1px solid var(--line); }
+.forum-report-form .field { margin-bottom: .75rem; }

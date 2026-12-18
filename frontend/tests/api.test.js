@@ -84,7 +84,7 @@ test("public authentication never includes a live or demo token", async (t) => {
 test("forum listing omits unselected filters", async (t) => {
   t.mock.method(globalThis, "fetch", async (url) => {
     assert.equal(url, "https://medassist.invalid/api/forum/topics?q=clinical+evidence");
-    return fakeJson([]);
+    return fakeJson({ items: [], posting_enabled: false });
   });
-  assert.deepEqual(await api.listForumTopics({ q: "clinical evidence", category: undefined }), []);
+  assert.deepEqual(await api.listForumTopics({ q: "clinical evidence", category: undefined }), { items: [], posting_enabled: false });
 });

@@ -1,0 +1,11 @@
+{
+  "edit_persisted": false,
+  "after_delete": "Skip to main content\nMedAssist\nTriage queue\nPatient threads\nCommunity\nMy questions\nD\ndoctor@example.com\nDoctor\nPatient threads\nPatients\n1 thread\nSearch patient threads\nS\nSynthetic Patient\n2 minutes ago\nWhat is a polygon?\nAnswered\nS\nSynthetic Patient\n\nShared conversation\n\nID 20000000-0000-4000-8000-000000000001\nAnswered\nConversation\nPatient record\nConnected chart\n\nSynthetic Patient \u00b7 ID 20000000-0000-4000-8000-000000000001\n\nNo linked FHIR chart\n\nNew consultation note\nRelated answer\nNone\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:05 PM\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:20 PM\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:22 PM\nSave note\nDec 18, 2026, 1:24 PM\n\nEdited synthetic baseline note\n\nEdit\nDelete\n\nPermanently delete this note?\n\nConfirm\nCancel",
+  "network": [
+    "200 GET http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes",
+    "200 PUT http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes/357e6a14-790c-4896-bbef-2d0800a263ff",
+    "200 GET http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes",
+    "200 GET http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes"
+  ],
+  "interpretation": "edit_persisted false was a read-before-load race; after_delete text contains edited note after reload. A separate browser session waited for that edited note and confirmed deletion via the in-page Confirm button; UI displayed Note deleted and No saved notes."
+}

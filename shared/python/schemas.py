@@ -15,6 +15,7 @@ from pydantic import (
     StrictBool,
     StringConstraints,
     field_validator,
+    model_validator,
 )
 
 
@@ -149,12 +150,22 @@ class BodyMapContext(RequestBody):
         return areas
 
 
+MAX_QUESTION_MAP_AREAS = 24
+
+
 class QuestionCreate(RequestBody):
     request_id: UUID
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
     category: QuestionCategory
     body_map: BodyMapContext | None = None
     external_ok: StrictBool
+
+    @field_validator("body_map")
+    @classmethod
+    def bounded_map(cls, body_map: BodyMapContext | None) -> BodyMapContext | None:
+        if body_map and len(body_map.areas) > MAX_QUESTION_MAP_AREAS:
+            raise ValueError(f"Questions can include up to {MAX_QUESTION_MAP_AREAS} body-map areas.")
+        return body_map
 
 
 class Question(Record):
@@ -259,6 +270,10 @@ class ConversationMessage(BaseModel):
     timestamp: UtcTimestamp
     has_reference: bool = False
     answer_id: UUID | None = None
+    question_id: UUID | None = None
+    status: QuestionStatus | None = None
+    reason: str | None = None
+    sources: list[Citation] = Field(default_factory=list)
 
 
 class PatientThreadSummary(BaseModel):
@@ -279,10 +294,24 @@ class EvaluationRun(BaseModel):
     date: date
     index_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
     n: int = Field(gt=0)
+    sample_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
+    accuracy_reviewed: int | None = Field(default=None, gt=0)
+    accuracy_correct: int | None = Field(default=None, ge=0)
     accuracy: float | None = Field(default=None, ge=0, le=1)
     faithfulness: float | None = Field(default=None, ge=0, le=1)
     retrieval_quality: float | None = Field(default=None, ge=0, le=1)
     latency_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def accuracy_sample(self) -> EvaluationRun:
+        reviewed, correct = self.accuracy_reviewed, self.accuracy_correct
+        if self.accuracy is None:
+            if reviewed is not None or correct is not None:
+                raise ValueError("Accuracy counts require an accuracy result.")
+        elif (reviewed is None or correct is None or not correct <= reviewed <= self.n
+              or abs(self.accuracy - correct / reviewed) > 0.00001):
+            raise ValueError("Accuracy must match the reviewed sample counts.")
+        return self
 
 
 class EvaluationStatus(BaseModel):

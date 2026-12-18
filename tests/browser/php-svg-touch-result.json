@@ -1,0 +1,19 @@
+{
+  "label": "Open head",
+  "box": {
+    "x": 69.76304626464844,
+    "y": 321.80950927734375,
+    "width": 34.90131378173828,
+    "height": 25.40655517578125
+  },
+  "target": {
+    "hit": "<path class=\"body-region__shape\" d=\"m 19.748825,6.7034949 0.0203,-2.20747 -3.96689,-2.7637 -3.74099,2.23559 -0.006,2.63528 -0.60741,0.0403 0.27408,1.82447 0.97635,0.33932 0.44244,2.1802901 1.82222,2.0",
+    "within": false
+  },
+  "center_drill": "Open head",
+  "point": {
+    "x": 85.26304626464844,
+    "y": 323.30950927734375
+  },
+  "after": "Skip to main content\nMedAssist\nChatbot\nCommunity\nSettings\nBody map\nOpen chatbot\n\u2190 Whole body\nHead and face\n2D map\n3D view\nFace\nBack of head\nForehead\nRight temple\nLeft temple\nRight eye\nLeft eye\nNose\nRight cheek\nLeft cheek\nLips and mouth\nJaw and chin\nRight ear\nLeft ear\nUpper back of head\nLeft back of head\nRight back of head\nNape of neck\nNothing selected\nSelect an area\n\nEmergency? Contact local emergency services."
+}

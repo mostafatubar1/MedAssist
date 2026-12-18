@@ -40,6 +40,7 @@ class Notes(BaseModel):
 
 class ExportConfirmation(RequestBody):
     confirm: Literal[True]
+    chart_id: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9.-]{1,64}$")] | None = None
 
 
 def _authorized(db: Session, doctor_id: UUID, patient_id: UUID) -> None:
@@ -123,9 +124,11 @@ def get_chart(patient_id: UUID, user: Doctor, db: DB) -> dict[str, str]:
 
 
 @router.post("/{patient_id}/notes/{note_id}/export")
-def export_note(patient_id: UUID, note_id: UUID, _body: ExportConfirmation, user: Doctor, db: DB) -> Note:
+def export_note(patient_id: UUID, note_id: UUID, body: ExportConfirmation, user: Doctor, db: DB) -> Note:
     _authorized(db, user.id, patient_id)
     chart = fhir.read_chart(patient_id)
+    if body.chart_id is not None and body.chart_id != chart["id"]:
+        raise HTTPException(409, "The linked chart changed. Verify the chart and confirm again.")
     append_audit(db, user.id, "consultation.note.export_requested", note_id)
     row = _owned(db, user.id, patient_id, note_id)
     if row.ehr_document_id:

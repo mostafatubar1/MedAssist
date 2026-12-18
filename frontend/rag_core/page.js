@@ -1,4 +1,5 @@
-import { badge, emptyState, escapeHtml, pageHeader, safeUrl, statusBanner } from "../components/ui.js";
+import { badge, emptyState, escapeHtml, pageHeader, statusBanner } from "../components/ui.js";
+import { citationsMarkup } from "../components/citations.js";
 import { icon } from "../components/icons.js";
 import { DEMO_DATA_ENABLED } from "../config.js";
 import { demoPatientMessages, demoQuestionHistory, demoRelatedQuestions } from "../demo/data.js";
@@ -6,6 +7,9 @@ import { formatDateTime, relativeTime, titleCase } from "../utils/format.js";
 import { bodyMapSummaryIcon, BODY_MAP_REGION_CATALOG } from "../body_map/page.js";
 import { readBodyMapContext, clearBodyMapContext } from "../body_map/storage.js";
 import { api, describeApiError } from "../api/client.js";
+
+const MAX_QUESTION_MAP_AREAS = 24;
+const returningDrafts = new WeakMap();
 
 const CATEGORIES = ["Symptoms", "Treatments", "Drug interactions", "Preventive care"];
 const FEEDBACK_OPTIONS = [
@@ -39,26 +43,6 @@ function confidenceDetails(value) {
   if (safe >= .8) return [safe, "Strong grounding", "green"];
   if (safe >= .55) return [safe, "Moderate grounding", "amber"];
   return [safe, "Limited grounding", "red"];
-}
-
-function citationsMarkup(sources) {
-  const entries = sources.map((source, index) => {
-    const url = safeUrl(source.url);
-    const title = escapeHtml(source.title);
-    const site = url === "#" ? "" : escapeHtml(new URL(source.url).hostname);
-    return `<li>
-      <span class="citation-index">${index + 1}</span>
-      <div class="citation-content">
-        ${url === "#" ? `<strong>${title}</strong>` : `<a href="${url}" target="_blank" rel="noreferrer"><span>${title}</span>${icon("external", 14)}</a>`}
-        ${site ? `<span class="citation-site">${site}</span>` : ""}
-        ${source.snippet ? `<p>${escapeHtml(source.snippet)}</p>` : ""}
-      </div>
-    </li>`;
-  }).join("");
-  return `<section class="citations" aria-label="Sources">
-    <div class="citations__heading"><strong>Sources</strong><span>${sources.length} reference${sources.length === 1 ? "" : "s"}</span></div>
-    ${entries ? `<ol>${entries}</ol>` : '<p class="muted">No sources were included.</p>'}
-  </section>`;
 }
 
 function answerDetailsMarkup(answer) {
@@ -121,9 +105,13 @@ export function mountPatientChat(container, context) {
   let history = isDemo && isPatient ? structuredClone(demoQuestionHistory) : [];
   let bodyMapContext = isPatient ? readBodyMapContext(context.user.id, BODY_MAP_REGION_CATALOG) : null;
   let tab = "ask";
-  let category = "Symptoms";
+  const account = context.user;
+  const restored = returningDrafts.get(account);
+  returningDrafts.delete(account);
+  let category = restored?.category || "Symptoms";
   let responseFeedback = "";
-  let draftText = "";
+  let draftText = restored?.text || "";
+  let excludeMap = false;
   let historySearch = "";
   let historyStatus = "all";
   let historyCategory = "all";
@@ -145,13 +133,15 @@ export function mountPatientChat(container, context) {
   }
 
   function refreshRelatedQuestions() {
+    const historyCount = container.querySelector('[data-tab="history"] span');
+    if (historyCount) historyCount.textContent = String(history?.length || 0);
     const related = container.querySelector("#related-questions");
     if (related) related.innerHTML = relatedMarkup();
   }
 
   function bodyMapContextMarkup() {
     if (!bodyMapContext) return "";
-    return `<section class="chat-body-context" aria-labelledby="body-context-title"><header><span class="chat-body-context__icon" aria-hidden="true">${icon("body", 20)}</span><div><p class="step-label">Attached</p><h2 id="body-context-title">Body map</h2><span>${bodyMapContext.areas.length} area${bodyMapContext.areas.length === 1 ? "" : "s"} · ${escapeHtml(relativeTime(bodyMapContext.createdAt))}</span></div><button class="text-button" type="button" data-action="remove-body-context">Remove</button></header><div class="chat-body-context__areas">${bodyMapContext.areas.map((area) => `<article><div><strong>${escapeHtml(area.region)}</strong><span>${escapeHtml(area.painType)} · ${escapeHtml(area.duration)}</span></div>${badge(`${area.severity}/10`, area.severity >= 8 ? "red" : area.severity >= 5 ? "amber" : "teal")}</article>`).join("")}</div><footer>${icon("activity", 15)}<span>Included with your next question.</span></footer></section>`;
+    return `<section class="chat-body-context" aria-labelledby="body-context-title"><header><span class="chat-body-context__icon" aria-hidden="true">${icon("body", 20)}</span><div><p class="step-label">Attached</p><h2 id="body-context-title">Body map</h2><span>${bodyMapContext.areas.length} area${bodyMapContext.areas.length === 1 ? "" : "s"} · ${escapeHtml(relativeTime(bodyMapContext.createdAt))}</span></div><button class="text-button" type="button" data-action="remove-body-context">Remove</button></header><div class="chat-body-context__areas">${bodyMapContext.areas.map((area) => `<article><div><strong>${escapeHtml(area.region)}</strong><span>${escapeHtml(area.painType)} · ${escapeHtml(area.duration)}</span></div>${badge(`${area.severity}/10`, area.severity >= 8 ? "red" : area.severity >= 5 ? "amber" : "teal")}</article>`).join("")}</div><footer>${icon("activity", 15)}<span>Stays attached for subsequent questions until removed or replaced.</span></footer></section>`;
   }
 
   function patientQuestionMarkup(message) {
@@ -178,13 +168,20 @@ export function mountPatientChat(container, context) {
       </section>` : ""}
       <form class="composer" id="question-form">
         <div class="composer__header">
-          <label for="patient-question">Your question${bodyMapContext ? " about the attached body map" : ""}</label>
+          <label for="patient-question">Your question</label>
           <label class="composer-category" for="question-category">
             <span>Category</span>
             <select id="question-category">${CATEGORIES.map((item) => `<option${category === item ? " selected" : ""}>${item}</option>`).join("")}</select>
           </label>
         </div>
         <textarea id="patient-question" rows="3" placeholder="${bodyMapContext ? "What would you like to understand about these details?" : "Ask a general health question"}" maxlength="1200"${busy ? " disabled" : ""}>${escapeHtml(draftText)}</textarea>
+        ${bodyMapContext ? `<label class="permission-check">
+          <input id="exclude-body-map" type="checkbox"${excludeMap ? " checked" : ""}>
+          <span><strong>Exclude the body map from this question</strong>
+            <span>${bodyMapContext.areas.length > MAX_QUESTION_MAP_AREAS
+              ? `A question can include up to ${MAX_QUESTION_MAP_AREAS} areas. Edit the map to include it.`
+              : `${bodyMapContext.areas.length} selected area${bodyMapContext.areas.length === 1 ? "" : "s"}`}</span></span>
+        </label>` : ""}
         ${isDemo ? "" : `<label class="permission-check">
           <input id="external-approval" type="checkbox" aria-labelledby="approval-label" aria-describedby="approval-detail">
           <span>
@@ -235,13 +232,16 @@ export function mountPatientChat(container, context) {
   function render() {
     const count = bodyMapContext?.areas.length || 0;
     const mapLabel = count ? `Edit body map, ${count} selected area${count === 1 ? "" : "s"}` : "Open body map";
-    const headerActions = `<button class="button button--secondary body-map-launcher${count ? " has-selection" : ""}" type="button" data-action="open-body-map" aria-label="${mapLabel}">${bodyMapSummaryIcon(bodyMapContext)}<span>Body map</span>${count ? `<strong>${count}</strong>` : ""}</button>`;
+    const headerActions = `<button class="button button--secondary body-map-launcher${count ? " has-selection" : ""}" type="button"${busy ? " disabled" : ""} data-action="open-body-map" aria-label="${mapLabel}">${bodyMapSummaryIcon(bodyMapContext)}<span>Body map</span>${count ? `<strong>${count}</strong>` : ""}</button>`;
     container.innerHTML = `<div class="content-page chat-page">${pageHeader({ title: isPatient ? "Chatbot" : "My questions", actions: isPatient ? headerActions : "" })}${tabsMarkup()}${tab === "ask" ? askMarkup() : historyMarkup()}</div>`;
     bind();
   }
 
   function bind() {
-    container.querySelector('[data-action="open-body-map"]')?.addEventListener("click", () => context.navigate("/patient/body-map?return=chat"));
+    container.querySelector('[data-action="open-body-map"]')?.addEventListener("click", () => {
+      returningDrafts.set(account, { text: draftText, category });
+      context.navigate("/patient/body-map?return=chat");
+    });
     container.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => { tab = button.dataset.tab; feedback = null; render(); }));
     const input = container.querySelector("#patient-question");
     const form = container.querySelector("#question-form");
@@ -254,6 +254,11 @@ export function mountPatientChat(container, context) {
       refreshRelatedQuestions();
     });
     input?.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
+    container.querySelector("#exclude-body-map")?.addEventListener("change", (event) => {
+      excludeMap = event.target.checked;
+      const approval = container.querySelector("#external-approval");
+      if (approval) approval.checked = false;
+    });
     form?.addEventListener("submit", (event) => submit(event, input.value.trim()));
     container.querySelector("#question-category")?.addEventListener("change", (event) => { category = event.target.value; render(); requestAnimationFrame(() => container.querySelector("#patient-question")?.focus()); });
     container.querySelector('[data-action="remove-body-context"]')?.addEventListener("click", () => {
@@ -296,31 +301,39 @@ export function mountPatientChat(container, context) {
   async function submit(event, text) {
     event.preventDefault();
     if (!text || busy) return;
+    const includedMap = excludeMap ? null : bodyMapContext;
     feedback = null;
+    if (includedMap?.areas.length > MAX_QUESTION_MAP_AREAS) {
+      feedback = { tone: "warning", title: "Too many attached areas", body: `Edit the map to at most ${MAX_QUESTION_MAP_AREAS} areas or exclude it for this question.` };
+      render();
+      container.querySelector("#exclude-body-map")?.focus();
+      return;
+    }
     if (!isDemo && !container.querySelector("#external-approval")?.checked) {
       feedback = { tone: "warning", title: "Permission required", body: "Confirm permission for this one submission before asking." }; render(); return;
     }
     if (isDemo) {
       busy = true; render(); await delay(250);
       const created_at = new Date().toISOString();
-      const bodyMapAreas = bodyMapContext?.areas.length || 0;
+      const bodyMapAreas = includedMap?.areas.length || 0;
       messages.push({ id: `q-${Date.now()}`, kind: "question", text, created_at, bodyMapAreas }, { id: `n-${Date.now()}`, kind: "notice", text: "No answer was generated in demo mode.", created_at });
       history.unshift({ id: `history-${Date.now()}`, category, text, status: "pending", created_at, helpful: null, bodyMapAreas });
-      draftText = ""; busy = false; render(); container.querySelector("#patient-question")?.focus(); return;
+      draftText = ""; excludeMap = false; busy = false; render(); container.querySelector("#patient-question")?.focus(); return;
     }
     busy = true; render();
     try {
-      const mapPayload = bodyMapContext ? {
-        created_at: bodyMapContext.createdAt,
-        areas: bodyMapContext.areas.map(({ id, region, painType, severity, duration }) => ({ id, region, pain_type: painType, severity, duration })),
+      const mapPayload = includedMap ? {
+        created_at: includedMap.createdAt,
+        areas: includedMap.areas.map(({ id, region, painType, severity, duration }) => ({ id, region, pain_type: painType, severity, duration })),
       } : undefined;
       const result = await api.askQuestion({ request_id: crypto.randomUUID(), text, category, ...(mapPayload ? { body_map: mapPayload } : {}), external_ok: true });
+      if (routeRequests.signal.aborted) return;
       const q = result.question;
       messages.push({ id: q.id, kind: "question", text: q.text, created_at: q.created_at, bodyMapAreas: mapPayload?.areas.length || 0 });
       if (result.answer) messages.push({ id: result.answer.id, kind: "answer", answer: result.answer });
       else messages.push({ id: `n-${q.id}`, kind: "notice", text: result.reason || "No supported answer was available." });
       history = [{ ...q, answer: result.answer, reason: result.reason, status: q.status }, ...(Array.isArray(history) ? history : [])];
-      draftText = ""; busy = false; tab = "ask"; feedback = result.answer ? null : { tone: "info", title: "No answer generated", body: result.reason || "The evidence did not support an answer." };
+      draftText = ""; excludeMap = false; busy = false; tab = "ask"; feedback = result.answer ? null : { tone: "info", title: "No answer generated", body: result.reason || "The evidence did not support an answer." };
     } catch (error) {
       if (routeRequests.signal.aborted) return;
       await loadHistory().catch(() => {});
@@ -374,9 +387,12 @@ export function mountPatientChat(container, context) {
   }
 
   render();
+  if (restored) requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!routeRequests.signal.aborted) container.querySelector("#patient-question")?.focus({ preventScroll: true });
+  }));
   if (!isDemo) loadHistory().then(() => {
     if (routeRequests.signal.aborted) return;
-    if (tab === "history" || (!draftText && !busy)) render();
+    if (tab === "history") render();
     else refreshRelatedQuestions();
   }).catch((error) => {
     if (routeRequests.signal.aborted) return;

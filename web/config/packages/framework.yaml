@@ -1,0 +1,6 @@
+framework:
+    secret: "medassist-no-cookie-or-signing-use"
+    http_method_override: false
+    handle_all_throwables: true
+    php_errors:
+        log: false

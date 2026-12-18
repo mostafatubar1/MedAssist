@@ -57,6 +57,7 @@
 .body-map-page .anatomy-base path { fill: #d1dcda; stroke: #758985; }
 .body-map-page .body-diagram--anatomy .body-region__shape { fill: #78908b; stroke: #a9c2bc; }
 .body-map-page .body-diagram--anatomy .body-region:hover .body-region__shape { fill: #90b5ad; stroke: #d2fff6; }
+.body-map-page .body-diagram--anatomy .body-region:focus-visible .body-region__shape { fill: #90b5ad; stroke: #fff; stroke-width: 1.2; }
 .body-map-page .body-region.is-active .body-region__shape { stroke: #a6e4d8; }
 .body-map-page .head-silhouette,
 .body-map-page .extremity-silhouette { fill: #d0dad7; }

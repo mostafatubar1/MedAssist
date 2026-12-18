@@ -10,7 +10,8 @@ from sqlalchemy.orm import Session
 from backend.auth.dependencies import require_roles
 from backend.database import get_db
 from backend.models import AnswerModel, PatientModel, QuestionModel, UserModel
-from backend.security.access import append_audit, doctor_can_view_patient, patient_has_consent
+from backend.rag_core.router import reconcile_pending
+from backend.security.access import append_audit, doctor_can_view_patient, patient_has_consent, shared_patient_name
 from shared.python.schemas import ConsentCategory, ConversationMessage, PatientThread, PatientThreadSummary, UserRole
 
 router = APIRouter(prefix="/api/patient-memory", tags=["patient-memory"])
@@ -22,14 +23,16 @@ def list_shared_patients(
     db: Annotated[Session, Depends(get_db)],
 ) -> list[PatientThreadSummary]:
     rows = db.execute(
-        select(PatientModel.id, PatientModel.profile, patient_has_consent(ConsentCategory.profile))
+        select(PatientModel.id, PatientModel.profile, UserModel.display_name, patient_has_consent(ConsentCategory.profile))
+        .join(UserModel, PatientModel.user_id == UserModel.id)
         .where(doctor_can_view_patient(user.id))
         .order_by(PatientModel.created_at.desc(), PatientModel.id)
     )
     result = []
-    for patient_id, profile, shared_profile in rows:
-        name = profile.get("name") if shared_profile and isinstance(profile, dict) else None
-        result.append(PatientThreadSummary(patient_id=patient_id, patient_name=name if isinstance(name, str) else None))
+    for patient_id, profile, label, shared_profile in rows:
+        result.append(PatientThreadSummary(
+            patient_id=patient_id, patient_name=shared_patient_name(profile, label, shared_profile),
+        ))
     append_audit(db, user.id, "patient_memory.patients.read", None)
     db.commit()
     return result
@@ -46,6 +49,7 @@ def get_memory(
     db: Annotated[Session, Depends(get_db)],
 ) -> PatientThread:
     """Return one assigned, consented patient's Q&A as a read-only projection."""
+    reconcile_pending(db)
     patient = db.scalar(
         select(PatientModel).where(
             PatientModel.id == patient_id,
@@ -73,16 +77,19 @@ def get_memory(
             role="patient",
             content=question.text,
             timestamp=question.created_at,
-            has_reference=False,
+            question_id=question.id,
+            status=question.status,
+            reason=question.reason,
         ))
         if answer is not None:
             messages.append(ConversationMessage(
                 role="assistant",
                 content=answer.text,
                 timestamp=answer.created_at,
-                # Historical source snapshots remain available only as a marker.
                 has_reference=bool(answer.sources),
                 answer_id=answer.id,
+                question_id=question.id,
+                sources=answer.sources or [],
             ))
 
     messages.sort(key=lambda message: message.timestamp)

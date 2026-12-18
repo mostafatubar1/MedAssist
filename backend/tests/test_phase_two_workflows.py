@@ -2,7 +2,15 @@ from uuid import UUID, uuid4
 
 from backend.auth.security import create_access_token
 from backend.main import app
-from backend.models import AnswerFeedbackModel, AnswerModel, ConsentSettingModel, PatientModel, QuestionModel, UserModel
+from backend.models import (
+    AnswerFeedbackModel,
+    AnswerModel,
+    AnswerTriageModel,
+    ConsentSettingModel,
+    PatientModel,
+    QuestionModel,
+    UserModel,
+)
 from backend.rag_core.router import get_index_loader
 from shared.python.schemas import ConsentCategory
 
@@ -80,7 +88,7 @@ def test_doctor_owned_questions_and_consultation_note_crud(client, db, monkeypat
     }).status_code == 200
     assert client.post(notes, headers=own_auth, json={"text": "Revoked"}).status_code == 404
 
-def test_admin_review_uses_metadata_and_accuracy_counts_only_resolved_assessments(client, db):
+def test_admin_triage_uses_metadata_and_survives_feedback_replacement(client, db):
     admin = UserModel(email="review-admin-fixture@example.org", role="admin")
     doctor = UserModel(email="review-doctor-fixture@example.org", role="doctor")
     db.add_all([admin, doctor])
@@ -98,14 +106,26 @@ def test_admin_review_uses_metadata_and_accuracy_counts_only_resolved_assessment
     queue = client.get("/api/admin/reviews", headers=auth)
     assert queue.status_code == 200
     assert "private coursework" not in queue.text
-    assert queue.json()[0]["sources"] == ["Worksheet"]
-    assert queue.json()[0]["accuracy_concern"] is True
+    record = queue.json()["items"][0]
+    assert record["sources"] == ["Worksheet"]
+    assert record["accuracy_concern"] is True
     url = f"/api/admin/reviews/{answer.id}"
+    assert client.put(url, headers=auth, json={"status": "correct", "version": record["version"]}).status_code == 422
+    assert client.put(url, headers=auth, json={"status": "referred", "version": record["version"]}).status_code == 204
+    assert client.put(url, headers=auth, json={"status": "resolved", "version": record["version"]}).status_code == 409
+    queue = client.get("/api/admin/reviews", headers=auth, params={"offset": 25}).json()
+    assert queue == {"items": [], "has_more": False}
+    record = client.get("/api/admin/reviews", headers=auth).json()["items"][0]
+    assert record["status"] == "referred"
+    assert client.get("/api/admin/reviews", headers=bearer(doctor)).status_code == 403
 
-    assert client.put(url, headers=auth, json={"review": "follow-up"}).status_code == 204
-    assert client.get("/api/admin/analytics", headers=auth).json()["reviewed"] == 0
-    assert client.put(url, headers=auth, json={"review": "correct"}).status_code == 204
+    feedback = f"/api/rag/answers/{answer.id}/feedback"
+    assert client.delete(feedback, headers=bearer(doctor)).status_code == 204
+    assert db.get(AnswerTriageModel, answer.id).status == "referred"
+    assert client.post(feedback, headers=bearer(doctor), json={"rating": "accuracy-concern"}).status_code == 201
+    assert client.put(url, headers=auth, json={"status": "resolved", "version": record["version"]}).status_code == 409
+    assert client.get("/api/admin/reviews", headers=auth).json()["items"][0]["status"] is None
     analytics = client.get("/api/admin/analytics", headers=auth).json()
-    assert analytics["correct"] == analytics["reviewed"] == 1
+    assert not {"correct", "reviewed"}.intersection(analytics)
     assert analytics["concerns_by_category"] == {"Symptoms": 1}
     assert analytics["concerns_by_source"] == {"Worksheet": 1}

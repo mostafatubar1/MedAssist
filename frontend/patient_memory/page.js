@@ -1,5 +1,6 @@
 import { ApiError, api, describeApiError } from "../api/client.js";
 import { badge, emptyState, escapeHtml, loadingState, pageHeader, statusBanner } from "../components/ui.js";
+import { citationsMarkup } from "../components/citations.js";
 import { mountNotes } from "./notes.js";
 import { icon } from "../components/icons.js";
 import { demoEhrRecord, demoMemories, demoQueue } from "../demo/data.js";
@@ -14,7 +15,8 @@ function summaries(questions) {
     });
   return [...latest.values()].map((question) => ({
     patientId: question.patient_id,
-    displayName: question.patient_name || `Patient ${compactId(question.patient_id, 4)}`,
+    displayName: question.patient_name || `Patient ${compactId(question.patient_id, 8)}`,
+    nameShared: Boolean(question.patient_name),
     preview: question.text,
     updatedAt: question.created_at,
     status: question.status,
@@ -37,6 +39,7 @@ export function mountThreads(container, { user, isDemo }) {
   let detailTab = "conversation";
   let noteDraft = "";
   let noteStatus = "";
+  let unavailableSelection = false;
   const noteDrafts = draftsByDoctor.get(user) ?? new Map();
   if (isDemo) draftsByDoctor.set(user, noteDrafts);
   const queueRequest = new AbortController();
@@ -65,30 +68,44 @@ export function mountThreads(container, { user, isDemo }) {
     if (memoryState === "unavailable") return statusBanner({ title: "Conversation unavailable", body: memoryError });
     if (memoryState === "error") return statusBanner({ tone: "error", title: "Could not load conversation", body: memoryError, action: '<button class="button button--small button--secondary" data-action="reload-memory" type="button">Retry</button>' });
     if (memoryState === "empty") return emptyState("No messages in this thread", "The selected patient has no conversation messages available.");
-    const messages = [...memory.messages]
-      .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
-      .map((message) => `<article class="clinical-message clinical-message--${escapeHtml(message.role)}"><div class="clinical-message__header"><strong>${escapeHtml(titleCase(message.role))}</strong><time datetime="${escapeHtml(message.timestamp)}">${escapeHtml(formatDateTime(message.timestamp))}</time></div><p>${escapeHtml(message.content)}</p><div class="clinical-message__footer">${message.has_reference ? badge("Reference attached", "teal") : ""}</div></article>`)
-      .join("");
+    const messages = memory.messages.map((message) => {
+      const outcome = message.status && message.status !== "answered" ? `<div class="clinical-message__footer">
+        ${badge(titleCase(message.status), message.status === "failed" ? "amber" : "neutral")}
+        <span>${escapeHtml(message.reason || "Checking evidence.")}</span>
+      </div>` : "";
+      const sources = message.sources?.length ? `<details><summary>Sources (${message.sources.length})</summary>
+        ${citationsMarkup(message.sources)}</details>` : (message.has_reference ? badge("Reference attached", "teal") : "");
+      return `<article class="clinical-message clinical-message--${escapeHtml(message.role)}">
+        <div class="clinical-message__header"><strong>${escapeHtml(titleCase(message.role))}</strong>
+          <time datetime="${escapeHtml(message.timestamp)}">${escapeHtml(formatDateTime(message.timestamp))}</time></div>
+        ${message.content.split(/\n[ \t]*\n/).map((text) => `<p>${escapeHtml(text)}</p>`).join("")}
+        ${outcome}${sources}</article>`;
+    }).join("");
     return `<div class="clinical-thread" aria-live="polite">${messages}</div><footer class="thread-readonly">${icon("lock", 17)}<span>Replies are not available.</span></footer>`;
   }
 
   function ehrMarkup() {
-    if (!isDemo) return '<div id="consultation-notes"></div>';
+    if (!isDemo) return memoryState === "loading" ? loadingState("Loading patient record") : '<div id="consultation-notes"></div>';
     return `${noteStatus ? statusBanner({ tone: "success", title: "Draft saved", body: noteStatus, transient: true }) : ""}<div class="ehr-panel"><section aria-labelledby="record-summary-title"><div class="section-heading"><div><h2 id="record-summary-title">Record summary</h2><p>Current patient information</p></div></div><div class="ehr-grid"><article class="ehr-fact"><span>Allergies</span><strong>${escapeHtml(demoEhrRecord.allergies.join(", "))}</strong></article><article class="ehr-fact"><span>Current medications</span><strong>${escapeHtml(demoEhrRecord.medications.join(", "))}</strong></article><article class="ehr-fact"><span>Recent visit</span><strong>${escapeHtml(demoEhrRecord.recentVisit)}</strong></article><article class="ehr-fact"><span>Problem list</span><strong>${escapeHtml(demoEhrRecord.problemList.join(" · "))}</strong></article></div></section><form class="clinical-note-form" id="clinical-note-form"><div><label for="clinical-note">Consultation note</label><span>Saved for this session</span></div><textarea id="clinical-note" rows="6" maxlength="1800" placeholder="Add a consultation note">${escapeHtml(noteDraft)}</textarea><div><small id="note-count">${noteDraft.length}/1800</small><button class="button button--primary button--small" type="submit">Save draft</button></div></form></div>`;
   }
 
   function detail() {
     const selected = threads.find((thread) => thread.patientId === selectedId);
-    if (!selected) return emptyState("Select a patient", "Choose a thread to review its conversation and connected-record state.");
-    const summary = isDemo ? memory?.patient_context || "No patient summary available." : "Shared conversation";
-    return `<header class="patient-context"><div class="patient-context__avatar" aria-hidden="true">${escapeHtml(selected.displayName.charAt(0))}</div><div><h2>${escapeHtml(selected.displayName)}</h2><p>${escapeHtml(summary)}</p><span class="mono">ID ${escapeHtml(compactId(selected.patientId))}</span></div>${selected.status ? badge(titleCase(selected.status), selected.status === "answered" ? "green" : "blue") : ""}</header><div class="view-tabs view-tabs--embedded" role="tablist" aria-label="Patient workspace"><button type="button" role="tab" data-detail-tab="conversation" aria-selected="${detailTab === "conversation"}" tabindex="${detailTab === "conversation" ? "0" : "-1"}" class="${detailTab === "conversation" ? "is-active" : ""}">Conversation</button><button type="button" role="tab" data-detail-tab="ehr" aria-selected="${detailTab === "ehr"}" tabindex="${detailTab === "ehr" ? "0" : "-1"}" class="${detailTab === "ehr" ? "is-active" : ""}">Patient record</button></div><div class="thread-detail__body">${detailTab === "conversation" ? conversationMarkup() : ehrMarkup()}</div>`;
+    if (!selected) return unavailableSelection
+      ? emptyState("Requested patient unavailable", "Choose an assigned patient with conversation sharing enabled.")
+      : emptyState("Select a patient", "Choose a thread to review its conversation and connected-record state.");
+    const summary = isDemo ? memory?.patient_context || "No patient summary available." : selected.nameShared ? "Shared conversation" : "Name withheld. Match the MedAssist patient ID before documenting.";
+    return `<header class="patient-context"><div class="patient-context__avatar" aria-hidden="true">${escapeHtml(selected.displayName.charAt(0))}</div><div><h2>${escapeHtml(selected.displayName)}</h2><p>${escapeHtml(summary)}</p><span class="mono">ID ${escapeHtml(selected.patientId)}</span></div>${selected.status ? badge(titleCase(selected.status), selected.status === "answered" ? "green" : "blue") : ""}</header><div class="view-tabs view-tabs--embedded" role="tablist" aria-label="Patient workspace"><button type="button" role="tab" data-detail-tab="conversation" aria-selected="${detailTab === "conversation"}" tabindex="${detailTab === "conversation" ? "0" : "-1"}" class="${detailTab === "conversation" ? "is-active" : ""}">Conversation</button><button type="button" role="tab" data-detail-tab="ehr" aria-selected="${detailTab === "ehr"}" tabindex="${detailTab === "ehr" ? "0" : "-1"}" class="${detailTab === "ehr" ? "is-active" : ""}">Patient record</button></div><div class="thread-detail__body">${detailTab === "conversation" ? conversationMarkup() : ehrMarkup()}</div>`;
   }
 
   function render() {
     container.innerHTML = `<div class="content-page content-page--wide thread-page">${pageHeader({ title: "Patient threads" })}<div class="thread-workspace"><aside class="thread-list" aria-label="Patient threads"><div class="thread-list__header"><div><h2>Patients</h2><span>${threads.length} thread${threads.length === 1 ? "" : "s"}</span></div><label class="search-field search-field--compact">${icon("search")}<span class="sr-only">Search patient threads</span><input id="thread-search" type="search" value="${escapeHtml(search)}" placeholder="Search patients"></label></div><div class="thread-list__items" id="thread-items">${threadItems()}</div></aside><section class="thread-detail" aria-label="Selected patient workspace" id="thread-detail">${detail()}</section></div></div>`;
     bind();
     const notesHost = container.querySelector("#consultation-notes");
-    if (notesHost && selectedId) mountNotes(notesHost, selectedId, memory?.messages || []);
+    if (notesHost && selectedId) {
+      const patient = threads.find((thread) => thread.patientId === selectedId);
+      mountNotes(notesHost, patient, memory?.messages || []);
+    }
   }
 
   function bind() {
@@ -123,6 +140,7 @@ export function mountThreads(container, { user, isDemo }) {
   function bindThreadButtons() {
     container.querySelectorAll("[data-patient]").forEach((button) => button.addEventListener("click", () => {
       selectedId = button.dataset.patient;
+      unavailableSelection = false;
       memory = null;
       memoryState = "loading";
       detailTab = "conversation";
@@ -175,13 +193,16 @@ export function mountThreads(container, { user, isDemo }) {
         if (withQuestions.has(patient.patient_id)) continue;
         threads.push({
           patientId: patient.patient_id,
-          displayName: patient.patient_name || `Patient ${compactId(patient.patient_id, 4)}`,
+          displayName: patient.patient_name || `Patient ${compactId(patient.patient_id, 8)}`,
+          nameShared: Boolean(patient.patient_name),
           preview: "No shared questions",
         });
       }
       threadState = threads.length ? "ready" : "empty";
-      const requested = threads.find((thread) => thread.patientId === (selectedId || requestedPatientId));
-      selectedId = requested?.patientId ?? threads[0]?.patientId ?? null;
+      const target = selectedId || requestedPatientId;
+      const requested = threads.find((thread) => thread.patientId === target);
+      unavailableSelection = Boolean(target && !requested);
+      selectedId = target ? requested?.patientId ?? null : threads[0]?.patientId ?? null;
       if (selectedId) {
         noteDraft = noteDrafts.get(selectedId) || "";
         loadMemory(selectedId);

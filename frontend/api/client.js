@@ -189,6 +189,7 @@ export const api = {
   updateForumReport: (id, body, options) => request(`/forum/reports/${encodeURIComponent(id)}`, { ...options, method: "PATCH", body }),
   moderateForumTopic: (id, body, options) => request(`/forum/topics/${encodeURIComponent(id)}/moderation`, { ...options, method: "PATCH", body }),
   moderateForumReply: (id, body, options) => request(`/forum/replies/${encodeURIComponent(id)}/moderation`, { ...options, method: "PATCH", body }),
+  getRegistrationStatus: (options) => request("/auth/registration", { ...options, publicRequest: true }),
   signup: (body) => request("/auth/signup", { method: "POST", body, publicRequest: true }),
   login: (body) => request("/auth/login", { method: "POST", body, publicRequest: true }),
   me: (options) => request("/auth/me", options),
@@ -206,9 +207,9 @@ export const api = {
     { ...options, method: noteId ? "PUT" : "POST", body }),
   deleteNote: (patientId, noteId, options) => request(
     `/patient-memory/${encodeURIComponent(patientId)}/notes/${encodeURIComponent(noteId)}`, { ...options, method: "DELETE" }),
-  exportNote: (patientId, noteId, options) => request(
+  exportNote: (patientId, noteId, chartId, options) => request(
     `/patient-memory/${encodeURIComponent(patientId)}/notes/${encodeURIComponent(noteId)}/export`,
-    { ...options, method: "POST", body: { confirm: true } }),
+    { ...options, method: "POST", body: { confirm: true, chart_id: chartId } }),
   listSharedPatients: (options) => request("/patient-memory/patients", options),
   getPatientMemory: (patientId, options) => request(`/patient-memory/${encodeURIComponent(patientId)}`, options),
   getConsents: (options) => request("/security/consents", options),
@@ -223,7 +224,7 @@ export const api = {
   getAdminSettings: (options) => request("/admin/settings", options),
   updateAdminSettings: (body) => request("/admin/settings", { method: "PUT", body }),
   getAdminAnalytics: (options) => request("/admin/analytics", options),
-  getFeedbackReviews: (options) => request("/admin/reviews", options),
+  getFeedbackReviews: (offset, options) => request(queryPath("/admin/reviews", { offset }), options),
   reviewFeedback: (id, body) => request(`/admin/reviews/${encodeURIComponent(id)}`, { method: "PUT", body }),
   getEvaluationStatus: (options) => request("/eval/status", options),
 };

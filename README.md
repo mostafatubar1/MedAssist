@@ -1,6 +1,6 @@
 # MedAssist
 
-MedAssist is a university Software Engineering project for role-based educational questions and controlled review. The responsive interface uses handwritten HTML, CSS and JavaScript modules. A FastAPI application serves the API, SQLAlchemy maps records to SQLite, and Alembic manages the database schema.
+MedAssist is a university Software Engineering project for role-based educational questions and controlled review. The responsive interface uses handwritten HTML, CSS and JavaScript modules. Symfony serves the public API and owns SQLite through Doctrine DBAL and Doctrine Migrations. A private Python worker handles evidence retrieval, generation and reviewed evaluation.
 
 Use fictional, non-identifying input. MedAssist provides educational information and links to source excerpts. Contact local emergency services for emergencies.
 
@@ -19,11 +19,12 @@ See the [Phase I specification](docs/SRS.md) and the [Phase II implementation](d
 ## Repository structure
 
 ```text
-backend/          FastAPI controllers, SQLAlchemy models and evidence retrieval
+web/              Symfony public API, SQLite storage and operational commands
+ai/               Private evidence retrieval, Groq Adapter and evaluation checks
 frontend/         HTML/CSS/JavaScript views and browser API client
-shared/           Pydantic request and response schemas
-docs/             Master SRS, prototype figures, and internal team handoffs
-deploy/           Container and nginx configuration
+contracts/        Public OpenAPI 3.1 specification
+backend/, shared/ Legacy FastAPI and Alembic rollback and parity sources
+docs/, deploy/    Specifications, release procedure and host configuration
 professor.txt     Project requirements
 ```
 
@@ -48,60 +49,40 @@ Demo mode is visibly labelled. Live requests show their actual failures. Set
 `VITE_API_BASE_URL` in the invoking shell or `frontend/.env.local` when the
 API runs on another origin.
 
-## Run the backend
+## Run the PHP API and private worker
 
-Use Python 3.12. If your Python installation is managed by uv, use
-`uv venv --seed --python 3.12 .venv` in place of the first command.
+Use PHP 8.5 with PDO SQLite, Curl, mbstring and Argon2id, Composer 2, Python 3.12 and Node.js. From the repository root:
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements-dev.txt
+composer install --working-dir=web
+python3.12 -m venv .venv-ai
+.venv-ai/bin/python -m pip install -r ai/requirements.txt
 test -e .env || cp .env.example .env
-python -c 'import secrets; print(secrets.token_urlsafe(32))'
 ```
 
-Put the generated secret in `JWT_SECRET` in `.env`. From the repository root,
-apply the migrations and start the API. The API, Alembic, and account CLI load
-`.env` automatically. Exported variables take precedence.
+Set `JWT_SECRET` and `AI_SERVICE_TOKEN` to two distinct random values of at least 32 bytes. Generate each with `openssl rand -hex 32`. Keep the existing JWT secret when adopting an existing database. Set `DATABASE_URL` to the selected SQLite path, for example `sqlite:////absolute/path/medassist.db`. The launcher loads root `.env` with process overrides and passes each runtime its own settings.
+
+For a **new** SQLite file, run the fresh command once. Use the [adoption procedure](docs/PHP-MIGRATION-RELEASE.md) for a legacy file.
 
 ```bash
-alembic -c backend/alembic.ini upgrade head
-uvicorn backend.main:app --no-access-log
+.venv-ai/bin/python deploy/medassist console medassist:database fresh
+.venv-ai/bin/python deploy/medassist php
 ```
 
-The API is available at `http://localhost:8000` and Swagger at `http://localhost:8000/docs`.
-Check the database and migration revision with `curl -fsS http://localhost:8000/ready`.
-Vite uses port 5173 by default. If you select another port, add its exact origin
-to `CORS_ORIGINS` and update `AUTH_PUBLIC_ORIGIN`.
-Keep one API worker for the local database and in-process request limits.
+Check the PHP service with `curl -fsS http://localhost:8000/ready`. Start the worker in another terminal:
 
-### Windows PowerShell
-
-Use Python 3.12.4 or later in the 3.12 series so newly created local mailboxes have restricted Windows permissions. Run these commands from the repository root.
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
-if (!(Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
-.\.venv\Scripts\python.exe -c 'import secrets; print(secrets.token_urlsafe(32))'
+```bash
+.venv-ai/bin/python deploy/medassist ai
 ```
 
-Set `JWT_SECRET` in `.env` to the generated value, then apply the migrations and start the API.
-
-```powershell
-.\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --no-access-log
-```
-
-Run `npm ci` and `npm run dev` inside `frontend` from a second PowerShell window. Open `http://localhost:5173`. The API readiness check is `Invoke-RestMethod http://localhost:8000/ready`.
+Open the Vite frontend on port 5173. The API contract is available from `/openapi.json`. Login and saved history work during worker downtime. For a production host, use [PHP-FPM and Apache](deploy/README.md).
 
 ### Accounts and consultation notes
 
 Create an administrator from the local terminal. The command prompts for a password.
 
 ```bash
-python -m backend.auth.setup create-admin admin@example.com
+.venv-ai/bin/python deploy/medassist console medassist:admin:create admin@example.com
 ```
 
 Open **Users** in the admin dashboard to invite another administrator, doctor
@@ -135,22 +116,9 @@ document and matching the chart, note identifier and text. A repeated export
 uses the same identifier. See [Phase II implementation](docs/PHASE-II.md) for
 the verified workflow and requirements.
 
-### Upgrade an existing database
+### Adopt an existing SQLite database
 
-Stop the app and make a verified SQLite backup before upgrading the database
-identified by `DATABASE_URL`. A versioned database can run the same Alembic
-upgrade command. For an old SQLite database created without Alembic, run the
-read-only schema check against the backup first. If it succeeds, run it again
-against the database selected for upgrade, then stamp and upgrade that database.
-
-```bash
-python -m backend.alembic.verify_legacy
-alembic -c backend/alembic.ini stamp 0001_initial
-alembic -c backend/alembic.ini upgrade head
-```
-
-If a schema or conflicting consent check fails, resolve it on a disposable copy
-before retrying. Use the verified backup for rollback.
+Follow the [backup, candidate preparation and cutover procedure](docs/PHP-MIGRATION-RELEASE.md). A fresh database and a legacy adoption are separate operations. Keep the original path, secret bytes and verified backup for rollback.
 
 ## Prepare a local evidence index
 
@@ -191,15 +159,15 @@ standalone paragraphs separated by blank lines. Use public reference material
 free of personal information. The URL is stored as attribution.
 
 ```bash
-python -m backend.rag_core.index build
-python -m backend.rag_core.index inspect
+.venv-ai/bin/python deploy/medassist index build
+.venv-ai/bin/python deploy/medassist index inspect
 ```
 
 The build uses the cached encoder and writes `RAG_INDEX_PATH` atomically.
 Inspect reads one question from standard input and shows local scores and
 excerpts. Use the owner's calibration examples to choose `RAG_MIN_SCORE`.
-Set `GROQ_API_KEY` in the API environment when approved educational questions
-may be sent to Groq. Restart the API after rebuilding the index or changing
+Set `GROQ_API_KEY` in the private worker environment when approved educational questions
+may be sent to Groq. Restart the worker after rebuilding the index or changing
 its settings. Missing evidence or a missing cutoff causes an abstention.
 One explicitly approved, supported question can use one completion with
 `openai/gpt-oss-120b`. The browser displays verified source excerpts and marks
@@ -208,11 +176,14 @@ live answers unscored.
 ## Show reviewed evaluation results
 
 Place a manually reviewed aggregate summary at `backend/eval/results/summary.json`.
-Provide `date` in ISO date format, `index_digest` as 64 lowercase hexadecimal digits,
-and `n` as the positive sample size. Include measured `accuracy`, `faithfulness`,
-and `retrieval_quality` as fractions from 0 to 1, and `latency_ms` in milliseconds.
-Omit unmeasured fields or set them to `null`. The admin evaluation page reads
-the summary when opened and displays results for Plain RAG.
+Provide `date` in ISO format, a public or synthetic case-set identifier as `sample_id`,
+`index_digest` as the SHA-256 of the configured NPZ archive, and `n` as the number of
+cases in the sample. For accuracy, include `accuracy_reviewed` and `accuracy_correct`
+and set `accuracy` to their ratio. Include measured `faithfulness` and `retrieval_quality`
+as fractions from 0 to 1 and `latency_ms` in milliseconds. Omit unmeasured fields or
+set them to `null`. The evaluation page shows the operator-supplied results after checking
+the index match. See the [feedback workflow](docs/AUDIT-IMPLEMENTATION.md#feedback-follow-through)
+for guidance on case provenance and privacy.
 
 ## Validation
 
@@ -226,16 +197,18 @@ npm run build
 VITE_ENABLE_DEMO_DATA=true npm run build
 ```
 
-Backend and shared contracts:
+PHP and private AI:
 
 ```bash
-ruff check backend shared/python
-pytest -q backend/tests
+composer validate --strict --working-dir=web
+(cd web && vendor/bin/phpunit)
+.venv-ai/bin/python -m pip install -r ai/requirements-dev.txt
+.venv-ai/bin/python -m pytest -q ai/tests
 ```
 
 ## Integration rules
 
-1. Pydantic schemas in `shared/python/schemas.py` generate the runtime OpenAPI contract.
+1. [Public OpenAPI](contracts/public.openapi.json) defines the browser contract. Pydantic defines the separate private worker contract.
 2. `frontend/api/client.js` handles browser requests and response errors.
 3. Resolve patient profiles through `patients.user_id`. Use the separate profile ID for patient records.
 4. Enable fictional demo data with `VITE_ENABLE_DEMO_DATA=true`. Show real failures in the live workspace.

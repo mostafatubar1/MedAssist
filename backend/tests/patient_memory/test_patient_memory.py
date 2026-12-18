@@ -99,8 +99,10 @@ def test_doctor_reads_assigned_consented_chronological_projection_and_metadata_a
     assert [item["timestamp"] for item in data["messages"]] == sorted(
         item["timestamp"] for item in data["messages"]
     )
-    assert "Old reference" not in response.text
-    assert "private excerpt" not in response.text
+    assert data["messages"][0]["status"] == "answered"
+    assert data["messages"][0]["question_id"] == data["messages"][1]["question_id"]
+    assert data["messages"][1]["sources"][0]["title"] == "Old reference"
+    assert data["messages"][1]["sources"][0]["snippet"] == "private excerpt"
     assert "patient_context" not in data
 
     audit = db.scalar(select(AuditLogEntryModel).where(

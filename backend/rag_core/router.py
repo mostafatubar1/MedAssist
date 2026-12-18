@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from typing import Annotated
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -49,11 +50,41 @@ def get_index_loader() -> Callable[[], KnowledgeIndex]:
 
 
 def get_generator():
-    """Dependency override point; callable shape is (question, hits) -> (text, sources)."""
+    """Overrideable adapter for one question, its evidence and a category focus."""
     return generate_answer
 
 
 Generator = Annotated[Callable, Depends(get_generator)]
+
+
+QUESTION_WINDOW = timedelta(minutes=5)
+INTERRUPTED_REASON = "This submission was interrupted or exceeded its processing window. Submit again if you want a new request."
+
+
+def reconcile_pending(db: Session) -> None:
+    cutoff = datetime.now(UTC) - QUESTION_WINDOW
+    expired = (QuestionModel.status == "pending", QuestionModel.created_at <= cutoff)
+    if db.scalar(select(QuestionModel.id).where(*expired).limit(1)) is not None:
+        db.execute(update(QuestionModel).where(*expired).values(status="failed", reason=INTERRUPTED_REASON))
+        db.commit()
+
+
+def _finish(db: Session, question_id: UUID, outcome: str, reason: str | None = None,
+            answer: AnswerModel | None = None) -> QuestionResult:
+    changed = db.execute(update(QuestionModel).where(
+        QuestionModel.id == question_id, QuestionModel.status == "pending",
+        QuestionModel.created_at > datetime.now(UTC) - QUESTION_WINDOW,
+    ).values(status=outcome, reason=reason))
+    if not changed.rowcount:
+        db.execute(update(QuestionModel).where(
+            QuestionModel.id == question_id, QuestionModel.status == "pending",
+        ).values(status="failed", reason=INTERRUPTED_REASON))
+        db.commit()
+        raise HTTPException(status_code=504, detail=INTERRUPTED_REASON)
+    if answer is not None:
+        db.add(answer)
+    db.commit()
+    return _result(db, db.get(QuestionModel, question_id))
 
 
 def _result(db: Session, question: QuestionModel) -> QuestionResult:
@@ -99,6 +130,8 @@ def ask_question(
     )
     db.add(question)
     try:
+        db.flush()
+        question_id, created_at = question.id, question.created_at
         db.commit()
     except IntegrityError as exc:
         db.rollback()
@@ -109,60 +142,46 @@ def ask_question(
     try:
         hits = load_index().search(body.text, region_labels=labels)
         if not hits:
-            question.status = "abstained"
-            question.reason = "The local knowledge base did not contain enough relevant evidence."
-            db.commit()
-            return _result(db, question)
-        answer_text, sources = generator(body.text, hits)
+            return _finish(db, question_id, "abstained", "The local knowledge base did not contain enough relevant evidence.")
+        if created_at <= datetime.now(UTC) - QUESTION_WINDOW:
+            return _finish(db, question_id, "failed", INTERRUPTED_REASON)
+        answer_text, sources = generator(body.text, hits, category=body.category.value)
         if not answer_text or not sources:
-            question.status = "abstained"
-            question.reason = "The available evidence could not support a validated answer."
-            db.commit()
-            return _result(db, question)
+            return _finish(db, question_id, "abstained", "The available evidence could not support a validated answer.")
         if not validate_answer_sources(answer_text, sources, hits):
-            question.status = "abstained"
-            question.reason = "The answer could not be matched to the retrieved evidence."
-            db.commit()
-            return _result(db, question)
-        answer = AnswerModel(question_id=question.id, text=answer_text, sources=sources, grounding_confidence=None)
-        db.add(answer)
-        question.status = "answered"
-        question.reason = None
-        db.commit()
-        return _result(db, question)
+            return _finish(db, question_id, "abstained", "The answer could not be matched to the retrieved evidence.")
+        answer = AnswerModel(question_id=question_id, text=answer_text, sources=sources, grounding_confidence=None)
+        return _finish(db, question_id, "answered", answer=answer)
+    except HTTPException:
+        raise
     except QueryTooLongError as exc:
-        question.status = "failed"
-        question.reason = "The question is too long for the local evidence encoder."
-        db.commit()
-        raise HTTPException(status_code=422, detail=question.reason) from exc
+        reason = ("The question and attached areas exceed the local evidence encoder limit. Shorten the question or exclude the map."
+                  if labels else "The question is too long for the local evidence encoder. Shorten it and try again.")
+        _finish(db, question_id, "failed", reason)
+        raise HTTPException(status_code=422, detail=reason) from exc
     except AnswerRateLimited as exc:
-        question.status = "failed"
-        question.reason = "The answer service is rate limited. Try again later."
-        db.commit()
+        reason = "The answer service is rate limited. Try again later."
+        _finish(db, question_id, "failed", reason)
         headers = {"Retry-After": exc.retry_after} if exc.retry_after else None
-        raise HTTPException(status_code=429, detail=question.reason, headers=headers) from exc
+        raise HTTPException(status_code=429, detail=reason, headers=headers) from exc
     except IndexUnavailableError as exc:
-        question.status = "failed"
-        question.reason = "The local knowledge base is unavailable."
-        db.commit()
-        raise HTTPException(status_code=503, detail=question.reason) from exc
+        reason = "The local knowledge base is unavailable."
+        _finish(db, question_id, "failed", reason)
+        raise HTTPException(status_code=503, detail=reason) from exc
     except AnswerUnavailable as exc:
-        question.status = "failed"
-        question.reason = str(exc)[:255]
-        db.commit()
-        code = 503 if "not configured" in str(exc) else 502
-        if "rate limited" in str(exc).lower():
-            code = 429
-        raise HTTPException(status_code=code, detail=question.reason) from exc
+        reason = str(exc)[:255]
+        _finish(db, question_id, "failed", reason)
+        raise HTTPException(status_code=503 if "not configured" in reason else 502, detail=reason) from exc
     except Exception as exc:
-        question.status = "failed"
-        question.reason = "The answer service could not complete this request."
-        db.commit()
-        raise HTTPException(status_code=502, detail=question.reason) from exc
+        db.rollback()
+        reason = "The answer service could not complete this request."
+        _finish(db, question_id, "failed", reason)
+        raise HTTPException(status_code=502, detail=reason) from exc
 
 
 @router.get("/questions", response_model=list[QuestionResult])
 def get_questions(db: Annotated[Session, Depends(get_db)], user: QuestionAuthor):
+    reconcile_pending(db)
     questions = db.scalars(select(QuestionModel).where(QuestionModel.author_id == user.id)
                            .order_by(QuestionModel.created_at.desc(), QuestionModel.id.desc())).all()
     return [_result(db, question) for question in questions]
@@ -211,9 +230,8 @@ def update_feedback(answer_id: UUID, body: FeedbackWrite, db: Annotated[Session,
     if row is None:
         raise HTTPException(status_code=404, detail="Feedback not found")
     concern = body.accuracy_concern or body.rating.value == "accuracy-concern"
-    if concern and not row.accuracy_concern:
-        row.review = None
-        row.reviewed_at = None
+    if row.rating != body.rating.value or row.accuracy_concern != concern:
+        row.version = uuid4()
     row.rating = body.rating.value
     row.accuracy_concern = concern
     append_audit(db, user.id, "updated_answer_feedback", answer.id)

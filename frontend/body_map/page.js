@@ -287,7 +287,7 @@ export function mountBodyMap(container, context) {
     const reportAction = context.isDemo
       ? `<strong>Create demo preview for ${escapeHtml(DEMO_DOCTOR)}</strong><small>Fictional preview only · nothing will be sent</small>`
       : `<strong>Report not sent</strong><small>Unavailable in live mode · no report will be sent</small>`;
-    return `<div class="modal-backdrop" data-action="dialog-backdrop"><section class="review-dialog completion-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="review-dialog__header"><h2 id="dialog-title">Body map ready</h2><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close">×</button></div><div class="multi-area-review">${selectedIds().map((id) => `<article><span class="pain-swatch" style="background:${palette(reports[id].severity).main}" aria-hidden="true"></span><div><strong>${escapeHtml(REGION_BY_ID[id].label)}</strong><p>${escapeHtml(reports[id].painType)} · ${reports[id].severity}/10 · ${escapeHtml(reports[id].duration)}</p></div><button class="text-button" type="button" data-edit="${id}">Edit</button></article>`).join("")}</div><div class="completion-actions"><button class="completion-choice completion-choice--chat" type="button" data-action="attach"><span class="completion-choice__icon">${icon("chat", 22)}</span><span><strong>Attach to chatbot</strong><small>Use these details with your next question.</small></span><span aria-hidden="true">→</span></button><button class="completion-choice" type="button" data-action="report"><span class="completion-choice__icon">${icon("user", 22)}</span><span>${reportAction}</span><span aria-hidden="true">→</span></button></div><p class="review-note">This is patient-provided context. It does not provide a diagnosis.</p><div class="form-actions"><button class="button button--secondary" type="button" data-action="close-dialog">Back</button></div></section></div>`;
+    return `<div class="modal-backdrop" data-action="dialog-backdrop"><section class="review-dialog completion-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="review-dialog__header"><h2 id="dialog-title">Body map ready</h2><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close">×</button></div><div class="multi-area-review">${selectedIds().map((id) => `<article><span class="pain-swatch" style="background:${palette(reports[id].severity).main}" aria-hidden="true"></span><div><strong>${escapeHtml(REGION_BY_ID[id].label)}</strong><p>${escapeHtml(reports[id].painType)} · ${reports[id].severity}/10 · ${escapeHtml(reports[id].duration)}</p></div><button class="text-button" type="button" data-edit="${id}">Edit</button></article>`).join("")}</div><div class="completion-actions"><button class="completion-choice completion-choice--chat" type="button" data-action="attach"><span class="completion-choice__icon">${icon("chat", 22)}</span><span><strong>Attach to chatbot</strong><small>Keep these details attached until you remove or replace them.</small></span><span aria-hidden="true">→</span></button><button class="completion-choice" type="button" data-action="report"><span class="completion-choice__icon">${icon("user", 22)}</span><span>${reportAction}</span><span aria-hidden="true">→</span></button></div><p class="review-note">This is patient-provided context. It does not provide a diagnosis.</p><div class="form-actions"><button class="button button--secondary" type="button" data-action="close-dialog">Back</button></div></section></div>`;
   }
 
   function render() {
@@ -448,10 +448,22 @@ export function mountBodyMap(container, context) {
   function bind() {
     container.querySelector('[data-action="map-2d"]')?.addEventListener("click", () => changeMapMode("2d"));
     container.querySelector('[data-action="map-3d"]')?.addEventListener("click", () => changeMapMode("3d"));
+    const keyboardDestinations = new Set();
     container.querySelectorAll("[data-drill]").forEach((element) => {
-      const open = () => { focus = element.dataset.drill; mapMotion = "detail-enter"; render(); };
+      if (keyboardDestinations.has(element.dataset.drill)) {
+        element.setAttribute("tabindex", "-1");
+        element.setAttribute("aria-hidden", "true");
+      } else {
+        keyboardDestinations.add(element.dataset.drill);
+      }
+      const open = (event) => {
+        focus = element.dataset.drill;
+        mapMotion = "detail-enter";
+        render();
+        if (event.type === "keydown") container.querySelector(".body-part-shortcut")?.focus();
+      };
       element.addEventListener("click", open);
-      element.addEventListener("keydown", (event) => { if (["Enter", " "].includes(event.key)) { event.preventDefault(); open(); } });
+      element.addEventListener("keydown", (event) => { if (["Enter", " "].includes(event.key)) { event.preventDefault(); open(event); } });
     });
     container.querySelectorAll("[data-region]").forEach((element) => {
       const choose = (event) => {

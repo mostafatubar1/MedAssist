@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Load root settings and launch a single MedAssist runtime with an allowlisted environment."""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+from dotenv import dotenv_values
+
+ROOT = Path(__file__).resolve().parents[1]
+SYSTEM = {"PATH", "LANG", "LC_ALL", "TZ", "TMPDIR"}
+PUBLIC = {
+    "DATABASE_URL", "JWT_SECRET", "JWT_EXPIRE_MINUTES", "CORS_ORIGINS",
+    "AUTH_PUBLIC_ORIGIN", "AUTH_EMAIL_MODE", "AUTH_MAILBOX_DIR", "AUTH_SMTP_FROM",
+    "AUTH_SMTP_HOST", "AUTH_SMTP_PORT", "AUTH_SMTP_STARTTLS", "AUTH_SMTP_USERNAME", "AUTH_SMTP_PASSWORD",
+    "FHIR_BASE_URL", "FHIR_PATIENT_MAP", "FHIR_BEARER_TOKEN", "AI_BASE_URL", "AI_SERVICE_TOKEN", "MEDASSIST_CACHE_DIR",
+}
+PRIVATE = {
+    "AI_SERVICE_TOKEN", "GROQ_API_KEY", "RAG_DOCUMENTS_DIR", "RAG_INDEX_PATH", "RAG_MODEL_CACHE",
+    "RAG_MIN_SCORE", "AI_SUMMARY_PATH",
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("runtime", choices=["console", "php", "fpm", "ai", "index"])
+    parser.add_argument("arguments", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    values = {**dotenv_values(ROOT / ".env", interpolate=False), **os.environ}
+    names = PRIVATE if args.runtime in {"ai", "index"} else PUBLIC
+    env = {key: values[key] for key in names if values.get(key) is not None}
+    if names is PUBLIC:
+        defaults = {
+            "DATABASE_URL": "sqlite:///./medassist.db", "JWT_EXPIRE_MINUTES": "120",
+            "CORS_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173",
+            "AUTH_PUBLIC_ORIGIN": "http://localhost:5173", "AUTH_EMAIL_MODE": "local",
+            "AUTH_MAILBOX_DIR": str(ROOT / "var/auth-mailbox"), "AUTH_SMTP_PORT": "587",
+            "AUTH_SMTP_STARTTLS": "true", "AUTH_SMTP_FROM": "MedAssist <no-reply@localhost>",
+            "FHIR_PATIENT_MAP": "{}", "AI_BASE_URL": "http://127.0.0.1:8010",
+            "MEDASSIST_CACHE_DIR": str(ROOT / "web/var/cache"),
+        }
+        for key, value in defaults.items():
+            env.setdefault(key, value)
+    if args.runtime in {"php", "fpm"}:
+        if len(env.get("JWT_SECRET", "").encode()) < 32:
+            parser.error("Set a JWT_SECRET of at least 32 bytes.")
+        if not env["JWT_EXPIRE_MINUTES"].isdigit() or int(env["JWT_EXPIRE_MINUTES"]) <= 0:
+            parser.error("Set a positive JWT_EXPIRE_MINUTES.")
+    env.update({key: os.environ[key] for key in SYSTEM if key in os.environ})
+    os.chdir(ROOT)
+    if args.runtime == "console":
+        command = ["php", "web/bin/console", *args.arguments]
+    elif args.runtime == "php":
+        if args.arguments:
+            parser.error("Use the standard host development port or configure a front server.")
+        env["PHP_CLI_SERVER_WORKERS"] = "3"
+        command = ["php", "-d", "display_errors=0", "-d", "log_errors=0", "-S", "127.0.0.1:8000", "web/public/index.php"]
+    elif args.runtime == "fpm":
+        command = ["php-fpm", *args.arguments]
+    elif args.runtime == "ai":
+        if args.arguments:
+            parser.error("The private server uses one worker on loopback port 8010.")
+        if len(env.get("AI_SERVICE_TOKEN", "").encode()) < 32:
+            parser.error("Set a separate AI_SERVICE_TOKEN of at least 32 bytes.")
+        command = [sys.executable, "-m", "uvicorn", "ai.worker:app", "--host", "127.0.0.1", "--port", "8010",
+                   "--workers", "1", "--no-access-log", "--no-proxy-headers"]
+    else:
+        command = [sys.executable, "-m", "ai.index", *args.arguments]
+    os.execvpe(command[0], command, env)
+
+
+if __name__ == "__main__":
+    main()

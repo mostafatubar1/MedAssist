@@ -1,0 +1,311 @@
+{
+  "schema": [
+    [
+      "table",
+      "answer_feedback",
+      "CREATE TABLE \"answer_feedback\" (\n\tanswer_id CHAR(32) NOT NULL, \n\trating VARCHAR(20) NOT NULL, \n\taccuracy_concern BOOLEAN DEFAULT 0 NOT NULL, \n\treview VARCHAR(20), \n\treviewed_at DATETIME, \n\tversion CHAR(32) NOT NULL, \n\tPRIMARY KEY (answer_id), \n\tCONSTRAINT ck_feedback_rating CHECK (rating IN ('helpful', 'not-helpful', 'accuracy-concern')), \n\tFOREIGN KEY(answer_id) REFERENCES answers (id) ON DELETE CASCADE\n)"
+    ],
+    [
+      "table",
+      "answer_triage",
+      "CREATE TABLE answer_triage (\n\tanswer_id CHAR(32) NOT NULL, \n\tfeedback_version CHAR(32) NOT NULL, \n\tstatus VARCHAR(20) NOT NULL, \n\tupdated_at DATETIME NOT NULL, \n\tPRIMARY KEY (answer_id), \n\tCONSTRAINT ck_answer_triage_status CHECK (status IN ('referred', 'resolved')), \n\tFOREIGN KEY(answer_id) REFERENCES answers (id) ON DELETE CASCADE\n)"
+    ],
+    [
+      "table",
+      "answers",
+      "CREATE TABLE \"answers\" (\n\tid CHAR(32) NOT NULL, \n\tquestion_id CHAR(32) NOT NULL, \n\ttext TEXT NOT NULL, \n\tsources JSON NOT NULL, \n\tgrounding_confidence FLOAT, \n\tcreated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (question_id), \n\tFOREIGN KEY(question_id) REFERENCES questions (id)\n)"
+    ],
+    [
+      "table",
+      "audit_log_entries",
+      "CREATE TABLE audit_log_entries (\n\tid CHAR(32) NOT NULL, \n\tactor_id CHAR(32) NOT NULL, \n\taction VARCHAR(255) NOT NULL, \n\ttarget_id CHAR(32), \n\ttimestamp DATETIME NOT NULL, \n\tprev_hash VARCHAR(128), \n\thash VARCHAR(128) NOT NULL, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(actor_id) REFERENCES users (id)\n)"
+    ],
+    [
+      "table",
+      "auth_tokens",
+      "CREATE TABLE auth_tokens (\n\tid CHAR(32) NOT NULL, \n\tuser_id CHAR(32), \n\tpurpose VARCHAR(24) NOT NULL, \n\trecipient_email VARCHAR(320) NOT NULL, \n\trole VARCHAR(20), \n\ttoken_hash VARCHAR(64) NOT NULL, \n\texpires_at DATETIME NOT NULL, \n\tconsumed_at DATETIME, \n\tcreated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE, \n\tUNIQUE (token_hash)\n)"
+    ],
+    [
+      "table",
+      "consent_settings",
+      "CREATE TABLE \"consent_settings\" (\n\tid CHAR(32) NOT NULL, \n\tpatient_id CHAR(32) NOT NULL, \n\tdata_category VARCHAR(120) NOT NULL, \n\tshared BOOLEAN NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_consent_patient_category UNIQUE (patient_id, data_category), \n\tFOREIGN KEY(patient_id) REFERENCES patients (id)\n)"
+    ],
+    [
+      "table",
+      "consultation_notes",
+      "CREATE TABLE consultation_notes (\n\tid CHAR(32) NOT NULL, \n\tpatient_id CHAR(32) NOT NULL, \n\tauthor_id CHAR(32) NOT NULL, \n\tanswer_id CHAR(32), \n\ttext TEXT NOT NULL, \n\tcreated_at DATETIME NOT NULL, \n\tupdated_at DATETIME NOT NULL, \n\tehr_document_id VARCHAR(64), \n\texport_started BOOLEAN NOT NULL, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(patient_id) REFERENCES patients (id), \n\tFOREIGN KEY(author_id) REFERENCES users (id), \n\tFOREIGN KEY(answer_id) REFERENCES answers (id)\n)"
+    ],
+    [
+      "table",
+      "conversation_memories",
+      "CREATE TABLE conversation_memories (\n\tid CHAR(32) NOT NULL, \n\tpatient_id CHAR(32) NOT NULL, \n\tdoctor_id CHAR(32) NOT NULL, \n\tmessages JSON NOT NULL, \n\tupdated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(patient_id) REFERENCES patients (id), \n\tFOREIGN KEY(doctor_id) REFERENCES users (id)\n)"
+    ],
+    [
+      "table",
+      "forum_replies",
+      "CREATE TABLE forum_replies (\n\tid CHAR(32) NOT NULL, \n\ttopic_id CHAR(32) NOT NULL, \n\tauthor_id CHAR(32) NOT NULL, \n\tbody VARCHAR(600) NOT NULL, \n\thidden BOOLEAN NOT NULL, \n\thidden_by CHAR(32), \n\thidden_at DATETIME, \n\tcreated_at DATETIME NOT NULL, \n\tupdated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(author_id) REFERENCES users (id) ON DELETE CASCADE, \n\tFOREIGN KEY(hidden_by) REFERENCES users (id), \n\tFOREIGN KEY(topic_id) REFERENCES forum_topics (id) ON DELETE CASCADE\n)"
+    ],
+    [
+      "table",
+      "forum_reports",
+      "CREATE TABLE forum_reports (\n\tid CHAR(32) NOT NULL, \n\ttopic_id CHAR(32) NOT NULL, \n\treporter_id CHAR(32) NOT NULL, \n\treason VARCHAR(80) NOT NULL, \n\tdetails TEXT, \n\tstatus VARCHAR(12) NOT NULL, \n\tresolved_by CHAR(32), \n\tresolved_at DATETIME, \n\tcreated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT ck_forum_report_status CHECK (status IN ('open', 'resolved')), \n\tFOREIGN KEY(reporter_id) REFERENCES users (id) ON DELETE CASCADE, \n\tFOREIGN KEY(resolved_by) REFERENCES users (id), \n\tFOREIGN KEY(topic_id) REFERENCES forum_topics (id) ON DELETE CASCADE\n)"
+    ],
+    [
+      "table",
+      "forum_topics",
+      "CREATE TABLE forum_topics (\n\tid CHAR(32) NOT NULL, \n\tauthor_id CHAR(32) NOT NULL, \n\tcategory VARCHAR(40) NOT NULL, \n\ttitle VARCHAR(100) NOT NULL, \n\tbody VARCHAR(900) NOT NULL, \n\thidden BOOLEAN NOT NULL, \n\thidden_by CHAR(32), \n\thidden_at DATETIME, \n\tcreated_at DATETIME NOT NULL, \n\tupdated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT ck_forum_topic_category CHECK (category IN ('Appointments', 'Evidence', 'Preventive care', 'Treatments')), \n\tFOREIGN KEY(author_id) REFERENCES users (id) ON DELETE CASCADE, \n\tFOREIGN KEY(hidden_by) REFERENCES users (id)\n)"
+    ],
+    [
+      "table",
+      "menu_items",
+      "CREATE TABLE menu_items (\n\tid VARCHAR(40) NOT NULL, \n\tparent_id VARCHAR(40), \n\trole VARCHAR(20) NOT NULL, \n\tpath VARCHAR(80) NOT NULL, \n\tlabel VARCHAR(80) NOT NULL, \n\ticon VARCHAR(20) NOT NULL, \n\tposition INTEGER NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_menu_role_path UNIQUE (role, path), \n\tFOREIGN KEY(parent_id) REFERENCES menu_items (id)\n)"
+    ],
+    [
+      "table",
+      "pain_reports",
+      "CREATE TABLE pain_reports (\n\tid CHAR(32) NOT NULL, \n\tpatient_id CHAR(32) NOT NULL, \n\tbody_region VARCHAR(120) NOT NULL, \n\tpain_type VARCHAR(120) NOT NULL, \n\tseverity INTEGER NOT NULL, \n\tduration VARCHAR(120) NOT NULL, \n\tcreated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(patient_id) REFERENCES patients (id)\n)"
+    ],
+    [
+      "table",
+      "patients",
+      "CREATE TABLE \"patients\" (\n\tid CHAR(32) NOT NULL, \n\tuser_id CHAR(32) NOT NULL, \n\tprofile JSON NOT NULL, \n\tcreated_at DATETIME NOT NULL, \n\tdoctor_id CHAR(32), \n\tPRIMARY KEY (id), \n\tCONSTRAINT fk_patients_doctor_id_users FOREIGN KEY(doctor_id) REFERENCES users (id), \n\tUNIQUE (user_id), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)"
+    ],
+    [
+      "table",
+      "questions",
+      "CREATE TABLE \"questions\" (\n\tid CHAR(32) NOT NULL, \n\tpatient_id CHAR(32), \n\tdoctor_id CHAR(32), \n\ttext TEXT NOT NULL, \n\tstatus VARCHAR(20) NOT NULL, \n\tcreated_at DATETIME NOT NULL, \n\trequest_id CHAR(32) NOT NULL, \n\tcategory VARCHAR(32), \n\treason VARCHAR(255), \n\tauthor_id CHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_questions_author_request UNIQUE (author_id, request_id), \n\tCONSTRAINT fk_questions_author_id FOREIGN KEY(author_id) REFERENCES users (id), \n\tFOREIGN KEY(patient_id) REFERENCES patients (id), \n\tFOREIGN KEY(doctor_id) REFERENCES users (id)\n)"
+    ],
+    [
+      "table",
+      "system_settings",
+      "CREATE TABLE system_settings (\n\tid INTEGER NOT NULL, \n\tregistration_open BOOLEAN NOT NULL, \n\tforum_posting BOOLEAN NOT NULL, \n\tPRIMARY KEY (id)\n)"
+    ],
+    [
+      "table",
+      "user_credentials",
+      "CREATE TABLE user_credentials (\n\tuser_id CHAR(32) NOT NULL, \n\tpassword_hash VARCHAR(512) NOT NULL, \n\tPRIMARY KEY (user_id), \n\tFOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE\n)"
+    ],
+    [
+      "table",
+      "users",
+      "CREATE TABLE users (\n\tid CHAR(32) NOT NULL, \n\temail VARCHAR(320) NOT NULL, \n\trole VARCHAR(20) NOT NULL, \n\tcreated_at DATETIME NOT NULL, email_verified BOOLEAN DEFAULT 1 NOT NULL, is_active BOOLEAN DEFAULT 1 NOT NULL, auth_version INTEGER DEFAULT '0' NOT NULL, display_name VARCHAR(80), archived_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (email)\n)"
+    ],
+    [
+      "index",
+      "ix_answers_question_id",
+      "CREATE INDEX ix_answers_question_id ON answers (question_id)"
+    ],
+    [
+      "index",
+      "ix_audit_log_entries_actor_id",
+      "CREATE INDEX ix_audit_log_entries_actor_id ON audit_log_entries (actor_id)"
+    ],
+    [
+      "index",
+      "ix_auth_tokens_user_id",
+      "CREATE INDEX ix_auth_tokens_user_id ON auth_tokens (user_id)"
+    ],
+    [
+      "index",
+      "ix_consent_settings_patient_id",
+      "CREATE INDEX ix_consent_settings_patient_id ON consent_settings (patient_id)"
+    ],
+    [
+      "index",
+      "ix_consultation_notes_author_id",
+      "CREATE INDEX ix_consultation_notes_author_id ON consultation_notes (author_id)"
+    ],
+    [
+      "index",
+      "ix_consultation_notes_patient_id",
+      "CREATE INDEX ix_consultation_notes_patient_id ON consultation_notes (patient_id)"
+    ],
+    [
+      "index",
+      "ix_conversation_memories_doctor_id",
+      "CREATE INDEX ix_conversation_memories_doctor_id ON conversation_memories (doctor_id)"
+    ],
+    [
+      "index",
+      "ix_conversation_memories_patient_id",
+      "CREATE INDEX ix_conversation_memories_patient_id ON conversation_memories (patient_id)"
+    ],
+    [
+      "index",
+      "ix_forum_replies_author_id",
+      "CREATE INDEX ix_forum_replies_author_id ON forum_replies (author_id)"
+    ],
+    [
+      "index",
+      "ix_forum_replies_topic_id",
+      "CREATE INDEX ix_forum_replies_topic_id ON forum_replies (topic_id)"
+    ],
+    [
+      "index",
+      "ix_forum_reports_reporter_id",
+      "CREATE INDEX ix_forum_reports_reporter_id ON forum_reports (reporter_id)"
+    ],
+    [
+      "index",
+      "ix_forum_reports_topic_id",
+      "CREATE INDEX ix_forum_reports_topic_id ON forum_reports (topic_id)"
+    ],
+    [
+      "index",
+      "ix_forum_topics_author_id",
+      "CREATE INDEX ix_forum_topics_author_id ON forum_topics (author_id)"
+    ],
+    [
+      "index",
+      "ix_pain_reports_patient_id",
+      "CREATE INDEX ix_pain_reports_patient_id ON pain_reports (patient_id)"
+    ],
+    [
+      "index",
+      "ix_patients_doctor_id",
+      "CREATE INDEX ix_patients_doctor_id ON patients (doctor_id)"
+    ],
+    [
+      "index",
+      "ix_patients_user_id",
+      "CREATE INDEX ix_patients_user_id ON patients (user_id)"
+    ],
+    [
+      "index",
+      "ix_questions_author_id",
+      "CREATE INDEX ix_questions_author_id ON questions (author_id)"
+    ],
+    [
+      "index",
+      "ix_questions_doctor_id",
+      "CREATE INDEX ix_questions_doctor_id ON questions (doctor_id)"
+    ],
+    [
+      "index",
+      "ix_questions_patient_id",
+      "CREATE INDEX ix_questions_patient_id ON questions (patient_id)"
+    ],
+    [
+      "index",
+      "ix_users_email",
+      "CREATE INDEX ix_users_email ON users (email)"
+    ]
+  ],
+  "menu_items": [
+    {
+      "id": "admin-dashboard",
+      "parent_id": null,
+      "role": "admin",
+      "path": "/admin/dashboard",
+      "label": "Operations",
+      "icon": "dashboard",
+      "position": 1
+    },
+    {
+      "id": "admin-evaluation",
+      "parent_id": null,
+      "role": "admin",
+      "path": "/admin/evaluation",
+      "label": "RAG evaluation",
+      "icon": "evaluation",
+      "position": 4
+    },
+    {
+      "id": "admin-forum",
+      "parent_id": null,
+      "role": "admin",
+      "path": "/admin/forum",
+      "label": "Forum moderation",
+      "icon": "chat",
+      "position": 3
+    },
+    {
+      "id": "admin-security",
+      "parent_id": null,
+      "role": "admin",
+      "path": "/admin/security",
+      "label": "Security console",
+      "icon": "audit",
+      "position": 2
+    },
+    {
+      "id": "doctor-chat",
+      "parent_id": null,
+      "role": "doctor",
+      "path": "/doctor/chat",
+      "label": "Patient threads",
+      "icon": "chat",
+      "position": 2
+    },
+    {
+      "id": "doctor-dashboard",
+      "parent_id": null,
+      "role": "doctor",
+      "path": "/doctor/dashboard",
+      "label": "Triage queue",
+      "icon": "dashboard",
+      "position": 1
+    },
+    {
+      "id": "doctor-forum",
+      "parent_id": null,
+      "role": "doctor",
+      "path": "/doctor/forum",
+      "label": "Community",
+      "icon": "user",
+      "position": 3
+    },
+    {
+      "id": "doctor-questions",
+      "parent_id": null,
+      "role": "doctor",
+      "path": "/doctor/questions",
+      "label": "My questions",
+      "icon": "spark",
+      "position": 4
+    },
+    {
+      "id": "patient-body-map",
+      "parent_id": "patient-chat",
+      "role": "patient",
+      "path": "/patient/body-map",
+      "label": "Body map",
+      "icon": "body",
+      "position": 1
+    },
+    {
+      "id": "patient-chat",
+      "parent_id": null,
+      "role": "patient",
+      "path": "/patient/chat",
+      "label": "Chatbot",
+      "icon": "chat",
+      "position": 1
+    },
+    {
+      "id": "patient-consent",
+      "parent_id": null,
+      "role": "patient",
+      "path": "/patient/consent",
+      "label": "Settings",
+      "icon": "settings",
+      "position": 3
+    },
+    {
+      "id": "patient-forum",
+      "parent_id": null,
+      "role": "patient",
+      "path": "/patient/forum",
+      "label": "Community",
+      "icon": "user",
+      "position": 2
+    }
+  ],
+  "system_settings": [
+    {
+      "id": 1,
+      "registration_open": 1,
+      "forum_posting": 1
+    }
+  ]
+}

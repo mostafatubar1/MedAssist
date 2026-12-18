@@ -45,6 +45,13 @@ def patient_has_consent(category: str):
     )
 
 
+def shared_patient_name(profile: dict, directory_label: str | None, allowed: bool) -> str | None:
+    if not allowed:
+        return None
+    name = profile.get("name") if isinstance(profile, dict) else None
+    return (name.strip() if isinstance(name, str) else "") or directory_label or None
+
+
 def append_audit(db: Session, actor_id: UUID, action: str, target_id: UUID | None) -> AuditLogEntryModel:
     """Append metadata-only hash-linked audit entry; caller owns transaction/commit."""
     connection = db.connection()

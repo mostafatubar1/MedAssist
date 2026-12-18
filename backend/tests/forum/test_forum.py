@@ -26,7 +26,7 @@ def test_topic_reply_crud_visibility_and_search(client, db):
     reply = client.post(f"/api/forum/topics/{topic_id}/replies", headers=other, json={"body": "That helps me too."})
     assert reply.status_code == 201, reply.text
     reply_id = reply.json()["id"]
-    assert len(client.get("/api/forum/topics", headers=patient, params={"q": "visit"}).json()) == 1
+    assert len(client.get("/api/forum/topics", headers=patient, params={"q": "visit"}).json()["items"]) == 1
     assert len(client.get(f"/api/forum/topics/{topic_id}", headers=patient).json()["replies"]) == 1
 
     assert client.patch(f"/api/forum/topics/{topic_id}", headers=other, json={"title": "Changed"}).status_code == 404
@@ -55,6 +55,7 @@ def test_reports_moderation_and_metadata_audit(client, db):
     assert client.get("/api/forum/reports", headers=doctor).status_code == 403
 
     reports = client.get("/api/forum/reports", headers=admin, params={"status": "open"})
+    assert reports.json()["items"][0]["topic_title"] == topic["title"]
     assert reports.status_code == 200
     report_id = reports.json()["items"][0]["id"]
     assert client.patch(f"/api/forum/reports/{report_id}", headers=admin, json={"status": "resolved"}).json()["status"] == "resolved"
@@ -63,7 +64,7 @@ def test_reports_moderation_and_metadata_audit(client, db):
     assert hidden.status_code == 200 and hidden.json()["hidden"] is True
     assert client.get(f"/api/forum/topics/{topic_id}", headers=patient).status_code == 404
     assert client.get(f"/api/forum/topics/{topic_id}", headers=admin).status_code == 200
-    assert client.get("/api/forum/topics", headers=patient).json() == []
+    assert client.get("/api/forum/topics", headers=patient).json()["items"] == []
     restored = client.patch(f"/api/forum/topics/{topic_id}/moderation", headers=admin, json={"hidden": False})
     assert restored.status_code == 200 and restored.json()["hidden"] is False
     assert client.get(f"/api/forum/topics/{topic_id}", headers=patient).status_code == 200

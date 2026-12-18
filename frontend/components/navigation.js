@@ -20,7 +20,7 @@ const demoMenus = {
     { id: "admin-evaluation", parent_id: null, role: "admin", path: "/admin/evaluation", label: "RAG evaluation", icon: "evaluation", position: 4 },
   ],
 };
-const allowedIcons = new Set(["activity", "audit", "body", "chat", "dashboard", "evaluation", "settings", "user"]);
+const allowedIcons = new Set(["activity", "audit", "body", "chat", "dashboard", "evaluation", "settings", "spark", "user"]);
 
 export function demoMenuForRole(role) {
   return (demoMenus[role] || []).map((item) => ({ ...item }));

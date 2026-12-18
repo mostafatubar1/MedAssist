@@ -97,6 +97,11 @@ class ForumTopicSummary(Record):
     hidden: bool = False
 
 
+class ForumTopicList(Record):
+    items: list[ForumTopicSummary]
+    posting_enabled: bool
+
+
 class ForumTopic(ForumTopicSummary):
     replies: list[ForumReply]
 
@@ -104,6 +109,7 @@ class ForumTopic(ForumTopicSummary):
 class ForumReport(Record):
     id: UUID
     topic_id: UUID
+    topic_title: str
     reporter_role: UserRole
     reason: str
     details: str | None

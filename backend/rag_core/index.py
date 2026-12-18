@@ -22,6 +22,7 @@ from typing import Any
 import numpy as np
 
 from backend.config import RAG_DOCUMENTS_DIR, RAG_INDEX_PATH, RAG_MIN_SCORE, RAG_MODEL_CACHE
+from shared.python.schemas import MAX_QUESTION_MAP_AREAS
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 MODEL_REPOSITORY = "Qdrant/bge-small-en-v1.5-onnx-Q"
@@ -31,9 +32,9 @@ INDEX_FORMAT = 1
 VECTOR_DIMENSION = 384
 BATCH_SIZE = 8
 MAX_QUESTION_CHARS = 1200
-MAX_REGION_LABELS = 24
+MAX_REGION_LABELS = MAX_QUESTION_MAP_AREAS
 MAX_REGION_LABEL_CHARS = 120
-MAX_QUERY_CHARS = MAX_QUESTION_CHARS + MAX_REGION_LABELS * MAX_REGION_LABEL_CHARS
+MAX_QUERY_CHARS = MAX_QUESTION_CHARS + len("\nRegion labels: ") + MAX_REGION_LABELS * (MAX_REGION_LABEL_CHARS + 2)
 ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
@@ -270,6 +271,20 @@ def _validate_archive(archive: Any) -> tuple[np.ndarray, dict[str, np.ndarray], 
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise IndexUnavailableError("Index contains a non-HTTP(S) source URL.")
     return vectors, meta, fingerprint
+
+
+def verified_index_digest(path: Path, model_cache: Path) -> str:
+    """Identify a nonempty archive that matches its local encoder files."""
+    with path.open("rb") as stream:
+        with np.load(stream, allow_pickle=False) as archive:
+            vectors, _, fingerprint = _validate_archive(archive)
+        if not len(vectors):
+            raise IndexUnavailableError("The evaluation index contains no passages.")
+        _, local_fingerprint = _local_model_artifact(model_cache)
+        if local_fingerprint != fingerprint:
+            raise IndexUnavailableError("The evaluation index differs from its local encoder.")
+        stream.seek(0)
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def build_index(

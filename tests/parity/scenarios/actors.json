@@ -1,0 +1,13 @@
+{
+  "password": "synthetic-migration-password",
+  "actors": {
+    "patient": {"id":"10000000-0000-4000-8000-000000000001","email":"patient@example.com","role":"patient","patientId":"20000000-0000-4000-8000-000000000001"},
+    "otherPatient": {"id":"10000000-0000-4000-8000-000000000002","email":"other-patient@example.com","role":"patient","patientId":"20000000-0000-4000-8000-000000000002"},
+    "doctor": {"id":"10000000-0000-4000-8000-000000000003","email":"doctor@example.com","role":"doctor"},
+    "otherDoctor": {"id":"10000000-0000-4000-8000-000000000004","email":"other-doctor@example.com","role":"doctor"},
+    "admin": {"id":"10000000-0000-4000-8000-000000000005","email":"admin@example.com","role":"admin"},
+    "otherAdmin": {"id":"10000000-0000-4000-8000-000000000006","email":"other-admin@example.com","role":"admin"}
+  },
+  "questionId": "30000000-0000-4000-8000-000000000001",
+  "answerId": "40000000-0000-4000-8000-000000000001"
+}

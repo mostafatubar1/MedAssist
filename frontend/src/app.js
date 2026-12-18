@@ -98,7 +98,7 @@ export async function startApp(root) {
     if (path === "/verify-email") { mountVerifyEmail(root); finishPage("Verify email · MedAssist"); return; }
     const route = ROUTES[path];
     if (!route) { navigate(user ? landingPath(user) : "/", { replace: true }); return; }
-    if (!user) { navigate("/login", { replace: true, state: { from: path, message: "Sign in to continue." } }); return; }
+    if (!user) { navigate("/login", { replace: true, state: { from: `${path}${location.search}`, message: "Sign in to continue." } }); return; }
     const menu = roleMenu(user);
     if (user.role !== route[0]) { navigate(menuHome(menu, user.role), { replace: true, state: { flash: "That workspace is not available for your account role." } }); return; }
     if (currentRender !== renderVersion || liveSessionBlocked) return;

@@ -1,0 +1,23 @@
+{
+  "created": "Skip to main content\nMedAssist\nTriage queue\nPatient threads\nCommunity\nMy questions\nD\ndoctor@example.com\nDoctor\nPatient threads\nPatients\n1 thread\nSearch patient threads\nS\nSynthetic Patient\n1 minute ago\nWhat is a polygon?\nAnswered\nS\nSynthetic Patient\n\nShared conversation\n\nID 20000000-0000-4000-8000-000000000001\nAnswered\nConversation\nPatient record\nConnected chart\n\nSynthetic Patient \u00b7 ID 20000000-0000-4000-8000-000000000001\n\nNo linked FHIR chart\n\n\u2713\nNote saved\nNew consultation note\nRelated answer\nNone\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:05 PM\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:20 PM\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:22 PM\nSave note\nDec 18, 2026, 1:23 PM\n\nSynthetic baseline note\n\nEdit\nDelete",
+  "reloaded": "Skip to main content\nMedAssist\nTriage queue\nPatient threads\nCommunity\nMy questions\nD\ndoctor@example.com\nDoctor\nPatient threads\nPatients\n1 thread\nSearch patient threads\nS\nSynthetic Patient\n1 minute ago\nWhat is a polygon?\nAnswered\nS\nSynthetic Patient\n\nShared conversation\n\nID 20000000-0000-4000-8000-000000000001\nAnswered\nConversation\nPatient record\nConnected chart\n\nSynthetic Patient \u00b7 ID 20000000-0000-4000-8000-000000000001\n\nNo linked FHIR chart\n\nNew consultation note\nRelated answer\nNone\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:05 PM\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:20 PM\nWhat is a polygon? \u00b7 Dec 18, 2026, 1:22 PM\nSave note\nDec 18, 2026, 1:23 PM\n\nSynthetic baseline note\n\nEdit\nDelete",
+  "buttons": [
+    "",
+    "",
+    "SSynthetic Patient1 minute agoWhat is a polygon?Answered",
+    "Conversation",
+    "Patient record",
+    "Save note",
+    "Edit",
+    "Delete"
+  ],
+  "network": [
+    "200 GET http://127.0.0.1:5173/patient_memory/notes.js",
+    "200 GET http://127.0.0.1:5173/patient_memory/notes.js",
+    "200 GET http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes",
+    "201 POST http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes",
+    "200 GET http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes",
+    "304 GET http://127.0.0.1:5173/patient_memory/notes.js",
+    "200 GET http://127.0.0.1:18000/api/patient-memory/20000000-0000-4000-8000-000000000001/notes"
+  ]
+}

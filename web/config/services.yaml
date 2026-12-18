@@ -1,0 +1,23 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        public: false
+        resource: ../src/
+        exclude:
+            - ../src/Kernel.php
+            - ../src/Shared/Actor.php
+            - ../src/Shared/Codec.php
+            - ../src/Shared/ApiError.php
+            - ../src/Shared/Config.php
+            - ../src/Shared/HttpInput.php
+
+    Doctrine\DBAL\Connection:
+        factory: ['@App\Shared\Database', 'connect']
+
+    logger:
+        class: Psr\Log\NullLogger
+
+    Psr\Log\LoggerInterface: '@logger'

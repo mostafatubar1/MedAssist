@@ -1,10 +1,9 @@
-# Deployment Scaffold
+# MedAssist host deployment
 
-Owned by **Nour (`feature/swe-lead`)**.
+Use Apache as the HTTPS front server, one PHP-FPM pool, and one private Python worker. Install the locked Composer dependencies with `--no-dev` on the PHP host. Build the existing frontend in `frontend/` with `VITE_API_BASE_URL=/ VITE_ENABLE_DEMO_DATA=false npm run build`.
 
-- `backend.Dockerfile`: production-oriented FastAPI container.
-- `frontend.Dockerfile`: multi-stage Vite build served by nginx.
-- `nginx.conf`: SPA fallback only; add reverse proxy/TLS policy for the selected host.
-- `.github/workflows/deploy.yml`: placeholder workflow triggered after merges to `main`.
+[Apache virtual-host fragment](medassist-apache.conf) sends API and probe requests to FPM before serving the SPA fallback. Set the actual TLS virtual host and absolute document paths. [FPM pool fragment](medassist-fpm.conf) configures three workers, a protected FastCGI socket, a 330-second request limit and an allowlist of runtime settings. Use a dedicated FPM master and load this pool from its global configuration. Start it with `deploy/medassist fpm --nodaemonize --fpm-config /absolute/path/php-fpm.conf` from the Python environment containing `python-dotenv`.
 
-The actual registry, secrets, host, TLS, database service, backups, observability, and migration strategy are intentionally left for the team to choose/document.
+Run `deploy/medassist ai` as a dedicated account that can read the encoder, index and reviewed summaries. Give the PHP account write access to the SQLite directory and local mailbox. Restrict the SQLite store, root settings file, JWT secret and clinical credentials to the PHP service and operator. In production start the worker with `/absolute/path/.venv-ai/bin/python -m ai` and supply only the private variables through its service manager. Give that account access to the worker artifacts and deny access to the PHP settings file and SQLite directory. Configure the front server to omit request paths and bodies from logs and keep the worker bound to loopback.
+
+Set the deployed browser origin in `AUTH_PUBLIC_ORIGIN`. Use the [release and rollback procedure](../docs/PHP-MIGRATION-RELEASE.md) before admitting writes. The original [Compose file](../docker-compose.yml) and Dockerfiles are preserved with the [legacy runtime](LEGACY.md) for recovery. Its PostgreSQL volume requires a separate transfer plan.

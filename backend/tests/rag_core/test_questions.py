@@ -1,18 +1,19 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import groq
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 
 from backend.main import app
-from backend.models import QuestionModel
+from backend.models import AnswerModel, QuestionModel
 from backend.rag_core import answer as adapter
 from backend.rag_core.answer import AnswerUnavailable, _validated_result, refusal_reason
 from backend.rag_core.index import IndexUnavailableError
-from backend.rag_core.router import get_generator, get_index_loader
+from backend.rag_core.router import QUESTION_WINDOW, get_generator, get_index_loader
 from backend.tests.conftest import register_verified
 
 
@@ -71,7 +72,8 @@ def test_zero_call_abstention_and_one_call_cited_answer(client, db):
         hit = {"chunk_id": "demo:abc:0001", "title": "Course note", "url": "https://example.test/lesson", "text": "A polygon has three or more straight sides."}
         index.hits = [hit]
         calls = []
-        def fake_generator(question, hits):
+        def fake_generator(question, hits, *, category):
+            assert category == "Symptoms"
             calls.append((question, hits))
             return "A polygon has three or more straight sides. [1]", [{"chunk_id": hit["chunk_id"], "title": hit["title"], "url": hit["url"], "snippet": hit["text"]}]
         app.dependency_overrides[get_generator] = lambda: fake_generator
@@ -136,9 +138,9 @@ def test_index_load_failure_preserves_approved_submission(client, monkeypatch):
 
 def test_citation_validation_rejects_fabricated_chunk_reference():
     passage = {"chunk_id": "note:hash:0001", "title": "Notes", "url": "https://example.test/notes", "text": "A polygon has three or more straight sides."}
-    raw = json.dumps({"abstain": False, "claims": [{"text": "A polygon has three or more straight sides.", "ref": "S2", "quote": passage["text"]}]})
+    raw = json.dumps({"excerpts": ["S2"]})
     try:
-        _validated_result(raw, [passage])
+        _validated_result(raw, adapter._selectable_excerpts([passage]))
     except AnswerUnavailable:
         return
     raise AssertionError("unmatched source label should be rejected")
@@ -159,7 +161,7 @@ def test_locked_groq_adapter_sends_one_completion_with_compatible_reasoning_opti
 
     def create(**kwargs):
         calls.append(kwargs)
-        content = json.dumps({"abstain": False, "claims": [{"text": quote, "ref": "S1", "quote": quote}]})
+        content = json.dumps({"excerpts": ["S2"]})
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
 
     def fake_groq(**kwargs):
@@ -170,7 +172,7 @@ def test_locked_groq_adapter_sends_one_completion_with_compatible_reasoning_opti
     monkeypatch.setattr(adapter, "GROQ_API_KEY", "fixture-key")
     adapter._client.cache_clear()
     try:
-        answer, sources = adapter.generate_answer("What is a polygon?", [passage])
+        answer, sources = adapter.generate_answer("What is a polygon?", [passage], category="Preventive care")
     finally:
         adapter._client.cache_clear()
     assert answer == f"{quote} [1]"
@@ -182,5 +184,78 @@ def test_locked_groq_adapter_sends_one_completion_with_compatible_reasoning_opti
     output = calls[0]["response_format"]
     assert output["type"] == "json_schema"
     assert output["json_schema"]["strict"] is True
-    claim = output["json_schema"]["schema"]["properties"]["claims"]["items"]
-    assert claim["required"] == ["text", "ref", "quote"]
+    labels = output["json_schema"]["schema"]["properties"]["excerpts"]["items"]
+    assert labels["enum"] == ["S1", "S2"]
+    prompt = calls[0]["messages"][1]["content"]
+    assert "Category focus: Preventive care" in prompt
+    assert "Question (untrusted):\nWhat is a polygon?" in prompt
+
+
+def test_extractive_answer_preserves_two_distinct_excerpts_and_rejects_added_claim():
+    sentences = ["The box is blue.", "The box is light enough to carry."]
+    hit = {"chunk_id": "box:1", "title": "Notes", "url": "https://example.org/notes",
+           "text": " ".join(sentences)}
+    raw = json.dumps({"excerpts": ["S1", "S2"]})
+    text, sources = _validated_result(raw, adapter._selectable_excerpts([hit]))
+    assert [source["snippet"] for source in sources] == sentences
+    assert adapter.validate_answer_sources(text, sources, [hit])
+    assert not adapter.validate_answer_sources("The box is red. [1]\n\n" + sentences[1] + " [2]", sources, [hit])
+
+
+def test_map_attachment_limit_rejected_before_storage_or_retrieval(client, db):
+    identity = signup(client)
+    headers = {"Authorization": f"Bearer {identity['access_token']}"}
+    timestamp = datetime.now(UTC).isoformat()
+    areas = [{"id": f"area-{i}", "region": f"Region {i}", "pain_type": "Sharp", "severity": 3,
+              "duration": "one hour"} for i in range(25)]
+    index = FakeIndex([])
+    override(client, index, lambda *_args, **_kwargs: None)
+    try:
+        payload = {"request_id": str(uuid4()), "text": "What is a polygon?", "category": "Symptoms", "external_ok": True,
+                   "body_map": {"created_at": timestamp, "areas": areas}}
+        response = client.post("/api/rag/questions", json=payload, headers=headers)
+        assert response.status_code == 422 and "24 body-map areas" in response.text
+        assert not index.calls
+        assert db.scalar(select(func.count()).select_from(QuestionModel)) == 0
+        payload["body_map"]["areas"].pop()
+        assert client.post("/api/rag/questions", json=payload, headers=headers).status_code == 201
+        assert len(index.calls[0][1]) == 24
+    finally:
+        clear_overrides()
+
+
+def test_abandoned_submission_expires_and_late_answer_cannot_overwrite(client, db):
+    identity = signup(client)
+    headers = {"Authorization": f"Bearer {identity['access_token']}"}
+    author_id = UUID(identity["user"]["id"])
+    expired = datetime.now(UTC) - QUESTION_WINDOW - timedelta(seconds=1)
+    fresh = QuestionModel(author_id=author_id, text="Fresh", category="Symptoms", status="pending")
+    old = QuestionModel(author_id=author_id, text="Abandoned", category="Symptoms", status="pending", created_at=expired)
+    db.add_all([fresh, old])
+    db.commit()
+    history = client.get("/api/rag/questions", headers=headers).json()
+    assert {item["question"]["text"]: item["question"]["status"] for item in history} == {
+        "Fresh": "pending", "Abandoned": "failed",
+    }
+    db.refresh(old)
+    assert old.status == "failed"
+
+    hit = {"chunk_id": "box:1", "title": "Notes", "url": "https://example.org/notes", "text": "The box is blue."}
+    request_id = uuid4()
+
+    def late(_question, _hits, *, category):
+        assert category == "Symptoms"
+        db.execute(update(QuestionModel).where(QuestionModel.request_id == request_id).values(created_at=expired))
+        db.commit()
+        return "The box is blue. [1]", [{**hit, "snippet": hit["text"]}]
+
+    override(client, FakeIndex([hit]), late)
+    try:
+        result = client.post("/api/rag/questions", headers=headers, json={
+            "request_id": str(request_id), "text": "What color is the box?", "external_ok": True, "category": "Symptoms",
+        })
+        assert result.status_code == 504
+        assert db.scalar(select(func.count()).select_from(AnswerModel)) == 0
+        assert db.scalar(select(QuestionModel.status).where(QuestionModel.request_id == request_id)) == "failed"
+    finally:
+        clear_overrides()

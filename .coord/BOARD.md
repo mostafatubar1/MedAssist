@@ -1,5 +1,35 @@
 # MedAssist · Phase II
 
+## PHP migration · 18 December 2026
+
+[Authorized implementation plan](../MIGRATION.md) · [Release and rollback evidence](../docs/PHP-MIGRATION-RELEASE.md) · [Independent browser evidence](../tests/browser/README.md)
+
+| Gates | Owners and verified result |
+|---|---|
+| P0–P2 · Contract, runtime and storage | Sol froze 52 API operations and two probes, plus working-tree source hashes. Symfony booted through Apache and PHP-FPM. Fresh and populated 0002/0005/0006 fixtures passed adoption, repeated marking, integrity, foreign keys and restored backup checks. Divergent schema was rejected. |
+| P3–P5 · Worker, access and questions | Luna High ported the worker and account lifecycle. Sol integrated authenticated loopback, role enforcement, audit, reservations, validated citations and terminal question history. R1 and R2 checked existing credentials, recovery, last-admin protection, duplicate dispatch, pending history, map limits, upstream failures and stale results. |
+| P6 · Clinical | Luna High ported clinical queues, notes and FHIR under Sol review. R3 verified two disposable charts, denied cross-patient reads, conditional create, uncertain delivery, read-back and safe retry. Doctrine records a chart binding for new exports. |
+| P7–P8 · Community, feedback, admin and evaluation | Luna High completed L1–L3. Sol integrated transactional admin writes and private evaluation. All 54 HTTP operations reached their expected statuses across both stacks in 88 scenarios, including response-schema validation and metadata-only review. |
+| P9 · Browser | Terra High independently covered 17 routes at 1280 and 320 px and verified core account, question, map, clinical, community, directory and review workflows. The narrow evaluation and SVG locator issues were rechecked. Sol repeated selected workflows against the corrected legacy fixture and tested the production build on the candidate. |
+| P10 · Local release rehearsal | Passed with a separate verified SQLite backup, the Apache/FPM deployment fragments, and an isolated worker using the real local encoder with synthetic evidence. The stopped PHP candidate's post-write records and sessions were readable by the old runtime. Locked production dependencies and independent suites passed. No owner-store cutover or external deployment has taken place. |
+
+Local checks passed with 32 PHPUnit tests, 17 private-worker tests, 65 legacy tests, and 16 frontend Node tests plus lint and both demo-flag builds. The owner database, frontend source, legacy launch paths and local work are retained. External SMTP, institutional FHIR and live Groq/corpus measurements remain separate. Frontend redesign is a separate phase.
+
+## Audit remediation · in progress
+
+[Consolidated implementation plan](../docs/AUDIT-IMPLEMENTATION.md)
+
+| Writer | Paths | Acceptance |
+|---|---|---|
+| Sol | Backend, shared schemas, API client, auth, question composer, clinician views, operations dashboard, integration and plan | Preserve server authorization and privacy. Prove question reliability, tracking, review provenance and role journeys. |
+| Terra · forum | `frontend/forum/page.js` and forum-only styles | Read-only state, preserved drafts, report form, moderation navigation and desktop reflow. Coordinate API additions with Sol. |
+| Terra · map | `frontend/body_map/page.js`, `frontend/body_map/view.css`, and `frontend/components/public-home.js` plus anatomy presentation assets if practical | One keyboard stop per overview destination, preserve manual public pause, inspect and fix mesh seams where safely reproducible. Coordinate the attachment contract with Sol. |
+| Terra · preferences | `frontend/security/page.js`, `frontend/components/navigation.js` and focused navigation tests | Discover doctor questions from both menus and clarify the saved language preference and unavailable body-map report sharing. |
+
+**17 Dec · desktop UX audit complete.** Sol covered public workflows and cross-role checks. Three Terra High agents audited patient, doctor and administrator workflows in isolated Chromium sessions. [UX audit](../UX_AUDIT.md) records 17 pages, 18 findings and linked screenshots. The migrated disposable stack uses local mail and synthetic question evidence.
+
+**17 Dec · assessment audit in progress.** Astra owns this board, `AUDIT.md`, startup, browser checks and §6. Terra A traces §§1, 2, 7 and Terra B traces §§3–5, 8 and the description, both read-only. Check each `professor.txt` criterion against live paths, persistence and disposable tests. No product changes or external services.
+
 ## Completion pass · 17 December 2026
 
 | Path | Writer | Acceptance |

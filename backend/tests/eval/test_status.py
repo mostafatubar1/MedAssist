@@ -1,10 +1,13 @@
 import json
+from hashlib import sha256
 
 import pytest
 
 from backend.auth.setup import create_admin
 from backend.eval import results_reader
+from backend.rag_core.index import build_index
 from backend.tests.conftest import register_verified
+from backend.tests.rag_core.test_index_build import FakeEncoder, setup_model_cache, write_doc
 
 
 def test_reviewed_summary_access_and_missing(client, db, tmp_path, monkeypatch):
@@ -36,10 +39,21 @@ def test_reviewed_summary_access_and_missing(client, db, tmp_path, monkeypatch):
     path.mkdir()
     assert client.get("/api/eval/status", headers=headers).status_code == 503
     path.rmdir()
+    index_path = tmp_path / "index.npz"
+    docs = tmp_path / "docs"
+    model_cache = setup_model_cache(tmp_path / "model")
+    write_doc(docs, "source-a", "Alpha passage.")
+    build_index(docs, index_path, model_cache, encoder=FakeEncoder())
+    monkeypatch.setattr(results_reader, "RAG_MODEL_CACHE", model_cache)
+    monkeypatch.setattr(results_reader, "RAG_INDEX_PATH", index_path)
+    monkeypatch.setattr(results_reader, "RAG_MIN_SCORE", 0.5)
     summary = {
-        "date": "2026-12-01", "index_digest": "a" * 64, "n": 3,
-        "accuracy": 0, "faithfulness": 0.75, "latency_ms": 120,
+        "date": "2026-12-01", "index_digest": "a" * 64, "n": 3, "sample_id": "synthetic-case-set",
+        "accuracy": 0, "accuracy_reviewed": 3, "accuracy_correct": 0, "faithfulness": 0.75, "latency_ms": 120,
     }
+    path.write_text(json.dumps(summary), encoding="utf-8")
+    assert client.get("/api/eval/status", headers=headers).status_code == 503
+    summary["index_digest"] = sha256(index_path.read_bytes()).hexdigest()
     path.write_text(json.dumps(summary), encoding="utf-8")
     response = client.get("/api/eval/status", headers=headers)
     assert response.status_code == 200
@@ -49,7 +63,7 @@ def test_reviewed_summary_access_and_missing(client, db, tmp_path, monkeypatch):
 def test_invalid_measure_and_oversized_summary(tmp_path, monkeypatch):
     path = tmp_path / "summary.json"
     monkeypatch.setattr(results_reader, "SUMMARY_PATH", path)
-    run = {"date": "2026-12-01", "index_digest": "a" * 64, "n": 1}
+    run = {"date": "2026-12-01", "index_digest": "a" * 64, "n": 1, "sample_id": "synthetic-case-set"}
     for contents in (
         json.dumps({**run, "accuracy": 2}),
         json.dumps({**run, "accuracy": True}),

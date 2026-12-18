@@ -1,16 +1,25 @@
 from collections import Counter
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, StrictBool, StringConstraints
 from sqlalchemy import Date, cast, func, select, update
 from sqlalchemy.orm import Session
 
 from backend.auth.dependencies import require_roles
 from backend.database import get_db
-from backend.models import AnswerFeedbackModel, AnswerModel, PatientModel, QuestionModel, SystemSettingsModel, UserModel
+from backend.models import (
+    AnswerFeedbackModel,
+    AnswerModel,
+    AnswerTriageModel,
+    PatientModel,
+    QuestionModel,
+    SystemSettingsModel,
+    UserModel,
+)
+from backend.rag_core.router import reconcile_pending
 from backend.security.access import append_audit
 from shared.python.schemas import RequestBody, UserRole, UtcTimestamp
 
@@ -49,7 +58,8 @@ class Settings(RequestBody):
 
 
 class Review(RequestBody):
-    review: Literal["correct", "incorrect", "follow-up"]
+    status: Literal["referred", "resolved"]
+    version: UUID
 
 
 class ReviewItem(BaseModel):
@@ -57,10 +67,18 @@ class ReviewItem(BaseModel):
     question_id: UUID
     category: str | None
     created_at: UtcTimestamp
-    review: str | None
+    status: str | None
+    version: UUID
+    updated_at: UtcTimestamp | None
     rating: str
     accuracy_concern: bool
     sources: list[str]
+    passage_ids: list[str]
+
+
+class ReviewPage(BaseModel):
+    items: list[ReviewItem]
+    has_more: bool
 
 
 class Analytics(BaseModel):
@@ -72,8 +90,6 @@ class Analytics(BaseModel):
     helpful: int
     not_helpful: int
     accuracy_concerns: int
-    reviewed: int
-    correct: int
     daily: list[dict[str, str | int]]
     concerns_by_category: dict[str, int]
     concerns_by_source: dict[str, int]
@@ -165,6 +181,7 @@ def update_settings(body: Settings, admin: Admin, db: DB) -> Settings:
 
 @router.get("/analytics")
 def analytics(_admin: Admin, db: DB) -> Analytics:
+    reconcile_pending(db)
     now = datetime.now(UTC)
     since = now - timedelta(days=30)
     recent = QuestionModel.created_at >= since, QuestionModel.created_at <= now
@@ -177,9 +194,9 @@ def analytics(_admin: Admin, db: DB) -> Analytics:
         .group_by(day, UserModel.role, QuestionModel.category, QuestionModel.status).order_by(day.desc())
     ).all()
     feedback = db.execute(
-        select(AnswerFeedbackModel.rating, AnswerFeedbackModel.accuracy_concern, AnswerFeedbackModel.review,
+        select(AnswerFeedbackModel.rating, AnswerFeedbackModel.accuracy_concern,
                func.count()).join(AnswerModel).join(QuestionModel).where(*recent)
-        .group_by(AnswerFeedbackModel.rating, AnswerFeedbackModel.accuracy_concern, AnswerFeedbackModel.review)
+        .group_by(AnswerFeedbackModel.rating, AnswerFeedbackModel.accuracy_concern)
     ).all()
     concerns = db.execute(
         select(QuestionModel.category, AnswerModel.sources)
@@ -196,11 +213,9 @@ def analytics(_admin: Admin, db: DB) -> Analytics:
     return Analytics(
         since=since, until=now, active_submitters=distinct, questions=count,
         answered=sum(n for _, _, _, status, n in breakdown if status == "answered"),
-        helpful=sum(n for rating, _, _, n in feedback if rating == "helpful"),
-        not_helpful=sum(n for rating, _, _, n in feedback if rating == "not-helpful"),
-        accuracy_concerns=sum(n for _, concern, _, n in feedback if concern),
-        reviewed=sum(n for _, _, review, n in feedback if review in {"correct", "incorrect"}),
-        correct=sum(n for _, _, review, n in feedback if review == "correct"),
+        helpful=sum(n for rating, _, n in feedback if rating == "helpful"),
+        not_helpful=sum(n for rating, _, n in feedback if rating == "not-helpful"),
+        accuracy_concerns=sum(n for _, concern, n in feedback if concern),
         daily=[{"date": str(date), "role": role, "category": category or "General", "status": status, "count": n}
                for date, role, category, status, n in breakdown],
         concerns_by_category=dict(by_category.most_common()),
@@ -213,29 +228,48 @@ def _source_titles(sources: list) -> list[str]:
 
 
 @router.get("/reviews")
-def list_reviews(_admin: Admin, db: DB) -> list[ReviewItem]:
+def list_reviews(_admin: Admin, db: DB, offset: Annotated[int, Query(ge=0)] = 0) -> ReviewPage:
+    page_size = 25
     rows = db.execute(
-        select(AnswerFeedbackModel, AnswerModel, QuestionModel.category)
+        select(AnswerFeedbackModel, AnswerModel, QuestionModel.category, AnswerTriageModel)
         .select_from(AnswerFeedbackModel)
         .join(AnswerModel, AnswerModel.id == AnswerFeedbackModel.answer_id)
         .join(QuestionModel, QuestionModel.id == AnswerModel.question_id)
-        .order_by(AnswerFeedbackModel.accuracy_concern.desc(), AnswerModel.created_at.desc()).limit(200)
-    )
-    return [
-        ReviewItem(answer_id=answer.id, question_id=answer.question_id, category=category,
-                   created_at=answer.created_at, review=feedback.review, rating=feedback.rating,
-                   accuracy_concern=feedback.accuracy_concern,
-                   sources=_source_titles(answer.sources))
-        for feedback, answer, category in rows
-    ]
+        .outerjoin(AnswerTriageModel, AnswerTriageModel.answer_id == AnswerModel.id)
+        .order_by(AnswerFeedbackModel.accuracy_concern.desc(), AnswerModel.created_at.desc(), AnswerModel.id)
+        .offset(offset).limit(page_size + 1)
+    ).all()
+    items = []
+    for feedback, answer, category, triage in rows[:page_size]:
+        current = triage is not None and triage.feedback_version == feedback.version
+        items.append(ReviewItem(
+            answer_id=answer.id, question_id=answer.question_id, category=category,
+            created_at=answer.created_at, status=triage.status if current else None, version=feedback.version,
+            updated_at=triage.updated_at if current else None, rating=feedback.rating,
+            accuracy_concern=feedback.accuracy_concern, sources=_source_titles(answer.sources),
+            passage_ids=list(dict.fromkeys(
+                source["chunk_id"] for source in answer.sources
+                if isinstance(source, dict) and isinstance(source.get("chunk_id"), str)
+            )),
+        ))
+    return ReviewPage(items=items, has_more=len(rows) > page_size)
 
 
 @router.put("/reviews/{answer_id}", status_code=204)
 def review_answer(answer_id: UUID, body: Review, admin: Admin, db: DB):
-    row = db.get(AnswerFeedbackModel, answer_id)
+    # Compare and rotate the version atomically, including between two reviewers.
+    version = uuid4()
+    changed = db.execute(update(AnswerFeedbackModel).where(
+        AnswerFeedbackModel.answer_id == answer_id, AnswerFeedbackModel.version == body.version,
+    ).values(version=version))
+    if not changed.rowcount:
+        raise HTTPException(409, "Feedback changed. Reload the queue before updating triage.")
+    row = db.get(AnswerTriageModel, answer_id)
     if row is None:
-        raise HTTPException(404, "Feedback not found.")
-    row.review = body.review
-    row.reviewed_at = datetime.now(UTC)
-    append_audit(db, admin.id, f"feedback.reviewed.{body.review}", answer_id)
+        row = AnswerTriageModel(answer_id=answer_id)
+        db.add(row)
+    row.feedback_version = version
+    row.status = body.status
+    row.updated_at = datetime.now(UTC)
+    append_audit(db, admin.id, f"feedback.triage.{body.status}", answer_id)
     db.commit()

@@ -189,6 +189,11 @@ def _create_patient_rows(db: Session, user: UserModel) -> None:
     )
 
 
+@router.get("/registration")
+def registration_status(db: Annotated[Session, Depends(get_db)]) -> dict[str, bool]:
+    return {"registration_open": registration_enabled(db)}
+
+
 @router.post(
     "/signup",
     response_model=AuthToken | SignupResponse,

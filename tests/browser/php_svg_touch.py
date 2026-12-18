@@ -1,0 +1,9 @@
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[2];x=json.loads((root/'tests/parity/scenarios/actors.json').read_text());out={}
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium-browser',headless=True,args=['--no-sandbox']);c=b.new_context(viewport={'width':320,'height':800},has_touch=True,is_mobile=True);a=c.new_page();a.goto('http://127.0.0.1:5173/login');a.locator('#login-email').fill(x['actors']['patient']['email']);a.locator('#login-password').fill(x['password']);a.get_by_role('button',name='Sign in').click();a.wait_for_timeout(500);a.goto('http://127.0.0.1:5173/patient/body-map');a.get_by_text('2D map',exact=True).first.tap();g=a.locator('g[data-drill]').first;g.scroll_into_view_if_needed();out['label']=g.get_attribute('aria-label');out['box']=g.bounding_box();out['target']=g.evaluate('''el=>{let r=el.getBoundingClientRect(), p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {hit:p?.outerHTML.slice(0,200),within:!!p&&el.contains(p)}}''');out['center_drill']=g.evaluate('''el=>{let r=el.getBoundingClientRect(), p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return p?.closest('[data-drill]')?.getAttribute('aria-label')}''');out['point']=g.evaluate('''el=>{let r=el.getBoundingClientRect();for(let y=r.top;y<r.bottom;y+=1)for(let x=r.left;x<r.right;x+=1){let p=document.elementFromPoint(x,y);if(p&&el.contains(p))return {x,y}}return null}''');
+ if out['point']:
+  a.touchscreen.tap(out['box']['x']+out['box']['width']/2,out['box']['y']+out['box']['height']/2);a.wait_for_timeout(300)
+ out['after']=a.locator('body').inner_text();(Path(__file__).parent/'php-svg-touch-result.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2));b.close()

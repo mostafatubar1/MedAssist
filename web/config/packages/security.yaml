@@ -1,0 +1,24 @@
+security:
+    providers:
+        token_users:
+            memory: ~
+    firewalls:
+        public_api:
+            pattern: ^/api(?:/|$)
+            stateless: true
+            provider: token_users
+            access_token:
+                token_handler: App\Shared\Tokens
+                failure_handler: App\Shared\TokenFailure
+    access_control:
+        - { path: '^/api/auth/(registration|signup|login|verify-email|verification/resend|password-reset/(request|confirm))$', roles: PUBLIC_ACCESS }
+        - { path: '^/api/auth/me$', roles: IS_AUTHENTICATED_FULLY }
+        - { path: '^/api/(auth/invitations$|admin/|eval/|security/audit-log$)', roles: ROLE_ADMIN }
+        - { path: '^/api/security/consents$', roles: ROLE_PATIENT }
+        - { path: '^/api/patient-memory/', roles: ROLE_DOCTOR }
+        - { path: '^/api/dashboard/queue$', roles: [ROLE_DOCTOR, ROLE_ADMIN] }
+        - { path: '^/api/(rag|body-map)/', roles: [ROLE_PATIENT, ROLE_DOCTOR] }
+        - { path: '^/api/forum/(reports(?:/|$)|(?:topics|replies)/[^/]+/moderation$)', roles: ROLE_ADMIN }
+        - { path: '^/api/forum/topics(?:/[^/]+)?$', methods: [GET, HEAD], roles: IS_AUTHENTICATED_FULLY }
+        - { path: '^/api/forum/', methods: [POST, PATCH, DELETE], roles: [ROLE_PATIENT, ROLE_DOCTOR] }
+        - { path: '^/api(?:/|$)', roles: ROLE_UNASSIGNED }

@@ -130,3 +130,24 @@ def test_unversioned_layout_mismatch_stops_review(tmp_path):
         connection.exec_driver_sql("ALTER TABLE patients ADD COLUMN unexpected INTEGER")
     with pytest.raises(ValueError, match="Table patients differs"):
         verify_legacy(config.attributes["database_url"])
+
+
+def test_feedback_triage_migrates_existing_feedback_without_counting_legacy_judgments(tmp_path):
+    config, engine = database_at(tmp_path, "0001_initial")
+    ids = legacy_data(engine)
+    command.upgrade(config, "0005_directory")
+    with engine.begin() as connection:
+        connection.exec_driver_sql(
+            "INSERT INTO answer_feedback (answer_id, rating, accuracy_concern, review, reviewed_at) "
+            "VALUES (?, 'helpful', 1, 'correct', '2026-01-01 00:00:00')", (ids["answer"],),
+        )
+    command.upgrade(config, "head")
+    command.check(config)
+    with engine.connect() as connection:
+        feedback = connection.exec_driver_sql(
+            "SELECT answer_id, rating, accuracy_concern, review, version FROM answer_feedback",
+        ).one()
+        assert feedback[:4] == (ids["answer"], "helpful", 1, "correct")
+        assert len(feedback.version) == 32
+        assert connection.exec_driver_sql("SELECT COUNT(*) FROM answer_triage").scalar_one() == 0
+        assert connection.exec_driver_sql("PRAGMA foreign_key_check").first() is None

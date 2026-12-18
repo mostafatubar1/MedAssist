@@ -16,6 +16,7 @@ from backend.forum.schemas import (
     ForumReport,
     ForumReportList,
     ForumTopic,
+    ForumTopicList,
     ForumTopicSummary,
     ModerationUpdate,
     ReplyCreate,
@@ -90,13 +91,13 @@ def _reply_schema(db: Session, reply: ForumReplyModel, user: UserModel, admin: b
     )
 
 
-@router.get("/topics", response_model=list[ForumTopicSummary])
+@router.get("/topics", response_model=ForumTopicList)
 def list_topics(
     user: Annotated[UserModel, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
     q: str = Query(default="", max_length=120),
     category: str | None = Query(default=None, max_length=40),
-) -> list[ForumTopicSummary]:
+) -> ForumTopicList:
     admin = user.role == UserRole.admin
     query = select(ForumTopicModel)
     if not admin:
@@ -109,7 +110,8 @@ def list_topics(
     if needle:
         query = query.where(ForumTopicModel.title.ilike(f"%{needle}%") | ForumTopicModel.body.ilike(f"%{needle}%"))
     topics = db.scalars(query.order_by(ForumTopicModel.created_at.desc(), ForumTopicModel.id.desc())).all()
-    return [_topic_summary(db, topic, user, admin) for topic in topics]
+    return ForumTopicList(items=[_topic_summary(db, topic, user, admin) for topic in topics],
+                          posting_enabled=_posting_enabled(db))
 
 
 @router.get("/topics/{topic_id}", response_model=ForumTopic)
@@ -251,7 +253,7 @@ def report_topic(
     db.commit()
     db.refresh(report)
     return ForumReport(
-        id=report.id, topic_id=report.topic_id, reporter_role=user.role,
+        id=report.id, topic_id=report.topic_id, topic_title=topic.title, reporter_role=user.role,
         reason=report.reason, details=report.details, status=report.status,
         created_at=report.created_at, resolved_at=report.resolved_at,
     )
@@ -263,15 +265,18 @@ def list_reports(
     db: Annotated[Session, Depends(get_db)],
     report_status: str | None = Query(default=None, alias="status", pattern="^(open|resolved)$"),
 ) -> ForumReportList:
-    query = select(ForumReportModel)
+    query = select(ForumReportModel, ForumTopicModel.title, UserModel.role).select_from(ForumReportModel).join(
+        ForumTopicModel, ForumTopicModel.id == ForumReportModel.topic_id,
+    ).join(
+        UserModel, UserModel.id == ForumReportModel.reporter_id,
+    )
     if report_status:
         query = query.where(ForumReportModel.status == report_status)
-    reports = db.scalars(query.order_by(ForumReportModel.created_at.desc(), ForumReportModel.id.desc())).all()
+    reports = db.execute(query.order_by(ForumReportModel.created_at.desc(), ForumReportModel.id.desc())).all()
     items = []
-    for report in reports:
-        reporter = db.get(UserModel, report.reporter_id)
+    for report, topic_title, reporter_role in reports:
         items.append(ForumReport(
-            id=report.id, topic_id=report.topic_id, reporter_role=reporter.role,
+            id=report.id, topic_id=report.topic_id, topic_title=topic_title, reporter_role=reporter_role,
             reason=report.reason, details=report.details, status=report.status,
             created_at=report.created_at, resolved_at=report.resolved_at,
         ))
@@ -296,7 +301,8 @@ def update_report(
     db.refresh(report)
     reporter = db.get(UserModel, report.reporter_id)
     return ForumReport(
-        id=report.id, topic_id=report.topic_id, reporter_role=reporter.role,
+        id=report.id, topic_id=report.topic_id, topic_title=db.get(ForumTopicModel, report.topic_id).title,
+        reporter_role=reporter.role,
         reason=report.reason, details=report.details, status=report.status,
         created_at=report.created_at, resolved_at=report.resolved_at,
     )

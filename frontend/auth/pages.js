@@ -1,9 +1,13 @@
-import { api, authStorage, demoStorage, describeApiError } from "../api/client.js";
+import { ApiError, api, authStorage, demoStorage, describeApiError } from "../api/client.js";
 import { DEMO_DATA_ENABLED } from "../config.js";
 import { brand, statusBanner } from "../components/ui.js";
 import { icon } from "../components/icons.js";
 import { roleHome } from "../utils/format.js";
 import { bodyMapOnboardingPath } from "../body_map/storage.js";
+
+let verificationAddress = "";
+
+const resendLink = '<p class="auth-switch"><a href="/verify-email" data-link>Resend verification email</a></p>';
 
 function signedInDestination(user, requested) {
   return bodyMapOnboardingPath(user) || (requested?.startsWith(`/${user.role}/`) ? requested : roleHome(user.role));
@@ -37,6 +41,7 @@ export function mountLogin(container, context) {
     try {
       const result = await api.login({ email, password });
       if (!form.isConnected) return;
+      verificationAddress = "";
       demoStorage.clearUser();
       authStorage.setToken(result.access_token);
       context.setUser(result.user);
@@ -45,7 +50,10 @@ export function mountLogin(container, context) {
       context.navigate(destination, { replace: true, state: { flash: "Signed in successfully." } });
     } catch (error) {
       if (!form.isConnected) return;
-      feedback.innerHTML = statusBanner({ tone: "error", title: "Sign in failed", body: describeApiError(error) });
+      const unverified = error instanceof ApiError && error.status === 403 && error.message === "Verify your email before signing in.";
+      verificationAddress = unverified ? email : "";
+      feedback.innerHTML = statusBanner({ tone: "error", title: "Sign in failed", body: describeApiError(error) })
+        + (unverified ? resendLink : "");
       button.disabled = false; button.textContent = "Sign in";
     }
   });
@@ -53,10 +61,21 @@ export function mountLogin(container, context) {
 
 export function mountSignup(container, context) {
   const inviteToken = new URLSearchParams(globalThis.location?.search ?? "").get("invite");
-  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="signup-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><p class="eyebrow">Create account</p><h1 id="signup-title">Create your account</h1><p>${inviteToken ? "Complete the form to accept your invitation." : "Choose your account type and enter your details."}</p></div><div id="auth-feedback"></div><form class="auth-form" id="signup-form">${inviteToken ? "" : `<fieldset class="role-choice"><legend>Account type</legend><label class="is-selected"><input type="radio" name="role" value="patient" checked><span><strong>Patient</strong><small>Questions and sharing</small></span></label><label><input type="radio" name="role" value="doctor"><span><strong>Doctor</strong><small>Clinical workspace</small></span></label></fieldset>`}<div class="field"><label for="signup-email">Email address <span aria-hidden="true">*</span></label><input id="signup-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></div>${passwordField("signup-password", "new-password")}${passwordField("signup-confirm", "new-password", true)}<button class="button button--primary button--wide" type="submit">${inviteToken ? "Accept invitation" : "Create account"}</button></form><p class="auth-switch">Already registered? <a href="/login" data-link>Sign in</a> · <a href="/verify-email" data-link>Verification status</a></p></div></section></main>`;
+  const action = inviteToken ? "Accept invitation" : "Create account";
+  container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="signup-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><p class="eyebrow">Create account</p><h1 id="signup-title">Create your account</h1><p>${inviteToken ? "Use the email address that received your invitation." : "Choose your account type and enter your details."}</p></div><div id="auth-feedback"></div><form class="auth-form" id="signup-form">${inviteToken ? "" : `<fieldset class="role-choice"><legend>Account type</legend><label class="is-selected"><input type="radio" name="role" value="patient" checked><span><strong>Patient</strong><small>Questions and sharing</small></span></label><label><input type="radio" name="role" value="doctor"><span><strong>Doctor</strong><small>Clinical workspace</small></span></label></fieldset>`}<div class="field"><label for="signup-email">Email address <span aria-hidden="true">*</span></label><input id="signup-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></div>${passwordField("signup-password", "new-password")}${passwordField("signup-confirm", "new-password", true)}<button class="button button--primary button--wide" type="submit">${inviteToken ? "Accept invitation" : "Create account"}</button></form><p class="auth-switch">Already registered? <a href="/login" data-link>Sign in</a> · <a href="/verify-email" data-link>Resend verification email</a></p></div></section></main>`;
   const form = container.querySelector("#signup-form");
   const feedback = container.querySelector("#auth-feedback");
   bindPasswordToggle(container);
+  function showRegistrationClosed() {
+    feedback.innerHTML = statusBanner({ title: "Registration closed", body: "New patient and doctor registrations are paused. Existing accounts can still sign in." });
+    form.remove();
+  }
+
+  if (!inviteToken && !DEMO_DATA_ENABLED) {
+    api.getRegistrationStatus().then(({ registration_open }) => {
+      if (form.isConnected && !registration_open) showRegistrationClosed();
+    }).catch(() => { /* Signup still reports the service error if attempted. */ });
+  }
   form.querySelectorAll('input[name="role"]').forEach((input) => input.addEventListener("change", () => form.querySelectorAll(".role-choice label").forEach((label) => label.classList.toggle("is-selected", label.contains(input)))));
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -73,7 +92,7 @@ export function mountSignup(container, context) {
       return;
     }
     const button = form.querySelector("button[type=submit]");
-    button.disabled = true; button.innerHTML = '<span class="spinner spinner--button"></span> Creating account…';
+    button.disabled = true; button.innerHTML = `<span class="spinner spinner--button"></span> ${inviteToken ? "Accepting invitation…" : "Creating account…"}`;
     if (DEMO_DATA_ENABLED) {
       if (inviteToken) {
         feedback.innerHTML = statusBanner({ tone: "error", title: "Invitation unavailable in demo", body: "Invitation links work with the live account service." });
@@ -87,17 +106,26 @@ export function mountSignup(container, context) {
       const result = await api.signup({ email, password, role, ...(inviteToken ? { invite_token: inviteToken } : {}) });
       if (!form.isConnected) return;
       if (result?.status === "verification_required") {
-        feedback.innerHTML = statusBanner({ title: "Check your email", body: "Your account is ready. Open the verification link we sent before signing in." });
-        button.disabled = false; button.textContent = "Create account";
+        verificationAddress = email;
+        const heading = container.querySelector("#signup-title");
+        heading.textContent = "Check your email";
+        heading.nextElementSibling.textContent = "Open the verification link we sent before signing in.";
+        form.remove();
+        heading.focus({ preventScroll: true });
         return;
       }
+      verificationAddress = "";
       demoStorage.clearUser();
       authStorage.setToken(result.access_token); context.setUser(result.user);
       context.navigate(signedInDestination(result.user), { replace: true, state: { flash: "Account created successfully. Your workspace is ready." } });
     } catch (error) {
       if (!form.isConnected) return;
+      if (!inviteToken && error instanceof ApiError && error.status === 403 && error.message === "New account registration is closed.") {
+        showRegistrationClosed();
+        return;
+      }
       feedback.innerHTML = statusBanner({ tone: "error", title: "Account could not be created", body: describeApiError(error) });
-      button.disabled = false; button.textContent = "Create account";
+      button.disabled = false; button.textContent = action;
     }
   });
 }
@@ -148,19 +176,22 @@ export function mountVerifyEmail(container) {
   const token = params.get("token");
   container.innerHTML = `<main class="auth-layout">${authHomeLink()}<section class="auth-panel" aria-labelledby="verify-title"><div class="auth-card">${demoIndicator()}<div class="auth-card__heading"><p class="eyebrow">Email verification</p><h1 id="verify-title">Verify your email address</h1><p>${token ? "Confirm the address used to create your account." : "Verification helps protect your account."}</p></div><div id="verify-feedback"></div>${token ? "" : `<form class="auth-form" id="resend-form"><div class="field"><label for="verify-email">Email address <span aria-hidden="true">*</span></label><input id="verify-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div><button class="button button--secondary button--wide" type="submit">Resend verification email</button></form>`}<p class="auth-switch"><a href="/login" data-link>Return to sign in</a></p></div></section></main>`;
   const feedback = container.querySelector("#verify-feedback");
+  const resendForm = container.querySelector("#resend-form");
+  if (resendForm) resendForm.elements[0].value = verificationAddress;
   if (token) {
     api.verifyEmail({ token }).then(() => {
-      if (!container.isConnected) return;
+      if (!feedback.isConnected) return;
+      verificationAddress = "";
       feedback.innerHTML = statusBanner({ title: "Email verified", body: "Your account is ready. You can now sign in." });
       globalThis.history?.replaceState?.({}, "", "/verify-email");
     }).catch((error) => {
-      if (!container.isConnected) return;
-      feedback.innerHTML = statusBanner({ tone: "error", title: "Verification failed", body: describeApiError(error) });
+      if (!feedback.isConnected) return;
+      feedback.innerHTML = statusBanner({ tone: "error", title: "Verification failed", body: describeApiError(error) }) + resendLink;
     });
   }
-  const form = container.querySelector("#resend-form");
-  form?.addEventListener("submit", async (event) => {
+  resendForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     const button = form.querySelector("button[type=submit]");
     button.disabled = true;
     try {

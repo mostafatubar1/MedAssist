@@ -1,11 +1,14 @@
 import { DEMO_DATA_ENABLED } from "../config.js";
 
+let publicFigurePlaying = true;
+
 export function mountPublicHome(root) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let viewer = null;
   let disposed = false;
   let starting = false;
-  let playing = true;
+  let playing = publicFigurePlaying;
+  try { playing = sessionStorage.getItem("medassist:public-figure-paused") !== "true"; } catch { /* Retain the in-memory choice. */ }
 
   root.innerHTML = `<main class="public-home" id="main-content">
     <a class="public-home__skip" href="#public-actions">Skip to account actions</a>
@@ -27,6 +30,8 @@ export function mountPublicHome(root) {
   const motionButton = root.querySelector("[data-motion]");
   const setPlaying = (next) => {
     playing = Boolean(next);
+    publicFigurePlaying = playing;
+    try { sessionStorage.setItem("medassist:public-figure-paused", String(!playing)); } catch { /* Storage can be unavailable. */ }
     motionButton.setAttribute("aria-pressed", String(!playing));
     motionButton.setAttribute("aria-label", playing ? "Pause figure motion" : "Play figure motion");
     motionButton.querySelector("[data-motion-label]").textContent = playing ? "Pause" : "Play";
@@ -40,6 +45,7 @@ export function mountPublicHome(root) {
     if (!reduceMotion.matches) startViewer();
   };
   const onVisibility = () => viewer?.setPlaying(playing && !document.hidden && !reduceMotion.matches);
+  setPlaying(playing);
   const showStill = () => {
     stage.classList.add("public-home--still");
     viewer?.dispose();

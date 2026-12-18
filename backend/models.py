@@ -141,8 +141,19 @@ class AnswerFeedbackModel(Base):
     answer_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey("answers.id", ondelete="CASCADE"), primary_key=True)
     rating: Mapped[str] = mapped_column(String(20), nullable=False)
     accuracy_concern: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    version: Mapped[UUID] = mapped_column(Uuid, default=uuid4, nullable=False)
     review: Mapped[str | None] = mapped_column(String(20))
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AnswerTriageModel(Base):
+    __tablename__ = "answer_triage"
+    __table_args__ = (CheckConstraint("status IN ('referred', 'resolved')", name="ck_answer_triage_status"),)
+
+    answer_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey("answers.id", ondelete="CASCADE"), primary_key=True)
+    feedback_version: Mapped[UUID] = mapped_column(Uuid, nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
 
 class MenuItemModel(Base):

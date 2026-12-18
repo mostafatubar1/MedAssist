@@ -10,6 +10,8 @@ author:
 date: "29 October 2026"
 ---
 
+The implementation described as Phase I below is the historical functional baseline. For the current PHP ownership, public contract, and Phase II verification, see the [migration release guide](PHP-MIGRATION-RELEASE.md), [public OpenAPI](../contracts/public.openapi.json) and [Phase II trace](PHASE-II.md).
+
 # Contents
 
 **Front matter:** Document control and revision history
