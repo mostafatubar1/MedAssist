@@ -27,6 +27,7 @@
 .ops-doctor .queue-result-count{padding:.7rem 0;color:var(--muted);font-size:.78rem}
 .ops-doctor .data-table-wrap{overflow:auto}
 .ops-doctor .data-table{min-width:740px}
+.ops-doctor .queue-cards{display:none}
 .admin-dashboard .admin-panel-content{min-height:18rem}
 .admin-dashboard .ops-overview{border-top:1px solid var(--line)}
 .admin-dashboard .service-row{display:grid;grid-template-columns:minmax(14rem,1fr) auto minmax(7rem,auto);align-items:center;gap:1.2rem;padding:1rem .2rem;border-bottom:1px solid var(--line)}
