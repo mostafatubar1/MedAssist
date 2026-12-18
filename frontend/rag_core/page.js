@@ -5,6 +5,7 @@ import { icon } from "../components/icons.js";
 import { DEMO_DATA_ENABLED } from "../config.js";
 import { demoPatientMessages, demoQuestionHistory } from "../demo/data.js";
 import { formatDateTime, relativeTime, titleCase } from "../utils/format.js";
+import { newRequestId } from "../utils/request-id.js";
 import { BODY_MAP_REGION_CATALOG } from "../body_map/page.js";
 import { bodyMapOnboardingPath, readBodyMapContext, clearBodyMapContext } from "../body_map/storage.js";
 import { api, describeApiError } from "../api/client.js";
@@ -66,7 +67,7 @@ function answerMarkup(answer, notice, { inHistory = false } = {}) {
   const scored = Number.isFinite(answer.grounding_confidence);
   const score = scored ? Math.min(1, Math.max(0, answer.grounding_confidence)) : null;
   return `<article class="qa-answer" data-answer-id="${escapeHtml(answer.id || "")}">
-    ${inHistory ? "" : `<div class="qa-assistant-mark" aria-label="MedAssist">${icon("activity", 20)}</div>`}
+    ${inHistory ? "" : `<div class="qa-assistant-mark" role="img" aria-label="MedAssist">${icon("activity", 20)}</div>`}
     <div class="qa-answer-content">
       <div class="qa-answer-text">${paragraphs}</div>
       ${sources.length ? `<details class="qa-sources"><summary>${icon("audit", 15)} Sources <span>${sources.length}</span></summary>
@@ -263,7 +264,7 @@ export function mountPatientChat(container, context) {
     render({ scroll: true });
     try {
       if (isDemo) {
-        const id = crypto.randomUUID();
+        const id = newRequestId();
         const created_at = new Date().toISOString();
         messages.push(
           { id, kind: "question", text, created_at, bodyMapAreas },
@@ -276,7 +277,7 @@ export function mountPatientChat(container, context) {
           areas: includedMap.areas.map(({ id, region, painType, severity, duration }) => ({ id, region, pain_type: painType, severity, duration })),
         } : undefined;
         const result = await api.askQuestion({
-          request_id: crypto.randomUUID(), text, category, external_ok: true,
+          request_id: newRequestId(), text, category, external_ok: true,
           ...(mapPayload ? { body_map: mapPayload } : {}),
         });
         if (routeRequests.signal.aborted) return;

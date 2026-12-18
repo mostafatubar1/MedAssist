@@ -3,19 +3,12 @@ import { badge, emptyState, escapeHtml, loadingState, pageHeader, sectionHeading
 import { icon } from "../components/icons.js";
 import { demoAnalytics, demoAuditEntries, demoQueue, demoUsers } from "../demo/data.js";
 import { compactId, formatDateTime, relativeTime, titleCase } from "../utils/format.js";
+import { queueSort } from "./queue-sort.js";
 import "./operations.css";
 
 function statusDot(status){return `<span class="status-dot status-dot--${escapeHtml(status)}"><span aria-hidden="true"></span>${escapeHtml(titleCase(status))}</span>`}
 function urgency(value){return value?badge(`${titleCase(value)} · demo`,value==="urgent"?"red":value==="priority"?"amber":"neutral"):'<span class="not-provided">Not provided</span>'}
 
-const newest = (a, b) => new Date(b.created_at) - new Date(a.created_at) || a.id.localeCompare(b.id);
-const urgencyOrder = { urgent: 0, priority: 1, routine: 2 };
-const queueSort = {
-  newest,
-  oldest: (a, b) => -newest(a, b),
-  status: (a, b) => a.status.localeCompare(b.status) || newest(a, b),
-  urgency: (a, b) => (urgencyOrder[a.urgency] ?? 2) - (urgencyOrder[b.urgency] ?? 2) || newest(a, b),
-};
 const queueStatuses = ["pending", "answered", "abstained", "failed"];
 
 function mountDoctorDashboard(container, isDemo) {
@@ -31,12 +24,12 @@ function mountDoctorDashboard(container, isDemo) {
       && (!query || [row.patient_name, row.patient_id, row.text].some(
         (value) => typeof value === "string" && value.toLowerCase().includes(query),
       )),
-    ).sort(queueSort[sort] ?? newest);
+    ).sort(queueSort[sort] ?? queueSort.newest);
   }
-  function results(){if(state==="loading")return loadingState("Loading triage queue");if(state==="unavailable")return statusBanner({title:"Triage queue unavailable",body:error});if(state==="error")return statusBanner({tone:"error",title:"Could not load the triage queue",body:error,action:'<button class="button button--secondary button--small" data-action="reload" type="button">Retry</button>'});if(state==="empty")return emptyState("The queue is clear","There are no patient questions right now.");const list=filtered();if(!list.length)return emptyState("No matching questions","Adjust the search or filters to see more of the queue.");return `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Patient</th><th>Question</th><th>Status</th>${isDemo ? "<th>Urgency</th>" : ""}<th>Received</th><th><span class="sr-only">Open</span></th></tr></thead><tbody>${list.map(rowTable).join("")}</tbody></table></div>`}
+  function results(){if(state==="loading")return loadingState("Loading triage queue");if(state==="unavailable")return statusBanner({title:"Triage queue unavailable",body:error});if(state==="error")return statusBanner({tone:"error",title:"Could not load the triage queue",body:error,action:'<button class="button button--secondary button--small" data-action="reload" type="button">Retry</button>'});if(state==="empty")return emptyState("The queue is clear","There are no patient questions right now.");const list=filtered();if(!list.length)return emptyState("No matching questions","Adjust the search or filters to see more of the queue.");return `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Patient</th><th>Question</th><th>Status</th>${isDemo ? "<th>Urgency</th>" : ""}<th>Received</th><th><span class="sr-only">Open</span></th></tr></thead><tbody>${list.map(rowTable).join("")}</tbody></table></div><div class="queue-cards">${list.map(rowCard).join("")}</div>`}
   function rowName(row){return escapeHtml(row.patient_name||`Patient ${compactId(row.patient_id,8)}`)}
   function rowTable(row){return `<tr><td><strong>${rowName(row)}</strong><span class="table-subline mono">${escapeHtml(row.patient_id)}</span></td><td class="question-cell">${escapeHtml(row.text)}</td><td>${statusDot(row.status)}</td>${isDemo ? `<td>${urgency(row.urgency)}</td>` : ""}<td><time datetime="${escapeHtml(row.created_at)}">${escapeHtml(relativeTime(row.created_at))}</time><span class="table-subline">${escapeHtml(formatDateTime(row.created_at))}</span></td><td><a class="row-link" href="/doctor/chat?patient=${encodeURIComponent(row.patient_id)}" data-link aria-label="Open thread for ${rowName(row)}">${icon("chevron",18)}</a></td></tr>`}
-  function rowCard(row){return `<article class="queue-card"><div class="queue-card__top"><div><strong>${rowName(row)}</strong><span>${escapeHtml(relativeTime(row.created_at))}</span><span class="table-subline mono">${escapeHtml(row.patient_id)}</span></div>${statusDot(row.status)}</div><p>${escapeHtml(row.text)}</p><div class="queue-card__footer">${isDemo ? urgency(row.urgency) : ""}<a href="/doctor/chat?patient=${encodeURIComponent(row.patient_id)}" data-link>Open thread ${icon("chevron",15)}</a></div></article>`}
+  function rowCard(row){return `<article class="queue-card"><div class="queue-card__top"><div><strong>${rowName(row)}</strong><span><time datetime="${escapeHtml(row.created_at)}">${escapeHtml(formatDateTime(row.created_at))}</time></span><span class="table-subline mono">${escapeHtml(row.patient_id)}</span></div>${statusDot(row.status)}</div><p>${escapeHtml(row.text)}</p><div class="queue-card__footer">${isDemo ? urgency(row.urgency) : ""}<a href="/doctor/chat?patient=${encodeURIComponent(row.patient_id)}" data-link>Open thread ${icon("chevron",15)}</a></div></article>`}
   function render(){container.innerHTML=`<div class="content-page content-page--wide ops-doctor">${pageHeader({eyebrow:"Clinical workspace",title:"Patient questions",actions:'<a class="button button--primary" href="/doctor/chat" data-link>Open patient threads</a>'})}<section class="content-section queue-section"><div class="toolbar toolbar--queue"><label class="search-field">${icon("search")}<span class="sr-only">Search queue</span><input id="queue-search" type="search" value="${escapeHtml(search)}" placeholder="Search patient or question"></label><label class="filter-field"><span>Status</span><select id="queue-status"><option value="all">All statuses</option>${queueStatuses.map((value) => `<option value="${value}"${status === value ? " selected" : ""}>${titleCase(value)}</option>`).join("")}</select></label>${isDemo?`<label class="filter-field"><span>Urgency</span><select id="queue-urgency"><option value="all">All urgency</option>${["urgent","priority","routine"].map(v=>`<option value="${v}"${urgencyFilter===v?" selected":""}>${titleCase(v)}</option>`).join("")}</select></label>`:""}<label class="filter-field"><span>Sort</span><select id="queue-sort">${isDemo?`<option value="urgency"${sort==="urgency"?" selected":""}>Demo urgency</option>`:""}<option value="newest"${sort==="newest"?" selected":""}>Newest first</option><option value="oldest"${sort==="oldest"?" selected":""}>Oldest first</option><option value="status"${sort==="status"?" selected":""}>Status</option></select></label></div><div class="queue-result-count" aria-live="polite">${state==="ready"?`${filtered().length} of ${rows.length} questions`:state==="loading"?"Loading questions":""}</div><div id="queue-results">${results()}</div></section></div>`;bind()}
   function update(){container.querySelector("#queue-results").innerHTML=results();container.querySelector(".queue-result-count").textContent=`${filtered().length} of ${rows.length} questions`;container.querySelector('[data-action="reload"]')?.addEventListener("click",load)}
   function bind(){container.querySelector("#queue-search")?.addEventListener("input",e=>{search=e.target.value;update()});container.querySelector("#queue-status")?.addEventListener("change",e=>{status=e.target.value;update()});container.querySelector("#queue-urgency")?.addEventListener("change",e=>{urgencyFilter=e.target.value;update()});container.querySelector("#queue-sort")?.addEventListener("change",e=>{sort=e.target.value;update()});container.querySelector('[data-action="reload"]')?.addEventListener("click",load)}
@@ -134,7 +127,18 @@ function mountAdminDashboard(container, isDemo) {
     if (checks.queue.state === "checking") return loadingState("Loading question submissions");
     if (!["reachable", "demo"].includes(checks.queue.state)) return statusBanner({ tone: checks.queue.state === "error" ? "error" : "warning", title: "Question queue unavailable", body: checks.queue.detail, action: '<button class="button button--small button--secondary" type="button" data-action="refresh">Retry</button>' });
     if (!queue.length) return emptyState("No submitted questions", "The current queue response is empty.");
-    return `<section class="content-section admin-panel">${sectionHeading("Question submissions", `${queue.length} item${queue.length === 1 ? "" : "s"}`)}<div class="data-table-wrap"><table class="data-table"><thead><tr><th>${isDemo ? "Patient" : "Submission"}</th><th>Question</th><th>Status</th><th>Submitted</th></tr></thead><tbody>${queue.map((question) => `<tr><td><strong>${escapeHtml(isDemo ? (question.patient_name || `Patient ${compactId(question.patient_id, 4)}`) : `Submission ${compactId(question.id)}`)}</strong><span class="table-subline mono">${escapeHtml(compactId(isDemo ? question.patient_id : question.id))}</span></td><td class="question-cell">${isDemo ? escapeHtml(question.text) : "Restricted content"}</td><td>${statusDot(question.status)}</td><td><time datetime="${escapeHtml(question.created_at)}">${escapeHtml(formatDateTime(question.created_at))}</time></td></tr>`).join("")}</tbody></table></div></section>`;
+    const rows = queue.map((question) => ({
+      label: escapeHtml(isDemo ? (question.patient_name || `Patient ${compactId(question.patient_id, 4)}`) : `Submission ${compactId(question.id)}`),
+      id: escapeHtml(compactId(isDemo ? question.patient_id : question.id)),
+      text: isDemo ? escapeHtml(question.text) : "Restricted content",
+      status: statusDot(question.status),
+      time: `<time datetime="${escapeHtml(question.created_at)}">${escapeHtml(formatDateTime(question.created_at))}</time>`,
+    }));
+    return `<section class="content-section admin-panel">${sectionHeading("Question submissions", `${rows.length} item${rows.length === 1 ? "" : "s"}`)}
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>${isDemo ? "Patient" : "Submission"}</th><th>Question</th><th>Status</th><th>Submitted</th></tr></thead>
+      <tbody>${rows.map((row) => `<tr><td><strong>${row.label}</strong><span class="table-subline mono">${row.id}</span></td><td class="question-cell">${row.text}</td><td>${row.status}</td><td>${row.time}</td></tr>`).join("")}</tbody></table></div>
+      <div class="queue-cards">${rows.map((row) => `<article class="queue-card"><div class="queue-card__top"><div><strong>${row.label}</strong><span class="table-subline mono">${row.id}</span></div>${row.status}</div><p>${row.text}</p><div class="queue-card__footer">${row.time}</div></article>`).join("")}</div>
+    </section>`;
   }
 
   function analyticsMarkup() {
